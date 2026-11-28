@@ -99,6 +99,8 @@ Le type de contenu et les étiquettes sont déclarés traduisibles ; les requêt
 
 Le type de contenu doit avoir `show_in_nav_menus` = oui (réglage Pods « Afficher dans les menus de navigation »), sinon Elementor Pro ne le propose pas comme source dans le Loop Grid.
 
+Il en va de même des deux taxonomies (`zone_vignette` et `etiquette_vignette`) : sans « Afficher dans les menus de navigation », le champ « Terme » de la requête du Loop Grid ne les trouve pas (« No results found »). Dans le fichier du paquet Pods, les deux ont `show_in_nav_menus` = 1 ; sur un site déjà installé, le réglage se change dans Pods Admin > Modifier la taxonomie > Options avancées.
+
 ## Éléments masqués au choix
 
 `includes/vignettes/affichage.php` ajoute à chaque vignette les classes `on-sans-titre` (case « Masquer le titre » cochée) et `on-sans-description` (case « Afficher la description » non cochée). Le CSS cache les widgets des modèles de boucle portant les classes `on-w-titre` et `on-w-description`. Ces classes sont à poser (réglage « Classes CSS » du widget) sur le titre et sur le sous-titre / l'extrait du modèle « standard » ; les grandes vignettes n'ont pas `on-w-description` et gardent leur texte.
@@ -113,6 +115,13 @@ Format `playlist` : une vignette avec photo (image à la une), étiquette, titre
 - Version anglaise : jumelle Polylang de la vignette, avec sa propre liste de pistes.
 - Colonnes fixes (`.on-sticky`) plus hautes que l'écran : `assets/js/vignettes-sticky.js` remonte leur position fixe pour que le bas de la colonne (fin de la playlist) puisse être atteint, puis la colonne reste fixée là.
 - Photo de la playlist : taille, alignement et place réglés dans Elementor, dans le modèle de boucle « Vignette accueil – playlist (Pods) » (widget image : largeur personnalisée, alignement du contenant). Rien dans le CSS du plugin.
+
+## Dupliquer une vignette
+
+Le lien « Dupliquer » (sous le titre, dans la liste des vignettes) crée une copie en **brouillon**, titre « Titre (copie) », et ouvre son écran de modification. Utile pour une playlist dont les pistes ont été choisies une à une.
+- Copiés : texte, image à la une, étiquettes, zone et **tous les champs Pods** (dont « Pistes », dans le même ordre) ; la copie garde la langue de l'original.
+- Non copiés : le lien avec le contenu d'origine et les valeurs de l'import automatique (`_on_source_id`, `_on_locked`, `_on_autodraft`, `_on_sans_image`, `_on_source_type`) : la copie est une vignette faite à la main, un réimport ne la remplace pas ; la traduction (la jumelle anglaise se crée avec le « + » de Polylang).
+- Droits : créer des vignettes et modifier l'original ; lien protégé par un nonce. Code : `includes/vignettes/duplication.php`.
 
 ## Préfixe des noms (CSS, JavaScript, champs)
 
