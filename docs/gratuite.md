@@ -372,6 +372,9 @@ Dans une demande pour une autre personne, le **demandeur reçoit une copie** (d�
 
 Réglage `form_page_id` (page du formulaire, citée dans l'e-mail de refus ; la traduction est trouvée par Polylang) : choisi sur la page de réglages, plus écrit dans le code. Valeurs d'Orgues Nouvelles : 282958 en production (page anglaise 283108, liée par Polylang), 49840 sur le site de test.
 
+### Avis à l'équipe à chaque décision
+Après « Accepter » ou « Refuser », un e-mail texte part à l'adresse de l'équipe (réglage « e-mail de l'équipe », `etudiant@orgues-nouvelles.org` par défaut) : nom, adresse, type de demande, date de fin (acceptation) ou motif (refus), personne qui a décidé, et si l'e-mail à la personne a pu partir. Jamais de justificatif ni de lien vers lui. Il part après la libération du blocage des e-mails de commande (`includes/gratuite/decision-notice.php`, test `tests/GratuiteDecisionNoticeTest.php`) ; un échec d'envoi ne change pas la décision.
+
 ## À vérifier sur le site de test
 
 1. Le serveur du site de test est **Nginx** : le `.htaccess` ne protège pas. Le chiffrement
