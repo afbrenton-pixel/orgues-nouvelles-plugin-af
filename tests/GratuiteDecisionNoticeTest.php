@@ -4,6 +4,7 @@ use PHPUnit\Framework\TestCase;
 
 if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', sys_get_temp_dir() . '/' ); }
 
+if ( ! function_exists( '__' ) ) { function __( $v ) { return $v; } }
 require_once dirname( __DIR__ ) . '/includes/gratuite/decision-notice.php';
 
 class GratuiteDecisionNoticeTest extends TestCase {

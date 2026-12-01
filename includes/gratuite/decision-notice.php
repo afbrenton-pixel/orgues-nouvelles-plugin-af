@@ -30,7 +30,7 @@ function on_gratuite_decision_notice_lines( $kind, array $d, array $extra, $deci
         'Nom : ' . $name,
         'E-mail : ' . $d['email'],
         'Type : ' . ( 'renouvellement' === ( $d['type_demande'] ?? '' ) ? 'renouvellement annuel' : 'première demande' ),
-        'Langue : ' . ( 'en' === ( $d['langue'] ?? '' ) ? 'anglais' : 'français' ),
+        'Langue : ' . ( 'en' === ( $d['langue'] ?? '' ) ? __( 'anglais', 'orgues-nouvelles' ) : __( 'français', 'orgues-nouvelles' ) ),
     );
     if ( $accepted && ! empty( $extra['end_date'] ) ) {
         $lines[] = 'Abonnement offert jusqu\'au : ' . $extra['end_date'];
