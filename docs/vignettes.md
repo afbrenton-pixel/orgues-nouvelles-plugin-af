@@ -27,11 +27,11 @@ Fichier d'import : `docs/pods/vignette_accueil-package.json` (Pods > Composants 
 | `sous_titre` | Texte | Ligne sous le titre (facultatif). |
 | `lien` | Site web | Lien de la vignette. Vide = lien vers le contenu d'origine. |
 | `format` | Choix | `standard` (défaut), `large` ou `playlist`. |
-| `image_cote` | Choix | `gauche` (défaut) ou `droite`, pour les grandes vignettes. |
+| `image_cote` | Choix | `gauche` (défaut) ou `droite`, pour les grandes vignettes : la photo se place de ce côté, quel que soit le modèle de boucle de la grille (classes `on-image-gauche` / `on-image-droite`). |
 | `cadrage` | Choix | `carre`, `4-3` ou `original` (défaut). |
 | `masquer_titre` | Oui / non | Cache le titre (l'étiquette reste affichée). |
 | `afficher_description` | Oui / non | Affiche le sous-titre et l'extrait. Non par défaut : seuls l'étiquette et le titre sont affichés. |
-| `pistes` | Fichier (plusieurs) | Format playlist : les MP3 de la médiathèque, dans l'ordre de lecture (glisser-déposer). Titre, artiste et durée viennent des étiquettes du MP3, sinon du titre du fichier. |
+| `pistes` | Fichier (plusieurs) | Format playlist : les MP3 de la médiathèque, dans l'ordre de lecture (glisser-déposer). Le titre affiché est celui du média dans la médiathèque (s'il est vide ou n'est que le nom du fichier, l'étiquette ID3 du MP3) ; l'artiste et la durée viennent des étiquettes du MP3. |
 | `rang` | Nombre | Place voulue dans la grille (1 = en premier). Vide = ordre par date. |
 
 La photo est l'image à la une de WordPress. Les valeurs internes `_on_source_id`, `_on_source_type`, `_on_locked`, `_on_autodraft` et `_on_sans_image` sont gérées par le code, hors Pods.
@@ -52,7 +52,7 @@ Termes de `zone_vignette`, créés par le code (une fois, sans jamais modifier u
 
 ## Étiquettes
 
-Termes de `etiquette_vignette` : Publications, CD, Sorties CD, Vidéos, Échos, Blog, Pub, La Revue, Actus, Newsletter, Ressources, Photos. Les étiquettes Audio, Textes et Partitions viennent du type de ressource.
+Termes de `etiquette_vignette` (la catégorie d'article « Blog » donne l'étiquette Échos) : Publications, CD, Sorties CD, Vidéos, Échos, Pub, La Revue, Newsletter, Ressources, Photos. Un contenu sans catégorie reconnue reçoit l'étiquette Échos. Les étiquettes Audio, Textes et Partitions viennent du type de ressource.
 
 ## Création automatique
 
@@ -93,11 +93,13 @@ La fiche d'une vignette affiche, dans la colonne de droite, une boîte « Objet 
 
 ## Polylang
 
-Le type de contenu et les étiquettes sont déclarés traduisibles ; les requêtes suivent la langue courante. Les zones ne sont pas traduisibles. Les traductions anglaises de toutes les étiquettes sont créées avec les termes (Ressources → Resources, Vidéos → Videos, Actus → News, Échos → Echoes, Sorties CD → CD releases, La Revue → The Journal ; Publications, CD, Blog, Pub, Newsletter et Photos gardent leur nom). Une traduction déjà existante n'est pas modifiée. Les vignettes jumelles anglaises reprennent l'étiquette traduite.
+Le type de contenu et les étiquettes sont déclarés traduisibles ; les requêtes suivent la langue courante. Les zones ne sont pas traduisibles. Les traductions anglaises de toutes les étiquettes sont créées avec les termes (Ressources → Resources, Vidéos → Videos, Échos → Echoes, Sorties CD → CD releases, La Revue → The Journal ; Publications, CD, Pub, Newsletter et Photos gardent leur nom). Une traduction déjà existante n'est pas modifiée. Les vignettes jumelles anglaises reprennent l'étiquette traduite.
 
 ## Remarque : source du Loop Grid
 
 Le type de contenu doit avoir `show_in_nav_menus` = oui (réglage Pods « Afficher dans les menus de navigation »), sinon Elementor Pro ne le propose pas comme source dans le Loop Grid.
+
+Il en va de même des deux taxonomies (`zone_vignette` et `etiquette_vignette`) : sans « Afficher dans les menus de navigation », le champ « Terme » de la requête du Loop Grid ne les trouve pas (« No results found »). Dans le fichier du paquet Pods, les deux ont `show_in_nav_menus` = 1 ; sur un site déjà installé, le réglage se change dans Pods Admin > Modifier la taxonomie > Options avancées.
 
 ## Éléments masqués au choix
 
@@ -113,6 +115,13 @@ Format `playlist` : une vignette avec photo (image à la une), étiquette, titre
 - Version anglaise : jumelle Polylang de la vignette, avec sa propre liste de pistes.
 - Colonnes fixes (`.on-sticky`) plus hautes que l'écran : `assets/js/vignettes-sticky.js` remonte leur position fixe pour que le bas de la colonne (fin de la playlist) puisse être atteint, puis la colonne reste fixée là.
 - Photo de la playlist : taille, alignement et place réglés dans Elementor, dans le modèle de boucle « Vignette accueil – playlist (Pods) » (widget image : largeur personnalisée, alignement du contenant). Rien dans le CSS du plugin.
+
+## Dupliquer une vignette
+
+Le lien « Dupliquer » (sous le titre, dans la liste des vignettes) crée une copie en **brouillon**, titre « Titre (copie) », et ouvre son écran de modification. Utile pour une playlist dont les pistes ont été choisies une à une.
+- Copiés : texte, image à la une, étiquettes, zone et **tous les champs Pods** (dont « Pistes », dans le même ordre) ; la copie garde la langue de l'original.
+- Non copiés : le lien avec le contenu d'origine et les valeurs de l'import automatique (`_on_source_id`, `_on_locked`, `_on_autodraft`, `_on_sans_image`, `_on_source_type`) : la copie est une vignette faite à la main, un réimport ne la remplace pas ; la traduction (la jumelle anglaise se crée avec le « + » de Polylang).
+- Droits : créer des vignettes et modifier l'original ; lien protégé par un nonce. Code : `includes/vignettes/duplication.php`.
 
 ## Préfixe des noms (CSS, JavaScript, champs)
 

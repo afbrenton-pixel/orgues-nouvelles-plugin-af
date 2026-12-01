@@ -375,6 +375,9 @@ Réglage `form_page_id` (page du formulaire, citée dans l'e-mail de refus ; la 
 ### Avis à l'équipe à chaque décision
 Après « Accepter » ou « Refuser », un e-mail texte part à l'adresse de l'équipe (réglage « e-mail de l'équipe », `etudiant@orgues-nouvelles.org` par défaut) : nom, adresse, type de demande, date de fin (acceptation) ou motif (refus), personne qui a décidé, et si l'e-mail à la personne a pu partir. Jamais de justificatif ni de lien vers lui. Il part après la libération du blocage des e-mails de commande (`includes/gratuite/decision-notice.php`, test `tests/GratuiteDecisionNoticeTest.php`) ; un échec d'envoi ne change pas la décision.
 
+### Colonne « Justificatif » dans la liste des demandes
+La liste des demandes a une colonne « Justificatif » : un lien « Voir le justificatif » qui s'ouvre dans un nouvel onglet (Ctrl/Cmd + clic ou clic du milieu pour en ouvrir plusieurs à la suite). C'est le même lien protégé que le bouton de la fiche (administrateurs seulement, clé personnelle, chaque ouverture enregistrée) ; la cellule indique « Supprimé » une fois le justificatif effacé. La colonne est aussi proposée dans Admin Columns (`includes/gratuite/proof-column.php`, test `tests/GratuiteProofColumnTest.php`).
+
 ## À vérifier sur le site de test
 
 1. Le serveur du site de test est **Nginx** : le `.htaccess` ne protège pas. Le chiffrement
