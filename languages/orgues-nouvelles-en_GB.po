@@ -2000,3 +2000,7 @@ msgstr "Only if the visitor cannot read this issue and an excerpt exists"
 #: includes/usage/dynamic-tags.php
 msgid "Page du magazine du cahier de partitions"
 msgstr "Magazine page of the music booklet"
+
+#: includes/gratuite/proof-column.php:18
+msgid "Supprimé"
+msgstr "Deleted"
