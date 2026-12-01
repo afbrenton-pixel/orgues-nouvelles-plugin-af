@@ -216,6 +216,7 @@ function on_gratuite_accept_locked( $post_id, $user_id ) {
     on_gratuite_record_decision( $post_id, 'acceptee', $user_id );
     $end_label = on_gratuite_format_date( strtotime( $end . ' UTC' ), (string) get_post_meta( $post_id, 'langue', true ) );
     $sent      = on_gratuite_send_decision( 'accepted', $post_id, array( 'end_date' => $end_label ) );
+    on_gratuite_notify_team_decision( 'accepted', $post_id, array( 'end_date' => $end_label ), $user_id, $sent );
 
     return array( 'subscription_id' => $sub_id, 'order_id' => $order_id, 'end_date' => $end, 'mail_sent' => $sent );
 }
@@ -268,5 +269,6 @@ function on_gratuite_refuse_locked( $post_id, $user_id, $reason = '' ) {
     }
     on_gratuite_record_decision( $post_id, 'refusee', $user_id );
     $sent = on_gratuite_send_decision( 'refused', $post_id, array( 'reason' => $reason ) );
+    on_gratuite_notify_team_decision( 'refused', $post_id, array( 'reason' => $reason ), $user_id, $sent );
     return array( 'mail_sent' => $sent );
 }
