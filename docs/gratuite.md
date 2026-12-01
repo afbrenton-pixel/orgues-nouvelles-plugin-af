@@ -372,6 +372,9 @@ Dans une demande pour une autre personne, le **demandeur reçoit une copie** (d�
 
 Réglage `form_page_id` (page du formulaire, citée dans l'e-mail de refus ; la traduction est trouvée par Polylang) : choisi sur la page de réglages, plus écrit dans le code. Valeurs d'Orgues Nouvelles : 282958 en production (page anglaise 283108, liée par Polylang), 49840 sur le site de test.
 
+### Colonne « Justificatif » dans la liste des demandes
+La liste des demandes a une colonne « Justificatif » : un lien « Voir le justificatif » qui s'ouvre dans un nouvel onglet (Ctrl/Cmd + clic ou clic du milieu pour en ouvrir plusieurs à la suite). C'est le même lien protégé que le bouton de la fiche (administrateurs seulement, clé personnelle, chaque ouverture enregistrée) ; la cellule indique « Supprimé » une fois le justificatif effacé. La colonne est aussi proposée dans Admin Columns (`includes/gratuite/proof-column.php`, test `tests/GratuiteProofColumnTest.php`).
+
 ## À vérifier sur le site de test
 
 1. Le serveur du site de test est **Nginx** : le `.htaccess` ne protège pas. Le chiffrement
