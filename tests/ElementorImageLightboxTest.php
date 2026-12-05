@@ -25,7 +25,9 @@ if ( ! function_exists( 'esc_url' ) ) {
 	function esc_url( $url ) { return htmlspecialchars( $url, ENT_QUOTES, 'UTF-8' ); }
 }
 
-$on_html_api_dir = dirname( __DIR__, 4 ) . '/wp-includes/html-api/';
+// Racine de WordPress : variable ON_WP_ROOT (utilisée par la CI), sinon le site qui contient le plugin.
+$on_wp_root      = getenv( 'ON_WP_ROOT' ) ?: dirname( __DIR__, 4 );
+$on_html_api_dir = $on_wp_root . '/wp-includes/html-api/';
 if ( file_exists( $on_html_api_dir . 'class-wp-html-tag-processor.php' )
 	&& file_exists( dirname( $on_html_api_dir ) . '/class-wp-token-map.php' )
 	&& file_exists( $on_html_api_dir . 'html5-named-character-references.php' ) ) {
@@ -33,6 +35,9 @@ if ( file_exists( $on_html_api_dir . 'class-wp-html-tag-processor.php' )
 	require_once $on_html_api_dir . 'html5-named-character-references.php';
 	require_once $on_html_api_dir . 'class-wp-html-span.php';
 	require_once $on_html_api_dir . 'class-wp-html-attribute-token.php';
+	if ( file_exists( $on_html_api_dir . 'class-wp-html-text-replacement.php' ) ) {
+		require_once $on_html_api_dir . 'class-wp-html-text-replacement.php';
+	}
 	require_once $on_html_api_dir . 'class-wp-html-decoder.php';
 	require_once $on_html_api_dir . 'class-wp-html-tag-processor.php';
 }
