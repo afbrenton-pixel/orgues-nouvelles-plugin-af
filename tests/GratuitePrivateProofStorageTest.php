@@ -70,8 +70,11 @@ class GratuitePrivateProofStorageTest extends TestCase {
     }
 
     protected function tearDown(): void {
+        if ( empty( $this->base ) ) {
+            return;
+        }
         $dir = $this->base . '/on-gratuite-prive';
-        foreach ( is_dir( $dir ) ? scandir( $dir ) : array() as $name ) {
+        foreach ( is_dir( $dir ) ? ( scandir( $dir ) ?: array() ) : array() as $name ) {
             if ( is_file( $dir . '/' . $name ) ) { unlink( $dir . '/' . $name ); }
         }
         @rmdir( $this->base . '/on-gratuite-prive' );

@@ -33,7 +33,11 @@ if ( ! function_exists( 'add_filter' ) ) {
 }
 if ( ! function_exists( 'remove_filter' ) ) {
 	function remove_filter( $hook, $callback, $priority = 10 ) {
-		unset( $GLOBALS['on_test_wp_filters'][ $hook ][ $priority ] );
+		foreach ( $GLOBALS['on_test_wp_filters'][ $hook ][ $priority ] ?? array() as $index => $registered ) {
+			if ( $registered === $callback ) {
+				unset( $GLOBALS['on_test_wp_filters'][ $hook ][ $priority ][ $index ] );
+			}
+		}
 		return true;
 	}
 }

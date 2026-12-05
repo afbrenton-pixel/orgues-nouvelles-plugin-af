@@ -7,7 +7,7 @@ require_once dirname( __DIR__ ) . '/includes/subscriptions/lifecycle.php';
 
 if ( ! function_exists( 'wcs_add_time' ) ) {
 	/** Simule WooCommerce Subscriptions : ajoute « interval » périodes à un horodatage. */
-	function wcs_add_time( $interval, $period, $from_timestamp ) {
+	function wcs_add_time( $interval, $period, $from_timestamp, $timezone = 'gmt' ) {
 		return strtotime( '+' . (int) $interval . ' ' . $period, $from_timestamp );
 	}
 }

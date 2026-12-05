@@ -17,7 +17,7 @@ class RessourcesFunctionsTest extends TestCase {
 		if ( ! defined( 'ABSPATH' ) ) { define( 'ABSPATH', sys_get_temp_dir() . '/' ); }
 		if ( ! function_exists( 'wp_kses_post' ) ) { function wp_kses_post( $text ) { return $text; } }
 		if ( ! function_exists( 'pods_field' ) ) {
-			function pods_field( $name ) { return $GLOBALS['on_test_pods'][ $name ] ?? ''; }
+			function pods_field( $name, $single = false ) { return $GLOBALS['on_test_pods'][ $name ] ?? ''; }
 		}
 		if ( ! function_exists( 'get_permalink' ) ) { function get_permalink() { return 'https://example.test/ressource/'; } }
 		if ( ! function_exists( 'get_post_type' ) ) { function get_post_type() { return $GLOBALS['on_test_type'] ?? 'post'; } }
