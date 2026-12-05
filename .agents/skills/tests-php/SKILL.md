@@ -32,7 +32,7 @@ vendor/bin/phpunit tests/MonTest.php    # un fichier
    * @preserveGlobalState disabled
    */
   ```
-  et déclare les fonctions dans `setUp()`, pas en haut du fichier (le haut du fichier s'exécute aussi dans le processus principal). Exemples : `tests/VignettesDuplicationTest.php`, `tests/SubscriptionTest.php`.
+  Chaque test tourne alors dans son propre processus, donc ses fonctions simulées ne gênent pas les autres fichiers. Dans les tests actuels (`tests/VignettesDuplicationTest.php`, `tests/RessourcesFunctionsTest.php`), les fonctions simulées sont déclarées en haut du fichier sous `if ( ! function_exists( ... ) )`, et `setUp()` remet à zéro les données qu'elles lisent (`$GLOBALS`). Garder ce schéma.
 - **Un test passe seul et échoue dans la suite** (ou l'inverse) : c'est presque toujours ce mélange. Lancer le fichier seul puis la suite complète.
 - **`GLOB_BRACE`** n'existe pas partout : utiliser `scandir`.
 - **Textes** : tout texte écrit en français dans `__()` doit avoir sa traduction anglaise dans `languages/orgues-nouvelles-en_GB.mo` (voir `docs/gratuite.md`, section traductions), sinon `GratuiteTranslationsTest` échoue.

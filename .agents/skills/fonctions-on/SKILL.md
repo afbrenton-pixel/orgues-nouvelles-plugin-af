@@ -12,7 +12,7 @@ Le plugin partage PHP avec WordPress, WooCommerce, Pods, Elementor et d'autres e
 - **Classes** : `ON_` + mots en majuscule initiale séparés par des tirets bas (`ON_Online_Reader`, `ON_Gratuite_Form_Action`).
 - **Constantes** : `ON_` en majuscules (`ON_VIGNETTES_CPT`).
 - **Filtres et actions que le plugin déclare** : `on_` + sujet.
-- **Fichiers** : un sujet par fichier, en minuscules avec des tirets, dans le dossier du module (`includes/vignettes/duplication.php`).
+- **Fichiers** : un sujet par fichier, en minuscules avec des tirets, dans le dossier du module (`includes/vignettes/creation-en-masse.php`).
 - **Meta et options** : préfixe `_on_` pour les données internes (`_on_student_proof_approved_at`).
 
 ## À respecter
