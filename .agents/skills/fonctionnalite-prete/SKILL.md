@@ -5,7 +5,7 @@ description: Checklist « fonctionnalité prête » du plugin orgues-nouvelles-p
 
 # Fonctionnalité prête : checklist
 
-Skills liées : `fonctions-on`, `chargement-fichiers`, `tests-php`, `commentaires-francais`, `decoupage-pr`.
+Skills liées : `fonctions-on`, `chargement-fichiers`, `tests-php`, `commentaires-francais`, `decoupage-pr`, `modifier-existant`.
 
 Chaque case se prouve (commande lancée, lien du run CI), elle ne se coche pas de mémoire.
 
@@ -26,5 +26,5 @@ Chaque case se prouve (commande lancée, lien du run CI), elle ne se coche pas d
 - [ ] Le workflow « Tests » est vert sur la PR.
 - [ ] La PR ne contient qu'une fonctionnalité, rien de hors sujet dans le diff (skill `decoupage-pr`).
 - [ ] Aucun secret ni fichier local committé.
-- [ ] Modifier le plugin existant plutôt que d'ajouter un fichier branché par un hook, sauf besoin réel.
+- [ ] Comportement existant modifié dans son fichier, pas réécrit par un nouveau fichier branché par un hook (skill `modifier-existant`).
 - [ ] PR en brouillon tant que ce qui précède n'est pas vrai, aucune fusion sans accord du mainteneur.

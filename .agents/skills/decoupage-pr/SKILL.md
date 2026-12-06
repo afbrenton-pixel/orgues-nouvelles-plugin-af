@@ -27,4 +27,4 @@ Leçon des PR #30 et #31 : des modifications hors sujet s'y étaient glissées, 
 - Signaler tout changement hors sujet et demander de le retirer ou de le sortir dans une autre PR.
 - Une PR qui change plusieurs sujets sans lien se découpe avant d'être relue en détail.
 
-Skills liées : `fonctionnalite-prete`, `chargement-fichiers`, `commentaires-francais`.
+Skills liées : `modifier-existant`, `fonctionnalite-prete`, `chargement-fichiers`, `commentaires-francais`.
