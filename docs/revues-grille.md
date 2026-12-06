@@ -21,11 +21,11 @@ Par le **début du nom** des produits, suivi du numéro. Réglable dans l'onglet
 | Numérique | `ONED` | ONED74 |
 | Cahier de partitions | `CahPart` | CahPart74 |
 
-Un produit « Orgues Nouvelles n°69 (en téléchargement) » compte comme numérique. Le filtre `on_revues_grille_numeros` permet d'ajuster la liste. Un numéro n'est affiché qu'une fois : par son produit papier, sinon son numérique, sinon son cahier.
+Un produit au nom du papier mais téléchargeable ou virtuel (ex. « Orgues Nouvelles n°69 (en téléchargement) ») compte comme numérique : le type se lit sur le produit (téléchargeable / virtuel), pas dans son nom. Le filtre `on_revues_grille_numeros` permet d'ajuster la liste. Un numéro n'est affiché qu'une fois : par son produit papier, sinon son numérique, sinon son cahier.
 
 ## Limites connues
 - La reconnaissance par le nom suppose que les produits gardent leurs noms (`ONED…`, `CahPart…`). Si le webmaster préfère une liaison par champ (Pods), seule la fonction `on_revues_grille_numeros()` est à changer.
-- Le prix affiché est le prix normal du produit. Pour un compte qui a déjà les droits, le site rend ces produits gratuits : le prix affiché est alors 0 €.
+- Le prix affiché est le prix courant du produit (promotion comprise). Pour un compte qui a déjà les droits, le site rend ces produits gratuits : le prix affiché est alors 0 €.
 
 ## Version anglaise
 Pas de papier en anglais : créer un second modèle de boucle (image + « Choix d'achat du numéro » avec début de nom papier **vide**, numérique `Orgues-Nouvelles`, cahier `Orgues Nouvelles Music Booklet`, « Papier épuisé » vide, libellés en anglais), une page liée en anglais avec l'ID de requête `revues_numeros_en`, et les textes du « Total du choix » et du bouton en anglais.

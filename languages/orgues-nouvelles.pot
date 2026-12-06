@@ -1640,3 +1640,11 @@ msgstr ""
 #: includes/elementor/widgets/revues-choix.php
 msgid "Couleur de la précision"
 msgstr ""
+
+#: includes/elementor/widgets/revues-total.php
+msgid "Message : ajout partiel"
+msgstr ""
+
+#: includes/elementor/widgets/revues-total.php
+msgid "Un article n'a pas pu être ajouté. Les articles déjà ajoutés sont dans votre panier : vérifiez-le avant de continuer."
+msgstr ""

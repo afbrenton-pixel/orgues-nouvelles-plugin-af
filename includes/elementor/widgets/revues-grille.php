@@ -49,6 +49,18 @@ function on_revues_grille_numero_du_nom($name, $prefix)
 }
 
 /**
+ * Le produit est-il une version numérique ? Oui s'il est téléchargeable ou virtuel
+ * (le papier est un produit physique) : aucun mot du nom n'est lu.
+ *
+ * @param WC_Product $p Produit.
+ * @return bool
+ */
+function on_revues_grille_est_numerique($p)
+{
+    return (bool) ($p->is_downloadable() || $p->is_virtual());
+}
+
+/**
  * Regroupe les produits publiés par numéro.
  *
  * @param array $prefixes Clés : papier, numerique, cahier (débuts de nom).
@@ -94,8 +106,8 @@ function on_revues_grille_numeros($prefixes)
             } else {
                 $n = on_revues_grille_numero_du_nom($nom, $prefixes['papier']);
                 if ($n) {
-                    // « Orgues Nouvelles n°69 (en téléchargement) » : c'est le numérique.
-                    $slot = preg_match('/t[ée]l[ée]charg|download/iu', $nom) ? 'numerique' : 'papier';
+                    // Un produit au nom du papier mais téléchargeable (ex. « n°69 (en téléchargement) ») est le numérique.
+                    $slot = on_revues_grille_est_numerique($p) ? 'numerique' : 'papier';
                 }
             }
         }

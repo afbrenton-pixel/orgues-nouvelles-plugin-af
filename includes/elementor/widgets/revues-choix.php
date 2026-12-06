@@ -189,7 +189,7 @@ class ON_Revues_Choix extends Widget_Base
                 }
                 continue;
             }
-            $prix = $demo ? 22 : (float) $prod->get_regular_price();
+            $prix = $demo ? 22 : (float) $prod->get_price();
             echo '<label class="on-revues-o"><input type="checkbox" data-g="' . (int) $numero . '" data-k="' . esc_attr($o[0]) . '" data-id="' . (int) ($demo ? 0 : $prod->get_id()) . '" data-p="' . esc_attr($prix) . '">';
             echo '<span><b>' . esc_html($o[1]) . '</b>';
             if ($o[2] !== '') {
