@@ -142,7 +142,9 @@ function on_retrict_magazines_logged_out_visible($condition)
     if ($condition !== 'visible_only_logged_out') {
         return null;
     }
-    if (class_exists('\\Elementor\\Plugin') && \Elementor\Plugin::$instance->editor->is_edit_mode()) {
+    // Elementor peut ne pas être initialisé (WP-CLI, requête REST, démarrage précoce) : on vérifie l'instance et l'éditeur.
+    $elementor = class_exists('\\Elementor\\Plugin') ? \Elementor\Plugin::$instance : null;
+    if ($elementor && isset($elementor->editor) && $elementor->editor->is_edit_mode()) {
         return true;
     }
     return !is_user_logged_in();

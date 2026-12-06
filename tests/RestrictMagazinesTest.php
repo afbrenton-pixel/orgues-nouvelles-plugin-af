@@ -72,4 +72,21 @@ class RestrictMagazinesTest extends TestCase {
 	public function test_logged_out_choice_is_translated() {
 		$this->assertStringContainsString( 'Seulement les visiteurs non connectés', file_get_contents( dirname( __DIR__ ) . '/languages/orgues-nouvelles.pot' ) );
 	}
+
+	public function test_elementor_not_initialised_does_not_break() {
+		// Classe Elementor présente mais instance vide (WP-CLI, REST) : pas d'erreur fatale.
+		eval( 'namespace Elementor; class Plugin { public static $instance = null; }' );
+		$this->assertTrue( on_retrict_magazines_elementor_should_render_element( true, $this->element( 'visible_only_logged_out' ) ) );
+		$GLOBALS['on_test_connecte'] = true;
+		$this->assertFalse( on_retrict_magazines_elementor_should_render_element( true, $this->element( 'visible_only_logged_out' ) ) );
+	}
+
+	public function test_elementor_editor_keeps_the_element_visible() {
+		$GLOBALS['on_test_connecte'] = true;
+		eval( 'namespace Elementor; class Plugin { public static $instance; } class Test_Editor { public function is_edit_mode() { return true; } }' );
+		$instance         = new \stdClass();
+		$instance->editor = new \Elementor\Test_Editor();
+		\Elementor\Plugin::$instance = $instance;
+		$this->assertTrue( on_retrict_magazines_elementor_should_render_element( true, $this->element( 'visible_only_logged_out' ) ) );
+	}
 }
