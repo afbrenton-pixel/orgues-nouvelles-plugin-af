@@ -53,3 +53,7 @@ Remplace le bloc HTML provisoire des modèles. À glisser dans le modèle de pag
 - Les textes sont écrits en français avec le système de traduction de WordPress (domaine `orgues-nouvelles`) ; l’anglais est dans `languages/orgues-nouvelles-en_GB.po`. Les enregistrements sont repérés par les liens `.mp3` du PDF.
 - Pas d'extrait pour les visiteurs sans droit dans cette première version.
 - Fichiers : `includes/elementor/widgets/online-reader.php`, `assets/js/online-reader.js`, `assets/css/online-reader.css` (PDF.js 3.11.174 depuis cdnjs, chargé seulement quand l'élément est sur la page).
+
+## Visibilité aux magazines : visiteurs non connectés
+
+Dans l'onglet Avancé de tout élément Elementor, la liste « Visibilité aux magazines » (section « Abonnés Magazines ») propose, en plus de « Visible pour tous », « Seulement les abonnés » et « Seulement les non abonnés », le choix **« Seulement les visiteurs non connectés »**. Il sert, par exemple, à poser un bouton « Se connecter » que ne voit plus la personne connectée. Il ne dépend ni du numéro de la page ni des plans d'abonnement : seul compte le fait d'être connecté. Dans l'éditeur Elementor, l'élément reste visible. Code : `includes/products/restrict-magazines.php`, test : `tests/RestrictMagazinesTest.php`.

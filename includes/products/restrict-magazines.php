@@ -24,6 +24,7 @@ function on_register_visibility_controls($element) {
             'visible_to_everyone' => __('Visible pour tous', 'orgues-nouvelles'),
             'visible_only_subscribers' => __('Seulement les abonnés', 'orgues-nouvelles'),
             'hidden_for_subscribers' => __('Seulement les non abonnés', 'orgues-nouvelles'),
+            'visible_only_logged_out' => __('Seulement les visiteurs non connectés', 'orgues-nouvelles'),
         ],
         'multiple' => false,
         'show_label' => true,
@@ -127,10 +128,35 @@ function on_ajouter_numero_apres_achat($order_id)
 add_action('woocommerce_order_status_processing', 'on_ajouter_numero_apres_achat');
 add_action('woocommerce_order_status_completed', 'on_ajouter_numero_apres_achat');
 
+/**
+ * L'élément est-il réservé aux visiteurs non connectés, et ce visiteur doit-il le voir ?
+ *
+ * Contrairement aux autres choix, celui-ci ne dépend pas du numéro de la page : seul
+ * compte le fait d'être connecté. Dans l'éditeur Elementor tout reste visible.
+ *
+ * @param string $condition Valeur du réglage « Visibilité aux magazines ».
+ * @return bool|null Vrai ou faux pour ce choix ; null si le réglage est un autre choix.
+ */
+function on_retrict_magazines_logged_out_visible($condition)
+{
+    if ($condition !== 'visible_only_logged_out') {
+        return null;
+    }
+    if (class_exists('\\Elementor\\Plugin') && \Elementor\Plugin::$instance->editor->is_edit_mode()) {
+        return true;
+    }
+    return !is_user_logged_in();
+}
+
 function on_retrict_magazines_elementor_should_render_element($should_render, $widget)
 {
     if ($widget->get_settings(ON_VISIBILITY_CONDITION) === 'visible_to_everyone' || is_preview()) {
         return $should_render;
+    }
+
+    $logged_out_visible = on_retrict_magazines_logged_out_visible($widget->get_settings(ON_VISIBILITY_CONDITION));
+    if ($logged_out_visible !== null) {
+        return $should_render && $logged_out_visible;
     }
 
     $numero = pods_field('numero', true);
@@ -160,6 +186,11 @@ function on_retrict_magazines_elementor_maybe_render_content_restricted_message_
 
     if (is_preview()) {
         return '<div class="restrict-preview '.($widget->get_settings(ON_VISIBILITY_CONDITION) === 'hidden_for_subscribers' ? 'hidden' : 'visible').'">' . $content . '</div>';
+    }
+
+    $logged_out_visible = on_retrict_magazines_logged_out_visible($widget->get_settings(ON_VISIBILITY_CONDITION));
+    if ($logged_out_visible !== null) {
+        return $logged_out_visible ? $content : '';
     }
 
     $numero = pods_field('numero', true);

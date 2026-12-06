@@ -1473,3 +1473,7 @@ msgstr "Duplicate"
 #: includes/vignettes/duplication.php:149
 msgid "Vignette introuvable."
 msgstr "Vignette not found."
+
+#: includes/products/restrict-magazines.php:27
+msgid "Seulement les visiteurs non connectés"
+msgstr "Logged-out visitors only"
