@@ -46,6 +46,11 @@ function on_load_plugin() {
         require_once(__DIR__ . '/includes/acymailing/bootstrap.php');
     }
     
+    // Pages « Voir en ligne » d'AcyMailing : balise viewport pour l'affichage sur téléphone
+    if (is_plugin_active('acymailing/index.php')) {
+        require_once(__DIR__ . '/includes/acymailing/archive-viewport.php');
+    }
+
     // Charger les modules de gestion des commandes WooCommerce
     if (is_plugin_active('woocommerce/woocommerce.php')) {
         require_once(__DIR__ . '/includes/orders/complete-order.php');
