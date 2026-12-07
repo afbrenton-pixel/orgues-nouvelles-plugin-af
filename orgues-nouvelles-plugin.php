@@ -95,6 +95,7 @@ function on_load_plugin() {
         require_once(__DIR__ . '/includes/vignettes/affichage.php');
         require_once(__DIR__ . '/includes/vignettes/creation-en-masse.php');
         require_once(__DIR__ . '/includes/vignettes/duplication.php');
+        require_once(__DIR__ . '/includes/frontend/playlist-cd.php');
     }
     
     // Charger les modules frontend
@@ -161,6 +162,11 @@ function on_register_elementor_widget( $widgets_manager ) {
     if (function_exists('on_usage_page_product')) {
         require_once(__DIR__ . '/includes/elementor/widgets/online-reader.php');
         $widgets_manager->register( new \ON_Online_Reader() );
+    }
+    // Pistes du CD d'un numéro
+    if (function_exists('on_playlist_cd_html')) {
+        require_once(__DIR__ . '/includes/elementor/widgets/playlist-cd.php');
+        $widgets_manager->register( new \ON_Playlist_CD() );
     }
 }
 
