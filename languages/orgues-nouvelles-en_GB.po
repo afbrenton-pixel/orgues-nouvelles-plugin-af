@@ -1473,3 +1473,11 @@ msgstr "Duplicate"
 #: includes/vignettes/duplication.php:149
 msgid "Vignette introuvable."
 msgstr "Vignette not found."
+
+#: includes/elementor/widgets/playlist-cd.php:29
+msgid "Pistes du CD"
+msgstr "Tracks of the CD"
+
+#: includes/elementor/widgets/playlist-cd.php:51
+msgid "Aucun lecteur à afficher : la page n'a pas de CD relié (champ « page_cd »), ou la page du CD n'est pas publiée, ou elle n'a pas de playlist."
+msgstr "No player to display: the page has no linked CD (field “page_cd”), or the CD page is not published, or it has no playlist."

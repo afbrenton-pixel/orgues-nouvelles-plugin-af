@@ -1474,3 +1474,11 @@ msgstr ""
 #: includes/vignettes/duplication.php:149
 msgid "Vignette introuvable."
 msgstr ""
+
+#: includes/elementor/widgets/playlist-cd.php:29
+msgid "Pistes du CD"
+msgstr ""
+
+#: includes/elementor/widgets/playlist-cd.php:51
+msgid "Aucun lecteur à afficher : la page n'a pas de CD relié (champ « page_cd »), ou la page du CD n'est pas publiée, ou elle n'a pas de playlist."
+msgstr ""

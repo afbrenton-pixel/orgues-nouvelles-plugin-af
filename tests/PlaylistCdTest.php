@@ -3,7 +3,7 @@
 use PHPUnit\Framework\TestCase;
 
 /**
- * Code court [on_playlist_cd] : lecteur des pistes du CD relié à la page d'un numéro.
+ * Lecteur des pistes du CD relié à la page d'un numéro (élément Elementor « Pistes du CD »).
  *
  * Chaque test tourne dans son propre processus : les fonctions WordPress simulées ici
  * ne doivent pas se mélanger à celles des autres fichiers de test.
@@ -14,7 +14,6 @@ use PHPUnit\Framework\TestCase;
 class PlaylistCdTest extends TestCase {
 	protected function setUp(): void {
 		require_once __DIR__ . '/wp-stubs.php';
-		if ( ! function_exists( 'add_shortcode' ) ) { function add_shortcode( $tag, $callback ) { $GLOBALS['on_test_shortcodes'][ $tag ] = $callback; } }
 		if ( ! function_exists( 'shortcode_exists' ) ) { function shortcode_exists( $tag ) { return ! empty( $GLOBALS['on_test_cue'] ); } }
 		if ( ! function_exists( 'do_shortcode' ) ) { function do_shortcode( $code ) { return '[rendu ' . $code . ']'; } }
 		if ( ! function_exists( 'get_the_ID' ) ) { function get_the_ID() { return $GLOBALS['on_test_page'] ?? 0; } }
@@ -33,37 +32,43 @@ class PlaylistCdTest extends TestCase {
 		);
 	}
 
-	public function test_shortcode_is_registered() {
-		$this->assertSame( 'on_playlist_cd_shortcode', $GLOBALS['on_test_shortcodes']['on_playlist_cd'] );
+	public function test_renders_the_player_of_the_related_cd() {
+		$this->assertSame( '<div class="on-playlist-cd">[rendu [cue id="30"]]</div>', on_playlist_cd_html() );
 	}
 
-	public function test_renders_the_player_of_the_related_cd() {
-		$this->assertSame( '<div class="on-playlist-cd">[rendu [cue id="30"]]</div>', on_playlist_cd_shortcode() );
+	public function test_renders_the_player_for_a_given_page() {
+		$GLOBALS['on_test_page'] = 0;
+		$this->assertSame( '<div class="on-playlist-cd">[rendu [cue id="30"]]</div>', on_playlist_cd_html( 10 ) );
+	}
+
+	public function test_nothing_without_any_page() {
+		$GLOBALS['on_test_page'] = 0;
+		$this->assertSame( '', on_playlist_cd_html() );
 	}
 
 	public function test_nothing_without_related_cd() {
 		$GLOBALS['on_test_pods'][10] = array();
-		$this->assertSame( '', on_playlist_cd_shortcode() );
+		$this->assertSame( '', on_playlist_cd_html() );
 	}
 
 	public function test_nothing_when_the_cd_page_is_not_published() {
 		$GLOBALS['on_test_status'] = array( 20 => 'draft' );
-		$this->assertSame( '', on_playlist_cd_shortcode() );
+		$this->assertSame( '', on_playlist_cd_html() );
 	}
 
 	public function test_nothing_without_playlist() {
 		$GLOBALS['on_test_pods'][20] = array();
-		$this->assertSame( '', on_playlist_cd_shortcode() );
+		$this->assertSame( '', on_playlist_cd_html() );
 	}
 
 	public function test_nothing_when_cue_is_not_active() {
 		$GLOBALS['on_test_cue'] = false;
-		$this->assertSame( '', on_playlist_cd_shortcode() );
+		$this->assertSame( '', on_playlist_cd_html() );
 	}
 
 	public function test_nothing_outside_a_page() {
 		$GLOBALS['on_test_page'] = 0;
-		$this->assertSame( '', on_playlist_cd_shortcode() );
+		$this->assertSame( '', on_playlist_cd_html() );
 	}
 
 	public function test_relation_value_shapes() {
