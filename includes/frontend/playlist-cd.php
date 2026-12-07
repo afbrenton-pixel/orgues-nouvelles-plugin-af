@@ -4,10 +4,11 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Code court [on_playlist_cd] : lecteur des pistes du CD d'un numéro, sur la page du numéro.
+ * Lecteur des pistes du CD d'un numéro, sur la page du numéro (élément Elementor
+ * « Pistes du CD », voir includes/elementor/widgets/playlist-cd.php).
  *
  * La page du numéro est reliée à la page du CD par le champ Pods « page_cd ». La page du CD
- * porte la playlist dans son champ Pods « playlist », que lit le lecteur Cue. Le code court
+ * porte la playlist dans son champ Pods « playlist », que lit le lecteur Cue. L'élément
  * reprend cette playlist avec le même lecteur que la page du CD.
  *
  * Voir docs/playlist-cd.md.
@@ -34,13 +35,15 @@ function on_playlist_cd_value_to_id($value)
 }
 
 /**
- * Code court [on_playlist_cd] : lecteur de pistes du CD relié à la page du numéro, ou ''.
+ * Lecteur de pistes du CD relié à la page du numéro, ou '' s'il n'y a rien à afficher
+ * (pas de CD relié, CD non publié, pas de playlist, ou Cue absent).
  *
+ * @param int $page_id Page du numéro ; 0 : la page affichée (ou prévisualisée dans l'éditeur).
  * @return string
  */
-function on_playlist_cd_shortcode()
+function on_playlist_cd_html($page_id = 0)
 {
-    $page_id = get_the_ID();
+    $page_id = $page_id ? (int) $page_id : (int) get_the_ID();
     if (!$page_id || !function_exists('pods_field') || !shortcode_exists('cue')) {
         return '';
     }
@@ -54,4 +57,3 @@ function on_playlist_cd_shortcode()
     }
     return '<div class="on-playlist-cd">' . do_shortcode('[cue id="' . $playlist_id . '"]') . '</div>';
 }
-add_shortcode('on_playlist_cd', 'on_playlist_cd_shortcode');
