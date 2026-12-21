@@ -31,7 +31,8 @@ function on_gratuite_ensure_account( $email, $first, $last, $lang = 'fr' ) {
         return on_gratuite_account_url( $lang );
     };
     add_filter( 'woocommerce_get_myaccount_page_permalink', $account_page, 99 );
-    $user_id = wc_create_new_customer( $email, $login, '' );
+    // Name given at creation: AcyMailing copies the new account at this moment, before any later update.
+    $user_id = wc_create_new_customer( $email, $login, '', on_gratuite_new_customer_args( $first, $last ) );
     remove_filter( 'woocommerce_get_myaccount_page_permalink', $account_page, 99 );
     if ( $switched ) {
         restore_previous_locale();
