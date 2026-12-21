@@ -1474,3 +1474,7 @@ msgstr ""
 #: includes/vignettes/duplication.php:149
 msgid "Vignette introuvable."
 msgstr ""
+
+#: includes/gratuite/subscription-admin.php:46
+msgid "Acceptation interrompue : l'abonnement et la commande existent déjà. Cliquez sur « Accepter la demande » pour la terminer, rien ne sera créé en double."
+msgstr ""

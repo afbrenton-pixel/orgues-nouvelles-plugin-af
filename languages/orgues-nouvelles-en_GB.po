@@ -1515,3 +1515,6 @@ msgstr "Cookie name"
 msgid "Valeur"
 msgstr "Value"
 
+#: includes/gratuite/subscription-admin.php:46
+msgid "Acceptation interrompue : l'abonnement et la commande existent déjà. Cliquez sur « Accepter la demande » pour la terminer, rien ne sera créé en double."
+msgstr "Acceptance interrupted: the subscription and the order already exist. Click \"Accept the request\" to finish it, nothing will be created twice."

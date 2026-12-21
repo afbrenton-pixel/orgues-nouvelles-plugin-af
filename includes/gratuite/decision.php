@@ -137,6 +137,11 @@ function on_gratuite_accept( $post_id, $user_id ) {
     if ( ! on_gratuite_lock_acquire( $post_id ) ) {
         return on_gratuite_busy_error();
     }
+    // Creating the account, the subscription and the order, then activating them, can take about twenty seconds:
+    // more time than the default limit of some servers (an acceptance died half-way on 20 December 2026).
+    if ( function_exists( 'set_time_limit' ) ) {
+        @set_time_limit( 120 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+    }
     try {
         wp_cache_delete( $post_id, 'post_meta' ); // State read after the lock, never from a stale cache.
         return on_gratuite_accept_locked( $post_id, $user_id );
