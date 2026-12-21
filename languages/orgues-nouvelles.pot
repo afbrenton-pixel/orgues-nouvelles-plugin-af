@@ -1474,3 +1474,7 @@ msgstr ""
 #: includes/vignettes/duplication.php:149
 msgid "Vignette introuvable."
 msgstr ""
+
+#: includes/gratuite/proof-column.php:18
+msgid "Supprimé"
+msgstr ""
