@@ -1515,3 +1515,47 @@ msgstr "Cookie name"
 msgid "Valeur"
 msgstr "Value"
 
+
+#: includes/gratuite/requester-notice.php
+msgid "Orgues Nouvelles : demande d'abonnement gratuit déposée pour %s"
+msgstr "Orgues Nouvelles: free subscription request filed for %s"
+
+#: includes/gratuite/requester-notice.php
+msgid "Vous venez de déposer, depuis votre compte, une demande d'abonnement numérique gratuit à Orgues Nouvelles (offre pour les jeunes jusqu'à 26 ans) pour %s."
+msgstr "You have just submitted, from your account, a request for a free digital subscription to Orgues Nouvelles (offer for young people up to 26) for %s."
+
+#: includes/gratuite/requester-notice.php
+msgid "Un e-mail de confirmation vient d'être envoyé à l'adresse suivante :"
+msgstr "A confirmation e-mail has just been sent to the following address:"
+
+#: includes/gratuite/requester-notice.php
+msgid "Cette personne doit cliquer sur le lien qu'il contient dans les %d jours, sans quoi la demande et le document envoyé seront supprimés. Pensez à lui dire de vérifier ses courriers indésirables (spam)."
+msgstr "This person must click the link it contains within %d days, otherwise the request and the document sent will be deleted. Please remind them to check their junk (spam) folder."
+
+#: includes/gratuite/requester-notice.php
+msgid "Si cette adresse contient une erreur, la personne ne recevra pas le message : refaites alors une demande depuis le formulaire, en corrigeant l'adresse :"
+msgstr "If this address contains a mistake, the person will not receive the message: please submit the request again from the form, correcting the address:"
+
+#: includes/gratuite/requester-notice.php
+msgid "Bien cordialement,"
+msgstr "Kind regards,"
+
+#: includes/gratuite/requester-notice.php
+msgid "Demande faite par un autre compte"
+msgstr "Request made from another account"
+
+#: includes/gratuite/requester-notice.php
+msgid "Demande faite par la personne elle-même."
+msgstr "Request made by the person themselves."
+
+#: includes/gratuite/requester-notice.php
+msgid "Compte du demandeur introuvable (n° %d)."
+msgstr "Requester's account not found (no. %d)."
+
+#: includes/gratuite/requester-notice.php
+msgid "Compte n° %d"
+msgstr "Account no. %d"
+
+#: includes/gratuite/requester-notice.php
+msgid "À recontacter si la personne ne confirme pas sa demande."
+msgstr "To contact again if the person does not confirm their request."

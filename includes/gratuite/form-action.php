@@ -197,5 +197,7 @@ function on_gratuite_process_submission( $record, $ajax_handler ) {
         on_gratuite_erase_request( $post_id );
         return $fail( 'technical' );
     }
+    // Request made from another account: the requester is told at once where the link went (requester-notice.php).
+    on_gratuite_send_requester_notice( $post_id, $data );
     return $post_id;
 }

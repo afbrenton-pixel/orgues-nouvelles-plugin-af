@@ -14,6 +14,7 @@ require_once __DIR__ . '/authorization.php';
 require_once __DIR__ . '/form-action.php';
 require_once __DIR__ . '/confirmation.php';
 require_once __DIR__ . '/confirmation-admin.php';
+require_once __DIR__ . '/requester-notice.php';
 require_once __DIR__ . '/emails.php';
 require_once __DIR__ . '/subscription-rules.php';
 require_once __DIR__ . '/subscription.php';
