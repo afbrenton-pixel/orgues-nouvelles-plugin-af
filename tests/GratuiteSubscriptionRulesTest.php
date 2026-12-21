@@ -60,4 +60,17 @@ class GratuiteSubscriptionRulesTest extends TestCase {
     public function test_duplicate_lines() {
         $this->assertSame( array( 'Compte n° 12 (a@b.c)' ), on_gratuite_duplicate_lines( array( array( 'kind' => 'Compte', 'id' => 12, 'label' => 'a@b.c' ) ) ) );
     }
+
+    public function test_new_customer_gets_first_and_last_name_at_creation() {
+        $this->assertSame(
+            array( 'first_name' => 'Noa', 'last_name' => 'Martin', 'display_name' => 'Noa Martin', 'nickname' => 'Noa Martin' ),
+            on_gratuite_new_customer_args( ' Noa ', 'Martin ' )
+        );
+    }
+
+    public function test_new_customer_with_only_a_first_name_keeps_the_default_display_name() {
+        $args = on_gratuite_new_customer_args( '', '' );
+        $this->assertArrayNotHasKey( 'display_name', $args );
+        $this->assertSame( 'Noa', on_gratuite_new_customer_args( 'Noa', '' )['display_name'] );
+    }
 }
