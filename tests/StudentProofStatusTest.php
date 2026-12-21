@@ -2,10 +2,15 @@
 
 use PHPUnit\Framework\TestCase;
 
+if ( ! defined( 'ABSPATH' ) ) {
+    define( 'ABSPATH', sys_get_temp_dir() . '/' );
+}
 if ( ! class_exists( 'WC_Order' ) ) {
     class WC_Order {}
 }
 
+require_once __DIR__ . '/wp-stubs.php';
+require_once dirname( __DIR__ ) . '/includes/subscriptions/lifecycle.php';
 require_once dirname( __DIR__ ) . '/includes/orders/student-proof-status.php';
 require_once dirname( __DIR__ ) . '/includes/orders/complete-order.php';
 
@@ -246,9 +251,16 @@ class StudentProofStatusTest extends TestCase {
         $order = new ON_Student_Proof_Test_Order();
         on_student_proof_before_save( $order );
         $order->paid = 123;
-        on_student_proof_approve( $order, 12 );
+        // Tant que le justificatif n'est pas validé, une commande virtuelle n'est pas terminée.
+        $order->status = 'processing';
         on_complete_order( 123, 'awaiting-proof', 'processing', $order );
         $this->assertSame( 'processing', $order->status );
+        // Une fois le justificatif validé, elle suit la règle normale et passe à « terminée ».
+        $order->status = 'awaiting-proof';
+        on_student_proof_approve( $order, 12 );
+        $this->assertSame( 'processing', $order->status );
+        on_complete_order( 123, 'awaiting-proof', 'processing', $order );
+        $this->assertSame( 'completed', $order->status );
         $ordinary = new ON_Student_Proof_Test_Order();
         $ordinary->status = 'processing';
         on_complete_order( 123, 'pending', 'processing', $ordinary );

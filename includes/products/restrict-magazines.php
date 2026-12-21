@@ -127,6 +127,70 @@ function on_ajouter_numero_apres_achat($order_id)
 add_action('woocommerce_order_status_processing', 'on_ajouter_numero_apres_achat');
 add_action('woocommerce_order_status_completed', 'on_ajouter_numero_apres_achat');
 
+if (!function_exists('on_magazine_acces_autorise')) {
+    /**
+     * Indique si l'utilisateur courant a accès au numéro de la page affichée.
+     *
+     * Règle commune à l'ancienne section « Abonnés Magazines » et à la condition
+     * d'affichage Elementor « Abonnés Magazine ».
+     *
+     * @param array|string $plans Formules retenues, en minuscules (on, oned, oneda). Vide : toutes.
+     * @return bool|null Null quand la page n'a pas de numéro (aucune restriction possible).
+     */
+    function on_magazine_acces_autorise($plans = array())
+    {
+        $numero = pods_field('numero', true);
+        if (!$numero) {
+            return null;
+        }
+        $numeros = on_liste_numeros(array_values(array_filter((array) $plans)));
+        return array_search($numero, $numeros) !== false;
+    }
+}
+
+if (!function_exists('on_condition_abonnes_resultat')) {
+    /**
+     * Applique l'opérateur « est / n'est pas » de la condition « Abonnés Magazine ».
+     *
+     * @param string $comparator 'is' ou 'is_not'.
+     * @param bool   $autorise   Résultat de on_magazine_acces_autorise().
+     * @return bool
+     */
+    function on_condition_abonnes_resultat($comparator, $autorise)
+    {
+        return $comparator === 'is_not' ? !$autorise : (bool) $autorise;
+    }
+}
+
+/**
+ * Enregistre la condition d'affichage Elementor Pro « Abonnés Magazine ».
+ * La classe étend une classe d'Elementor Pro : son fichier n'est chargé qu'à ce moment-là.
+ *
+ * @param object $conditions_manager Gestionnaire de conditions d'Elementor Pro.
+ */
+function on_register_condition_abonnes_magazine($conditions_manager)
+{
+    if (!class_exists('\\ElementorPro\\Modules\\DisplayConditions\\Conditions\\Base\\Condition_Base')) {
+        return;
+    }
+    require_once dirname(__DIR__) . '/elementor/conditions/abonnes-magazine.php';
+    $conditions_manager->register_condition_instance(new \ON_Condition_Abonnes_Magazine());
+}
+add_action('elementor/display_conditions/register', 'on_register_condition_abonnes_magazine');
+
+/**
+ * Groupe « Orgues Nouvelles » dans la liste des conditions d'affichage.
+ *
+ * @param object $conditions_manager Gestionnaire de conditions d'Elementor Pro.
+ */
+function on_register_condition_group($conditions_manager)
+{
+    $conditions_manager->add_group('orgues_nouvelles', array(
+        'label' => __('Orgues Nouvelles', 'orgues-nouvelles'),
+    ));
+}
+add_action('elementor/display_conditions/register_groups', 'on_register_condition_group');
+
 function on_retrict_magazines_elementor_should_render_element($should_render, $widget)
 {
     if ($widget->get_settings(ON_VISIBILITY_CONDITION) === 'visible_to_everyone' || is_preview()) {
@@ -137,9 +201,7 @@ function on_retrict_magazines_elementor_should_render_element($should_render, $w
     if (!$numero) {
         return $should_render;
     }
-    $allowed_plans = $widget->get_settings(ON_VISIBILITY_PLANS);
-    $magazines = on_liste_numeros($allowed_plans);
-    $magazine_allowed = array_search($numero, $magazines) !== false;
+    $magazine_allowed = on_magazine_acces_autorise($widget->get_settings(ON_VISIBILITY_PLANS));
     if ($widget->get_settings(ON_VISIBILITY_CONDITION) === 'visible_only_subscribers') {
         $display_message = $widget->get_settings(ON_VISIBILITY_MESSAGE) === 'yes';
         return $magazine_allowed || $display_message;
@@ -168,9 +230,7 @@ function on_retrict_magazines_elementor_maybe_render_content_restricted_message_
     }
     $display_message = $widget->get_settings(ON_VISIBILITY_MESSAGE) === 'yes';
 
-    $allowed_plans = $widget->get_settings(ON_VISIBILITY_PLANS);
-    $magazines = on_liste_numeros($allowed_plans);
-    $magazine_allowed = array_search($numero, $magazines) !== false;
+    $magazine_allowed = on_magazine_acces_autorise($widget->get_settings(ON_VISIBILITY_PLANS));
     switch($widget->get_settings(ON_VISIBILITY_CONDITION)) {
         case 'visible_only_subscribers':
             if (!$magazine_allowed) {

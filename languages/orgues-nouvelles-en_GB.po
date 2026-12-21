@@ -2004,3 +2004,58 @@ msgstr "Magazine page of the music booklet"
 #: includes/gratuite/proof-column.php:18
 msgid "Supprimé"
 msgstr "Deleted"
+
+#: includes/products/restrict-magazines.php
+msgid "Orgues Nouvelles"
+msgstr "Orgues Nouvelles"
+
+#: includes/elementor/conditions/abonnes-magazine.php
+msgid "Abonnés Magazine"
+msgstr "Magazine Subscribers"
+
+#: includes/elementor/conditions/abonnes-magazine.php
+msgid "Est"
+msgstr "Is"
+
+#: includes/elementor/conditions/abonnes-magazine.php
+msgid "N'est pas"
+msgstr "Is not"
+
+#: includes/elementor/conditions/abonnes-magazine.php
+msgid "Formules"
+msgstr "Plans"
+
+#: includes/elementor/conditions/cookie.php
+msgid "Contient"
+msgstr "Contains"
+
+#: includes/elementor/conditions/cookie.php
+msgid "Ne contient pas"
+msgstr "Does not contain"
+
+#: includes/elementor/conditions/cookie.php
+msgid "Existe"
+msgstr "Exists"
+
+#: includes/elementor/conditions/cookie.php
+msgid "N'existe pas"
+msgstr "Does not exist"
+
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Cookie"
+msgstr "Cookie"
+
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Nom du cookie"
+msgstr "Cookie name"
+
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Valeur"
+msgstr "Value"
+
+#: includes/usage/situation.php:34
+msgid ""
+"Seulement si le visiteur ne peut pas lire ce numéro et que la version papier"
+" est en vente"
+msgstr ""
+"Only if the visitor cannot read this issue and the print version is on sale"

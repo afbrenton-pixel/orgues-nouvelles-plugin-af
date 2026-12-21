@@ -1886,3 +1886,9 @@ msgstr ""
 #: includes/gratuite/proof-column.php:18
 msgid "Supprimé"
 msgstr ""
+
+#: includes/usage/situation.php:34
+msgid ""
+"Seulement si le visiteur ne peut pas lire ce numéro et que la version papier"
+" est en vente"
+msgstr ""
