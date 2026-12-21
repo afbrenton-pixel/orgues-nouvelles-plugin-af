@@ -381,3 +381,6 @@ Tous les textes visibles du module (messages du formulaire, e-mails, dates) sont
 - Les dates se traduisent par leur format (`__( 'j F Y' )`, `__( 'd/m/Y' )`).
 - Pour ajouter ou changer un texte : l'écrire en français dans `__()`, mettre à jour le `.pot` et le `.po` (`wp i18n make-pot . languages/orgues-nouvelles.pot`, puis compléter le `.po`), recompiler le `.mo` (`wp i18n make-mo languages`, ou `msgfmt`). Le test `tests/GratuiteTranslationsTest.php` échoue si un texte n'a pas de traduction anglaise dans le `.mo`.
 - Les textes des e-mails restent modifiables dans WooCommerce > Réglages > E-mails (une zone par langue) : leurs valeurs par défaut viennent de ces traductions.
+
+### Avis à l'équipe à chaque décision
+Après « Accepter » ou « Refuser », un e-mail texte part à l'adresse de l'équipe (réglage « e-mail de l'équipe », `etudiant@orgues-nouvelles.org` par défaut) : nom, adresse, type de demande, date de fin (acceptation) ou motif (refus), personne qui a décidé, et si l'e-mail à la personne a pu partir. Jamais de justificatif ni de lien vers lui. Il part après la libération du blocage des e-mails de commande (`includes/gratuite/decision-notice.php`, test `tests/GratuiteDecisionNoticeTest.php`) ; un échec d'envoi ne change pas la décision.
