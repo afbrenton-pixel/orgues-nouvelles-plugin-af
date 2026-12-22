@@ -71,7 +71,7 @@ function on_gratuite_send_requester_notice( $post_id, array $d ) {
         $d['langue'],
         $requester->first_name ?: $requester->display_name,
         $d['prenom'],
-        trim( $d['prenom'] . ' ' . mb_strtoupper( $d['nom'] ) ),
+        trim( $d['prenom'] . ' ' . mb_strtoupper( $d['nom'], 'UTF-8' ) ),
         $d['email'],
         (int) on_gratuite_settings()['confirm_days'],
         on_gratuite_form_url( $d['langue'] )
@@ -97,7 +97,7 @@ function on_gratuite_render_requester_metabox( $post ) {
         return;
     }
     printf( '<p><strong>%s</strong></p>', esc_html( trim( $requester->first_name . ' ' . $requester->last_name ) ?: $requester->display_name ) );
-    printf( '<p><a href="mailto:%1$s">%1$s</a></p>', esc_attr( $requester->user_email ) );
+    printf( '<p><a href="%s">%s</a></p>', esc_url( 'mailto:' . $requester->user_email ), esc_html( $requester->user_email ) );
     printf( '<p><a href="%s">%s</a></p>', esc_url( get_edit_user_link( $id ) ), esc_html( sprintf( __( 'Compte n° %d', 'orgues-nouvelles' ), $id ) ) );
     echo '<p class="description">' . esc_html__( 'À recontacter si la personne ne confirme pas sa demande.', 'orgues-nouvelles' ) . '</p>';
 }
