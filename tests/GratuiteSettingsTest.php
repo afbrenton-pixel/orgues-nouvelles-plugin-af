@@ -59,7 +59,7 @@ class GratuiteSettingsTest extends TestCase {
     }
 
     public function test_form_page_is_read_whatever_shape_the_relationship_field_has() {
-        foreach ( array( 49840, '49840', array( 49840 ), array( '49840' ), array( array( 'ID' => 49840 ) ), array( 5 => array( 'id' => '49840' ) ), array( (object) array( 'ID' => 49840 ) ) ) as $value ) {
+        foreach ( array( 49840, '49840', array( 49840 ), array( '49840' ), array( array( 'ID' => 49840 ) ), array( 5 => array( 'id' => '49840' ) ), array( (object) array( 'ID' => 49840 ) ), (object) array( 'ID' => 49840 ) ) as $value ) {
             $this->set( 'page_formulaire', $value );
             $this->assertSame( 49840, on_gratuite_settings()['form_page_id'], print_r( $value, true ) );
         }

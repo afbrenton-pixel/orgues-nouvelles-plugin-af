@@ -85,12 +85,16 @@ $numeros = array(
 
 // Pour les tests
 if (!function_exists('get_option')) {
-    function get_option($name)
+    function get_option($name, $default = null)
     {
+        // Valeurs de test des réglages (tests/GratuiteSettingsTest.php).
+        if (isset($GLOBALS['on_gratuite_test_options']) && array_key_exists($name, $GLOBALS['on_gratuite_test_options'])) {
+            return $GLOBALS['on_gratuite_test_options'][$name];
+        }
         if ('configuration_orgues-nouvelles_numeros_on' === $name) {
             return $GLOBALS['numeros'];
         }
-        return null;
+        return $default;
     }
 }
 

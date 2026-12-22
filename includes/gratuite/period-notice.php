@@ -26,7 +26,7 @@ function on_gratuite_period_view() {
     $start = (string) ( $s['promo_start'] ?? '' );
     $end   = (string) ( $s['promo_end'] ?? '' );
     $state = on_gratuite_promo_state( $start, $end, on_gratuite_today() );
-    if ( isset( $_GET['gratuite_apercu'] ) && current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+    if ( isset( $_GET['gratuite_apercu'] ) && is_string( $_GET['gratuite_apercu'] ) && current_user_can( 'manage_options' ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
         $map = array( 'avant' => 'not_yet', 'apres' => 'closed', 'ouvert' => 'open' );
         $key = sanitize_key( wp_unslash( $_GET['gratuite_apercu'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         if ( isset( $map[ $key ] ) ) {

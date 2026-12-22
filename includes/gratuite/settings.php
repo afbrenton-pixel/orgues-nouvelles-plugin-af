@@ -68,11 +68,11 @@ function on_gratuite_settings() {
 function on_gratuite_option_id( $value ) {
     if ( is_array( $value ) ) {
         $value = reset( $value );
-        if ( is_array( $value ) ) {
-            $value = $value['ID'] ?? ( $value['id'] ?? 0 );
-        } elseif ( is_object( $value ) ) {
-            $value = $value->ID ?? 0;
-        }
+    }
+    if ( is_array( $value ) ) {
+        $value = $value['ID'] ?? ( $value['id'] ?? 0 );
+    } elseif ( is_object( $value ) ) {
+        $value = $value->ID ?? ( $value->id ?? 0 );
     }
     return ( is_int( $value ) || ( is_string( $value ) && ctype_digit( $value ) ) ) && (int) $value > 0 ? (int) $value : 0;
 }
