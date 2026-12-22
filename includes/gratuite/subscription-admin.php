@@ -42,7 +42,7 @@ function on_gratuite_render_subscription_metabox( $post ) {
         echo '</ul>';
     }
     if ( on_gratuite_can_decide( $status ) && on_gratuite_can_provision() ) {
-        if ( on_gratuite_is_interrupted( $status, $sub_id ) ) {
+        if ( on_gratuite_is_interrupted( $status, $sub_id ) && $sub ) {
             echo '<p><strong>' . esc_html__( 'Acceptation interrompue : l\'abonnement et la commande existent déjà. Cliquez sur « Accepter la demande » pour la terminer, rien ne sera créé en double.', 'orgues-nouvelles' ) . '</strong></p>';
         }
         $accept = wp_nonce_url( admin_url( 'admin-post.php?action=on_gratuite_accept&fiche=' . (int) $post->ID ), 'on_gratuite_decide_' . $post->ID );
