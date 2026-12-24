@@ -1478,3 +1478,7 @@ msgstr ""
 #: includes/gratuite/subscription-admin.php:46
 msgid "Acceptation interrompue : l'abonnement et la commande existent déjà. Cliquez sur « Accepter la demande » pour la terminer, rien ne sera créé en double."
 msgstr ""
+
+#: includes/gratuite/subscription-admin.php
+msgid "Création interrompue : la commande existe mais l'abonnement n'est pas enregistré. Avant d'accepter, regardez dans WooCommerce s'il existe un abonnement lié à cette commande, annulez-le puis annulez la commande."
+msgstr ""

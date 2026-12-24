@@ -114,6 +114,14 @@ function on_gratuite_provision( $post_id ) {
     if ( 'en_attente' !== $status ) {
         return new WP_Error( 'on_gratuite_status', 'La demande doit être « en attente » (confirmée par e-mail).' );
     }
+    // A previous attempt saved its order but died before the subscription was recorded: do not create a second order.
+    $previous = (int) get_post_meta( $post_id, 'commande_id', true );
+    if ( on_gratuite_creation_interrupted( $status, $previous, 0 ) ) {
+        $old = wc_get_order( $previous );
+        if ( $old && ! $old->has_status( 'cancelled' ) ) {
+            return new WP_Error( 'on_gratuite_incomplete', sprintf( 'Une création précédente a été interrompue : la commande n° %1$d existe déjà mais l\'abonnement n\'est pas enregistré sur la fiche. Rien n\'a été recréé, pour éviter un doublon. Dans WooCommerce, regardez s\'il existe un abonnement lié à cette commande ; annulez-le, puis annulez la commande n° %1$d, puis cliquez de nouveau sur « Accepter la demande ».', $previous ) );
+        }
+    }
 
     $d                = on_gratuite_request_data( $post_id );
     $d['client_id']   = (int) get_post_meta( $post_id, 'client_id', true );
@@ -154,6 +162,8 @@ function on_gratuite_provision( $post_id ) {
     $order->calculate_totals( false );
     $order->set_status( 'pending' ); // Becomes "Attente justificatif" through the webmaster's module.
     $order->save();
+    // Recorded at once: if the request dies before the subscription is recorded, the next click finds this order.
+    update_post_meta( $post_id, 'commande_id', $order->get_id() );
 
     // Subscription: one year, no next payment, pending until step 4.
     $start        = time();
@@ -173,6 +183,7 @@ function on_gratuite_provision( $post_id ) {
         if ( $mute ) {
             on_gratuite_mute_order_emails( true );
         }
+        delete_post_meta( $post_id, 'commande_id' ); // The order is cancelled: a new attempt starts clean.
         try {
             $order->update_status( 'cancelled', 'Création de l\'abonnement impossible, commande annulée : ' . $subscription->get_error_message() );
         } finally {
