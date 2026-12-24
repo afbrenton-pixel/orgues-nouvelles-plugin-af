@@ -377,10 +377,13 @@ Pods les enregistre dans les options WordPress `on_gratuite_reglages_promo_debut
 Quand une personne connectée dépose une demande **pour quelqu'un d'autre** (case « pour une autre personne »), le
 demandeur est enregistré depuis le début dans le champ `demandeur_id`, mais on ne le voyait nulle part : si le
 bénéficiaire ne confirmait pas (courriel dans les indésirables, faute de frappe dans l'adresse), personne ne pouvait
-recontacter le demandeur. `includes/gratuite/requester-notice.php` ajoute deux choses, sans nouveau champ :
+recontacter le demandeur. `includes/gratuite/requester-notice.php` ajoute deux choses, sans nouveau champ. La recherche du
+demandeur (`on_gratuite_requester_of()`) et le nom « Prénom NOM » (`on_gratuite_person_name()`) sont **partagés** avec
+l'e-mail d'acceptation de `decision.php`, qui les utilisait déjà sous une forme copiée :
 
-- **A. La fiche** : bloc « Demande faite par un autre compte » (nom, adresse, lien vers le compte du demandeur), sans
-  effet pour les demandes faites par la personne elle-même. Les demandes déjà reçues avant ce changement n'ont pas
+- **A. La fiche** : un bloc « Demande faite par un autre compte » (nom, adresse, lien vers le compte du demandeur) dans
+  la boîte existante « Compte et abonnement » (pas de seconde boîte), absent pour les demandes faites par la personne
+  elle-même. La phrase « À recontacter… » n'apparaît que tant que la demande n'est pas confirmée. Les demandes déjà reçues avant ce changement n'ont pas
   d'autre information que le numéro de compte déjà stocké.
 - **B. Un courriel au demandeur dès le dépôt** (`on_gratuite_send_requester_notice()`, appelé après l'envoi du lien de
   confirmation) : il indique l'adresse où le lien est parti, le délai de confirmation, le conseil de regarder les

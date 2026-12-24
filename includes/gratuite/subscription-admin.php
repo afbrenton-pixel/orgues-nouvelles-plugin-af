@@ -41,6 +41,7 @@ function on_gratuite_render_subscription_metabox( $post ) {
         }
         echo '</ul>';
     }
+    on_gratuite_render_requester_block( $post->ID );
     if ( on_gratuite_can_decide( $status ) && on_gratuite_can_provision() ) {
         $accept = wp_nonce_url( admin_url( 'admin-post.php?action=on_gratuite_accept&fiche=' . (int) $post->ID ), 'on_gratuite_decide_' . $post->ID );
         echo '<p><a class="button button-primary" href="' . esc_url( $accept ) . '">' . esc_html__( 'Accepter la demande', 'orgues-nouvelles' ) . '</a></p>';

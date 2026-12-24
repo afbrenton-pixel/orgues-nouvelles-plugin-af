@@ -24,6 +24,28 @@ function on_gratuite_requester_notice_applies( array $d, $requester_email ) {
     return strtolower( trim( (string) $requester_email ) ) !== strtolower( trim( (string) ( $d['email'] ?? '' ) ) );
 }
 
+/** "Prénom NOM" of the person the request is for. */
+function on_gratuite_person_name( array $d ) {
+    return trim( $d['prenom'] . ' ' . mb_strtoupper( $d['nom'], 'UTF-8' ) );
+}
+
+/**
+ * The account that filed this request for another person, or null (request made by the person herself, no requester,
+ * account deleted, or the same address). Used by the acceptance e-mail, by the e-mail sent at request time and by the fiche.
+ *
+ * @return array|null { user: WP_User, email, first_name }
+ */
+function on_gratuite_requester_of( array $d ) {
+    if ( empty( $d['pour_autre'] ) || empty( $d['demandeur_id'] ) ) {
+        return null;
+    }
+    $user = get_userdata( (int) $d['demandeur_id'] );
+    if ( ! $user || ! on_gratuite_requester_notice_applies( $d, $user->user_email ) ) {
+        return null;
+    }
+    return array( 'user' => $user, 'email' => $user->user_email, 'first_name' => $user->first_name ?: $user->display_name );
+}
+
 /**
  * Text of the e-mail to the requester, in the language of the request.
  *
@@ -63,41 +85,42 @@ function on_gratuite_requester_notice_mail( $lang, $requester_first, $first_name
  * @return bool Whether an e-mail was handed to wp_mail().
  */
 function on_gratuite_send_requester_notice( $post_id, array $d ) {
-    $requester = ! empty( $d['demandeur_id'] ) ? get_userdata( (int) $d['demandeur_id'] ) : false;
-    if ( ! $requester || ! on_gratuite_requester_notice_applies( $d, $requester->user_email ) ) {
+    $requester = on_gratuite_requester_of( $d );
+    if ( ! $requester ) {
         return false;
     }
     $mail = on_gratuite_requester_notice_mail(
         $d['langue'],
-        $requester->first_name ?: $requester->display_name,
+        $requester['first_name'],
         $d['prenom'],
-        trim( $d['prenom'] . ' ' . mb_strtoupper( $d['nom'], 'UTF-8' ) ),
+        on_gratuite_person_name( $d ),
         $d['email'],
         (int) on_gratuite_settings()['confirm_days'],
         on_gratuite_form_url( $d['langue'] )
     );
-    return (bool) wp_mail( $requester->user_email, $mail['subject'], $mail['body'], array( 'Content-Type: text/plain; charset=UTF-8' ) );
+    return (bool) wp_mail( $requester['email'], $mail['subject'], $mail['body'], array( 'Content-Type: text/plain; charset=UTF-8' ) );
 }
 
-/** Metabox of the fiche: who made the request, when it was made for another person. */
-function on_gratuite_add_requester_metabox() {
-    add_meta_box( 'on_gratuite_demandeur', __( 'Demande faite par un autre compte', 'orgues-nouvelles' ), 'on_gratuite_render_requester_metabox', on_gratuite_post_type(), 'side', 'high' );
-}
-add_action( 'add_meta_boxes', 'on_gratuite_add_requester_metabox' );
-
-function on_gratuite_render_requester_metabox( $post ) {
-    if ( ! get_post_meta( $post->ID, 'pour_autre', true ) ) {
-        echo '<p class="description">' . esc_html__( 'Demande faite par la personne elle-même.', 'orgues-nouvelles' ) . '</p>';
+/**
+ * Block of the "Compte et abonnement" box of the fiche: who made the request, when it was made for another person.
+ * (Printed by on_gratuite_render_subscription_metabox(): there is no second box.)
+ */
+function on_gratuite_render_requester_block( $post_id ) {
+    if ( ! get_post_meta( $post_id, 'pour_autre', true ) ) {
         return;
     }
-    $id        = (int) get_post_meta( $post->ID, 'demandeur_id', true );
+    $id        = (int) get_post_meta( $post_id, 'demandeur_id', true );
     $requester = $id ? get_userdata( $id ) : false;
+    echo '<hr><p><strong>' . esc_html__( 'Demande faite par un autre compte', 'orgues-nouvelles' ) . '</strong></p>';
     if ( ! $requester ) {
         printf( '<p>%s</p>', esc_html( sprintf( __( 'Compte du demandeur introuvable (n° %d).', 'orgues-nouvelles' ), $id ) ) );
         return;
     }
-    printf( '<p><strong>%s</strong></p>', esc_html( trim( $requester->first_name . ' ' . $requester->last_name ) ?: $requester->display_name ) );
+    printf( '<p>%s</p>', esc_html( trim( $requester->first_name . ' ' . $requester->last_name ) ?: $requester->display_name ) );
     printf( '<p><a href="%s">%s</a></p>', esc_url( 'mailto:' . $requester->user_email ), esc_html( $requester->user_email ) );
     printf( '<p><a href="%s">%s</a></p>', esc_url( get_edit_user_link( $id ) ), esc_html( sprintf( __( 'Compte n° %d', 'orgues-nouvelles' ), $id ) ) );
-    echo '<p class="description">' . esc_html__( 'À recontacter si la personne ne confirme pas sa demande.', 'orgues-nouvelles' ) . '</p>';
+    // Only useful while the person has not confirmed: afterwards the request moves on by itself.
+    if ( 'a_confirmer' === (string) get_post_meta( $post_id, 'statut', true ) ) {
+        echo '<p class="description">' . esc_html__( 'À recontacter si la personne ne confirme pas sa demande.', 'orgues-nouvelles' ) . '</p>';
+    }
 }
