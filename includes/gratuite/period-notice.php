@@ -51,9 +51,25 @@ function on_gratuite_period_shortcode() {
 }
 add_shortcode( 'on_gratuite_periode', 'on_gratuite_period_shortcode' );
 
-/** Hides the marked form while the offer is closed, and styles the notice. */
+/** Is the page being displayed the form page (or its translation, found through Polylang)? */
+function on_gratuite_is_form_page() {
+    $form_id = (int) ( on_gratuite_settings()['form_page_id'] ?? 0 );
+    $current = (int) get_queried_object_id();
+    if ( $form_id <= 0 || $current <= 0 ) {
+        return false;
+    }
+    if ( $current === $form_id ) {
+        return true;
+    }
+    if ( function_exists( 'pll_get_post_translations' ) ) {
+        return in_array( $current, array_map( 'intval', (array) pll_get_post_translations( $form_id ) ), true );
+    }
+    return false;
+}
+
+/** Hides the marked form while the offer is closed, and styles the notice (form page and its translation only). */
 function on_gratuite_period_head_css() {
-    if ( ! is_singular( 'page' ) ) {
+    if ( ! is_singular( 'page' ) || ! on_gratuite_is_form_page() ) {
         return;
     }
     list( $state ) = on_gratuite_period_view();
