@@ -41,6 +41,7 @@ function on_gratuite_render_subscription_metabox( $post ) {
         }
         echo '</ul>';
     }
+    on_gratuite_render_requester_block( $post->ID );
     if ( on_gratuite_can_decide( $status ) && on_gratuite_can_provision() ) {
         if ( on_gratuite_is_interrupted( $status, $order_id, $sub_id ) ) {
             echo '<p><strong>' . esc_html__( 'Acceptation interrompue : une partie du travail est déjà faite. Cliquez sur « Accepter la demande » pour la terminer : elle reprend là où elle s\'est arrêtée, sans rien créer en double.', 'orgues-nouvelles' ) . '</strong></p>';

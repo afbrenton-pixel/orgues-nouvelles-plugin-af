@@ -7,6 +7,15 @@ if ( ! function_exists( 'add_action' ) ) {
     function add_action() {}
 }
 
+if ( ! function_exists( 'get_userdata' ) ) {
+    function get_userdata( $id ) {
+        return $GLOBALS['on_test_users'][ (int) $id ] ?? false;
+    }
+}
+if ( ! function_exists( 'mb_strtoupper' ) ) {
+    function mb_strtoupper( $s ) { return strtoupper( $s ); }
+}
+
 require_once __DIR__ . '/gratuite-i18n-stubs.php';
 require_once dirname( __DIR__ ) . '/includes/gratuite/i18n.php';
 require_once dirname( __DIR__ ) . '/includes/gratuite/requester-notice.php';
@@ -59,5 +68,30 @@ class GratuiteRequesterNoticeTest extends TestCase {
     public function test_the_mail_never_talks_about_the_proof_document_content() {
         $m = on_gratuite_requester_notice_mail( 'fr', 'Claire', 'Luc', 'Luc DUPONT', 'luc@example.org', 7, 'https://example.org/f/' );
         $this->assertStringNotContainsString( 'date de naissance', $m['body'] );
+    }
+
+    private function user( $email, $first = '', $display = 'Parent' ) {
+        return (object) array( 'user_email' => $email, 'first_name' => $first, 'display_name' => $display );
+    }
+
+    public function test_requester_of_gives_the_account_the_decision_e_mail_and_the_notice_share() {
+        $GLOBALS['on_test_users'] = array( 12 => $this->user( 'parent@example.org', 'Claire' ), 13 => $this->user( 'x@example.org', '', 'Nom affiché' ) );
+        $d = array( 'pour_autre' => '1', 'demandeur_id' => '12', 'email' => 'fils@example.org' );
+        $r = on_gratuite_requester_of( $d );
+        $this->assertSame( 'parent@example.org', $r['email'] );
+        $this->assertSame( 'Claire', $r['first_name'] );
+        $d['demandeur_id'] = '13';
+        $this->assertSame( 'Nom affiché', on_gratuite_requester_of( $d )['first_name'] );
+    }
+
+    public function test_requester_of_is_null_when_nobody_must_be_told() {
+        $GLOBALS['on_test_users'] = array( 12 => $this->user( 'parent@example.org', 'Claire' ) );
+        $this->assertNull( on_gratuite_requester_of( array( 'pour_autre' => '0', 'demandeur_id' => '12', 'email' => 'a@example.org' ) ) );
+        $this->assertNull( on_gratuite_requester_of( array( 'pour_autre' => '1', 'demandeur_id' => '99', 'email' => 'a@example.org' ) ) );
+        $this->assertNull( on_gratuite_requester_of( array( 'pour_autre' => '1', 'demandeur_id' => '12', 'email' => ' PARENT@example.org ' ) ) );
+    }
+
+    public function test_person_name_is_first_name_and_upper_case_last_name() {
+        $this->assertSame( 'Lola VERDIER', on_gratuite_person_name( array( 'prenom' => 'Lola', 'nom' => 'Verdier' ) ) );
     }
 }
