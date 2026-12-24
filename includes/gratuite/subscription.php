@@ -42,7 +42,7 @@ function on_gratuite_ensure_account( $email, $first, $last, $lang = 'fr' ) {
         return $user_id;
     }
     update_user_meta( $user_id, 'wcsg_update_account', 'true' );
-    wp_update_user( array( 'ID' => $user_id, 'first_name' => $first, 'last_name' => $last, 'display_name' => trim( $first . ' ' . $last ) ) );
+    // First name, last name, display name and nickname were given at creation (on_gratuite_new_customer_args): no second write.
     update_user_meta( $user_id, 'billing_first_name', $first );
     update_user_meta( $user_id, 'billing_last_name', $last );
     update_user_meta( $user_id, 'billing_email', $email );
