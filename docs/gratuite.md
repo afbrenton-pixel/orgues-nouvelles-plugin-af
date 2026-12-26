@@ -301,17 +301,22 @@ Les dates se changent dans l'administration, sans code : page de réglages Pods
 `on_gratuite_promo_date_text()` (`request-rules.php`), lecture des dates dans `on_gratuite_settings()`
 (`settings.php`, clés `promo_start` et `promo_end`).
 
-## Message de période sur la page du formulaire
+## Période affichée sur la page du formulaire (avec les outils d'Elementor)
 
-`includes/gratuite/period-notice.php`. Le raccourci **`[on_gratuite_periode]`**, à placer dans un widget
-« Shortcode » au-dessus du formulaire (sur la page française et sur la page anglaise), affiche un message quand
-l'offre n'est pas encore ouverte (« …ouvriront le 01/12/2026 ») ou est terminée (« …jusqu'au 31/03/2027 ») ;
-rien pendant la période. Les textes sont ceux que le formulaire donne déjà en cas de refus (anglais dans le
-fichier .po), les dates viennent de la page de réglages. Hors période, le widget formulaire qui porte la classe CSS
-**`on-gratuite-formulaire`** (Elementor, onglet Avancé > Classes CSS) est masqué ; sans cette classe, le formulaire
-reste visible (le refus côté serveur reste actif dans tous les cas). Cette mise en forme n'est ajoutée
-que sur la page du formulaire choisie dans les réglages et sa traduction, pas sur le reste du site. Aperçu pour les administrateurs :
-ajouter `?gratuite_apercu=avant`, `apres` ou `ouvert` à l'adresse de la page. Test : `tests/GratuitePeriodNoticeTest.php`.
+`includes/gratuite/period-elementor.php` (code court, pas de raccourci ni de CSS). Deux outils Elementor, à mettre dans
+les pages du formulaire (français et anglais) :
+
+- **Condition d'affichage « Offre gratuité -26 ans »** (groupe « Orgues Nouvelles », Elementor Pro) : *est / n'est pas*
+  ouverte, pas encore ouverte, terminée (`includes/elementor/conditions/gratuite-periode.php`).
+- **Balise dynamique « Date de l'offre gratuité -26 ans »** (groupe Site) : début ou fin de l'offre, lus dans la page de
+  réglages, dans la langue de la page. Le texte avant et après la date se tape dans les champs « Avant » et « Après » de la
+  balise, séparément dans chaque page (rien à traduire dans le code) (`includes/elementor/dynamic-tags/gratuite-date.php`).
+
+Montage sur chaque page : le widget formulaire avec la condition « Offre est ouverte » ; un widget Texte « Cette offre est
+terminée : les demandes étaient ouvertes jusqu'au [balise Fin] » avec la condition « Offre est terminée » ; un autre
+« …ouvriront le [balise Début] » avec « pas encore ouverte ». Le refus côté serveur reste actif dans tous les cas.
+Test : `tests/GratuitePeriodElementorTest.php` (règle de la condition et date ; les classes Elementor ne sont pas testées
+sans Elementor Pro).
 
 ## Pods (hors code)
 
