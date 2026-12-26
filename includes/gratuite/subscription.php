@@ -94,8 +94,9 @@ function on_gratuite_add_fee( $target, $amount ) {
 }
 
 /**
- * Create account, subscription and parent order for an accepted request. Safe to call twice
- * (a request that already has a subscription is left alone).
+ * Create account, subscription and parent order for an accepted request. Idempotent: each step is recorded on the fiche
+ * and, if the work was interrupted, the next call resumes it (existing account, order and subscription are reused and
+ * their lines rebuilt, never duplicated). A request whose subscription is recorded as finished is left alone.
  *
  * @return array|WP_Error { user_id, account_created, subscription_id, order_id, duplicates }
  */
@@ -114,15 +115,6 @@ function on_gratuite_provision( $post_id ) {
     if ( 'en_attente' !== $status ) {
         return new WP_Error( 'on_gratuite_status', 'La demande doit être « en attente » (confirmée par e-mail).' );
     }
-    // A previous attempt saved its order but died before the subscription was recorded: do not create a second order.
-    $previous = (int) get_post_meta( $post_id, 'commande_id', true );
-    if ( on_gratuite_creation_interrupted( $status, $previous, 0 ) ) {
-        $old = wc_get_order( $previous );
-        if ( $old && ! $old->has_status( 'cancelled' ) ) {
-            return new WP_Error( 'on_gratuite_incomplete', sprintf( 'Une création précédente a été interrompue : la commande n° %1$d existe déjà mais l\'abonnement n\'est pas enregistré sur la fiche. Rien n\'a été recréé, pour éviter un doublon. Dans WooCommerce, regardez s\'il existe un abonnement lié à cette commande ; annulez-le, puis annulez la commande n° %1$d, puis cliquez de nouveau sur « Accepter la demande ».', $previous ) );
-        }
-    }
-
     $d                = on_gratuite_request_data( $post_id );
     $d['client_id']   = (int) get_post_meta( $post_id, 'client_id', true );
     $plan             = on_gratuite_subscription_plan( $d, on_gratuite_settings() );
@@ -143,39 +135,76 @@ function on_gratuite_provision( $post_id ) {
     }
     update_post_meta( $post_id, 'client_id', $beneficiary_id );
 
+    // Every step is recorded on the fiche as soon as it exists, and rebuilt from scratch when it is not marked as
+    // finished: a new click on "Accept" after an interruption resumes the work, whatever the moment it stopped at.
+
     // Parent order: the price of the subscription, cancelled by a negative line.
-    $order = wc_create_order( array( 'customer_id' => $buyer_id, 'created_via' => 'on_gratuite' ) );
-    if ( is_wp_error( $order ) ) {
-        return $order;
+    $fee      = on_gratuite_fee_amount( $variation->get_price(), on_gratuite_settings()['discount_percent'] );
+    $order    = null;
+    $order_id = (int) get_post_meta( $post_id, 'commande_id', true );
+    if ( $order_id > 0 ) {
+        $previous = wc_get_order( $order_id );
+        if ( $previous && ! $previous->has_status( 'cancelled' ) ) {
+            $order = $previous;
+        }
     }
-    // A free student order always waits for the proof, whatever the variation says (the English
-    // variation 30365 carries _demande_justificatif = no on the test site).
-    $order->update_meta_data( '_on_student_proof_scope', 'yes' );
-    $order->update_meta_data( '_on_student_proof_required', 'yes' );
-    $order->add_product( $variation, 1 );
-    $fee = on_gratuite_fee_amount( $variation->get_price(), on_gratuite_settings()['discount_percent'] );
-    on_gratuite_add_fee( $order, $fee );
-    $order->set_billing_first_name( $plan['gift'] ? (string) $buyer->first_name : $d['prenom'] );
-    $order->set_billing_last_name( $plan['gift'] ? (string) $buyer->last_name : $d['nom'] );
-    $order->set_billing_email( $plan['gift'] ? $buyer->user_email : $d['email'] );
-    $order->update_meta_data( '_on_gratuite_request', $post_id );
-    $order->calculate_totals( false );
-    $order->set_status( 'pending' ); // Becomes "Attente justificatif" through the webmaster's module.
-    $order->save();
-    // Recorded at once: if the request dies before the subscription is recorded, the next click finds this order.
-    update_post_meta( $post_id, 'commande_id', $order->get_id() );
+    if ( ! $order ) {
+        $order = wc_create_order( array( 'customer_id' => $buyer_id, 'created_via' => 'on_gratuite' ) );
+        if ( is_wp_error( $order ) ) {
+            return $order;
+        }
+        update_post_meta( $post_id, 'commande_id', $order->get_id() );
+        delete_post_meta( $post_id, '_on_gratuite_commande_prete' );
+        delete_post_meta( $post_id, '_on_gratuite_abonnement_brouillon' );
+    }
+    if ( ! get_post_meta( $post_id, '_on_gratuite_commande_prete', true ) ) {
+        $order->remove_order_items(); // Rebuilt from scratch: same content whatever was done before.
+        // A free student order always waits for the proof, whatever the variation says (the English
+        // variation 30365 carries _demande_justificatif = no on the test site).
+        $order->update_meta_data( '_on_student_proof_scope', 'yes' );
+        $order->update_meta_data( '_on_student_proof_required', 'yes' );
+        $order->add_product( $variation, 1 );
+        on_gratuite_add_fee( $order, $fee );
+        $order->set_billing_first_name( $plan['gift'] ? (string) $buyer->first_name : $d['prenom'] );
+        $order->set_billing_last_name( $plan['gift'] ? (string) $buyer->last_name : $d['nom'] );
+        $order->set_billing_email( $plan['gift'] ? $buyer->user_email : $d['email'] );
+        $order->update_meta_data( '_on_gratuite_request', $post_id );
+        $order->calculate_totals( false );
+        $order->set_status( 'pending' ); // Becomes "Attente justificatif" through the webmaster's module.
+        $order->save();
+        update_post_meta( $post_id, '_on_gratuite_commande_prete', 1 );
+    }
 
     // Subscription: one year, no next payment, pending until step 4.
     $start        = time();
-    $subscription = wcs_create_subscription( array(
-        'order_id'         => $order->get_id(),
-        'customer_id'      => $buyer_id,
-        'billing_period'   => 'year',
-        'billing_interval' => 1,
-        'start_date'       => gmdate( 'Y-m-d H:i:s', $start ),
-        'created_via'      => 'on_gratuite',
-        'status'           => 'pending',
-    ) );
+    $subscription = null;
+    $draft_id     = (int) get_post_meta( $post_id, '_on_gratuite_abonnement_brouillon', true );
+    if ( $draft_id > 0 ) {
+        $previous = wcs_get_subscription( $draft_id );
+        if ( $previous && ! $previous->has_status( 'cancelled' ) ) {
+            $subscription = $previous;
+        }
+    }
+    if ( ! $subscription && function_exists( 'wcs_get_subscriptions_for_order' ) ) {
+        // Created but not recorded (died right inside the creation): found again through its parent order.
+        foreach ( wcs_get_subscriptions_for_order( $order, array( 'order_type' => 'parent' ) ) as $found ) {
+            if ( ! $found->has_status( 'cancelled' ) ) {
+                $subscription = $found;
+                break;
+            }
+        }
+    }
+    if ( ! $subscription ) {
+        $subscription = wcs_create_subscription( array(
+            'order_id'         => $order->get_id(),
+            'customer_id'      => $buyer_id,
+            'billing_period'   => 'year',
+            'billing_interval' => 1,
+            'start_date'       => gmdate( 'Y-m-d H:i:s', $start ),
+            'created_via'      => 'on_gratuite',
+            'status'           => 'pending',
+        ) );
+    }
     if ( is_wp_error( $subscription ) ) {
         // The parent order is already saved: cancel it (never delete) so that it does not stay in the proof-waiting
         // workflow, and so that a new attempt starts clean. No e-mail goes out for this cancellation.
@@ -184,6 +213,7 @@ function on_gratuite_provision( $post_id ) {
             on_gratuite_mute_order_emails( true );
         }
         delete_post_meta( $post_id, 'commande_id' ); // The order is cancelled: a new attempt starts clean.
+        delete_post_meta( $post_id, '_on_gratuite_commande_prete' );
         try {
             $order->update_status( 'cancelled', 'Création de l\'abonnement impossible, commande annulée : ' . $subscription->get_error_message() );
         } finally {
@@ -193,6 +223,8 @@ function on_gratuite_provision( $post_id ) {
         }
         return $subscription;
     }
+    update_post_meta( $post_id, '_on_gratuite_abonnement_brouillon', $subscription->get_id() );
+    $subscription->remove_order_items(); // Rebuilt from scratch, like the order.
     $subscription->add_product( $variation, 1 );
     on_gratuite_add_fee( $subscription, $fee );
     if ( function_exists( 'wcs_copy_order_address' ) ) {

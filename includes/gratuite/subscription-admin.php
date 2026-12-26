@@ -42,11 +42,8 @@ function on_gratuite_render_subscription_metabox( $post ) {
         echo '</ul>';
     }
     if ( on_gratuite_can_decide( $status ) && on_gratuite_can_provision() ) {
-        if ( on_gratuite_is_interrupted( $status, $sub_id ) && $sub ) {
-            echo '<p><strong>' . esc_html__( 'Acceptation interrompue : l\'abonnement et la commande existent déjà. Cliquez sur « Accepter la demande » pour la terminer, rien ne sera créé en double.', 'orgues-nouvelles' ) . '</strong></p>';
-        }
-        if ( on_gratuite_creation_interrupted( $status, $order_id, $sub_id ) ) {
-            echo '<p><strong>' . esc_html__( 'Création interrompue : la commande existe mais l\'abonnement n\'est pas enregistré. Avant d\'accepter, regardez dans WooCommerce s\'il existe un abonnement lié à cette commande, annulez-le puis annulez la commande.', 'orgues-nouvelles' ) . '</strong></p>';
+        if ( on_gratuite_is_interrupted( $status, $order_id, $sub_id ) ) {
+            echo '<p><strong>' . esc_html__( 'Acceptation interrompue : une partie du travail est déjà faite. Cliquez sur « Accepter la demande » pour la terminer : elle reprend là où elle s\'est arrêtée, sans rien créer en double.', 'orgues-nouvelles' ) . '</strong></p>';
         }
         $accept = wp_nonce_url( admin_url( 'admin-post.php?action=on_gratuite_accept&fiche=' . (int) $post->ID ), 'on_gratuite_decide_' . $post->ID );
         echo '<p><a class="button button-primary" href="' . esc_url( $accept ) . '">' . esc_html__( 'Accepter la demande', 'orgues-nouvelles' ) . '</a></p>';

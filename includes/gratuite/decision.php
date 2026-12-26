@@ -253,7 +253,7 @@ function on_gratuite_refuse_locked( $post_id, $user_id, $reason = '' ) {
     $reason = trim( wp_strip_all_tags( (string) $reason ) );
 
     // Objects prepared by the temporary step-3 button are cancelled (never deleted).
-    $sub_id   = (int) get_post_meta( $post_id, 'abonnement_id', true );
+    $sub_id   = (int) get_post_meta( $post_id, 'abonnement_id', true ) ?: (int) get_post_meta( $post_id, '_on_gratuite_abonnement_brouillon', true );
     $order_id = (int) get_post_meta( $post_id, 'commande_id', true );
     on_gratuite_mute_order_emails( true );
     try {

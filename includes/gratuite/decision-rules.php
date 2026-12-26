@@ -107,17 +107,9 @@ function on_gratuite_lock_is_stale( $started, $now, $ttl = 600 ) {
 }
 
 /**
- * A creation that died between the order and the subscription: the order number is recorded on the fiche (right after
- * the order is saved) but the subscription number, recorded last, is not. Creating again would make a second order.
+ * An acceptance that died half-way: something was already created (the order and/or the subscription, recorded on the
+ * fiche) but the request is still waiting. Clicking "Accept" again resumes it where it stopped, without duplicates.
  */
-function on_gratuite_creation_interrupted( $status, $order_id, $subscription_id ) {
-    return on_gratuite_can_decide( $status ) && (int) $order_id > 0 && (int) $subscription_id <= 0;
-}
-
-/**
- * An acceptance that died half-way: the subscription exists (its number is recorded on the fiche) but the request
- * is still waiting. Clicking "Accept" again finishes it without creating anything twice.
- */
-function on_gratuite_is_interrupted( $status, $subscription_id ) {
-    return on_gratuite_can_decide( $status ) && (int) $subscription_id > 0;
+function on_gratuite_is_interrupted( $status, $order_id, $subscription_id ) {
+    return on_gratuite_can_decide( $status ) && ( (int) $order_id > 0 || (int) $subscription_id > 0 );
 }
