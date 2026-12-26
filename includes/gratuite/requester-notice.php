@@ -84,7 +84,7 @@ function on_gratuite_requester_notice_mail( $lang, $requester_first, $first_name
  *
  * @return bool Whether an e-mail was handed to wp_mail().
  */
-function on_gratuite_send_requester_notice( $post_id, array $d ) {
+function on_gratuite_send_requester_notice( array $d ) {
     $requester = on_gratuite_requester_of( $d );
     if ( ! $requester ) {
         return false;
