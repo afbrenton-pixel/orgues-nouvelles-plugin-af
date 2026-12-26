@@ -198,6 +198,6 @@ function on_gratuite_process_submission( $record, $ajax_handler ) {
         return $fail( 'technical' );
     }
     // Request made from another account: the requester is told at once where the link went (requester-notice.php).
-    on_gratuite_send_requester_notice( $post_id, $data );
+    on_gratuite_send_requester_notice( $data );
     return $post_id;
 }
