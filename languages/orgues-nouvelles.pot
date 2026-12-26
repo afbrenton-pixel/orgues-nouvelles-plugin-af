@@ -1483,8 +1483,10 @@ msgstr ""
 msgid "Vous venez de déposer, depuis votre compte, une demande d'abonnement numérique gratuit à Orgues Nouvelles (offre pour les jeunes jusqu'à 26 ans) pour %s."
 msgstr ""
 
+#. translators: %s: address the confirmation link was sent to.
 #: includes/gratuite/requester-notice.php
-msgid "Un e-mail de confirmation vient d'être envoyé à l'adresse suivante :"
+#, php-format
+msgid "Un e-mail de confirmation vient d'être envoyé à l'adresse suivante : %s"
 msgstr ""
 
 #: includes/gratuite/requester-notice.php

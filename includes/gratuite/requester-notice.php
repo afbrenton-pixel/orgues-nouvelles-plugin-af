@@ -66,8 +66,8 @@ function on_gratuite_requester_notice_mail( $lang, $requester_first, $first_name
         $body = sprintf( __( 'Bonjour %s,', 'orgues-nouvelles' ), $requester_first ) . "\n\n"
             /* translators: %s: full name of the person the request was made for. */
             . sprintf( __( 'Vous venez de déposer, depuis votre compte, une demande d\'abonnement numérique gratuit à Orgues Nouvelles (offre pour les jeunes jusqu\'à 26 ans) pour %s.', 'orgues-nouvelles' ), $full_name ) . "\n\n"
-            . __( 'Un e-mail de confirmation vient d\'être envoyé à l\'adresse suivante :', 'orgues-nouvelles' ) . "\n"
-            . $email . "\n\n"
+            /* translators: %s: address the confirmation link was sent to. */
+            . sprintf( __( 'Un e-mail de confirmation vient d\'être envoyé à l\'adresse suivante : %s', 'orgues-nouvelles' ), $email ) . "\n\n"
             /* translators: %d: number of days. */
             . sprintf( __( 'Cette personne doit cliquer sur le lien qu\'il contient dans les %d jours, sans quoi la demande et le document envoyé seront supprimés. Pensez à lui dire de vérifier ses courriers indésirables (spam).', 'orgues-nouvelles' ), (int) $days ) . "\n\n"
             . __( 'Si cette adresse contient une erreur, la personne ne recevra pas le message : refaites alors une demande depuis le formulaire, en corrigeant l\'adresse :', 'orgues-nouvelles' ) . "\n"
