@@ -147,13 +147,18 @@ Le site propose déjà d'offrir un abonnement (extension WooCommerce Subscriptio
 - **Pas encore faits** : création du compte, de l'abonnement et de la commande (étape 3),
   boutons Accepter / Refuser (étape 4), fenêtre des 60 jours avant la fin (étape 5).
 
-### Réglages : provisoirement en dur
+### Réglages
 
-`includes/gratuite/settings.php` (fonction `on_gratuite_settings()`) : 26 ans, 27 ans,
-60 jours, variations 257 et 30365 (identifiants du site de test), 100 %, libellé des frais,
-adresse de notification etudiant@orgues-nouvelles.org, 5 demandes par heure. Décision du
-7 novembre : l'opération n'est pas destinée à être permanente, donc pas de page de réglages
-pour l'instant ; elle pourra remplacer cette fonction plus tard sans toucher au reste.
+`includes/gratuite/settings.php` (fonction `on_gratuite_settings()`). Les valeurs qui changent d'un
+site à l'autre se règlent dans l'administration, page **Réglages > Gratuité -26 ans** (page Pods
+`on_gratuite_reglages`) : période promotionnelle (dates), **page du formulaire**, **variations
+d'abonnement étudiant** (français et anglais), **adresse de l'équipe**, **limite de demandes par
+heure**. Un champ vide garde la valeur par défaut du code (variations 257 et 30365, etudiant@orgues-nouvelles.org,
+5 par heure ; page du formulaire non définie : le lien de l'e-mail de refus renvoie alors vers l'accueil).
+Les autres valeurs (26 et 27 ans, 60 jours, 100 %, libellé des frais, délais) restent dans le code
+(décision du 7 novembre : l'opération n'est pas destinée à être permanente). Après mise à jour du plugin,
+**réimporter le paquet Pods** `docs/pods/gratuite-26.json` pour faire apparaître les nouveaux champs.
+Test : `tests/GratuiteSettingsTest.php`.
 
 ### Données enregistrées sur la fiche
 
@@ -295,6 +300,23 @@ Les dates se changent dans l'administration, sans code : page de réglages Pods
 **« Gratuité -26 ans : réglages »** (voir ci-dessous). Fonctions : `on_gratuite_promo_state()` et
 `on_gratuite_promo_date_text()` (`request-rules.php`), lecture des dates dans `on_gratuite_settings()`
 (`settings.php`, clés `promo_start` et `promo_end`).
+
+## Période affichée sur la page du formulaire (avec les outils d'Elementor)
+
+`includes/gratuite/period-elementor.php` (code court, pas de raccourci ni de CSS). Deux outils Elementor, à mettre dans
+les pages du formulaire (français et anglais) :
+
+- **Condition d'affichage « Offre gratuité -26 ans »** (groupe « Orgues Nouvelles », Elementor Pro) : *est / n'est pas*
+  ouverte, pas encore ouverte, terminée (`includes/elementor/conditions/gratuite-periode.php`).
+- **Balise dynamique « Date de l'offre gratuité -26 ans »** (groupe Site) : début ou fin de l'offre, lus dans la page de
+  réglages, dans la langue de la page. Le texte avant et après la date se tape dans les champs « Avant » et « Après » de la
+  balise, séparément dans chaque page (rien à traduire dans le code) (`includes/elementor/dynamic-tags/gratuite-date.php`).
+
+Montage sur chaque page : le widget formulaire avec la condition « Offre est ouverte » ; un widget Texte « Cette offre est
+terminée : les demandes étaient ouvertes jusqu'au [balise Fin] » avec la condition « Offre est terminée » ; un autre
+« …ouvriront le [balise Début] » avec « pas encore ouverte ». Le refus côté serveur reste actif dans tous les cas.
+Test : `tests/GratuitePeriodElementorTest.php` (règle de la condition et date ; les classes Elementor ne sont pas testées
+sans Elementor Pro).
 
 ## Pods (hors code)
 

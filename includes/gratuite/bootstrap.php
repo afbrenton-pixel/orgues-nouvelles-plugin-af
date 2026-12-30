@@ -20,3 +20,4 @@ require_once __DIR__ . '/subscription.php';
 require_once __DIR__ . '/decision-rules.php';
 require_once __DIR__ . '/decision.php';
 require_once __DIR__ . '/subscription-admin.php';
+require_once __DIR__ . '/period-elementor.php';
