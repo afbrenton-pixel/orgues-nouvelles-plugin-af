@@ -10,7 +10,7 @@
  * Plugin Name:       Orgues-Nouvelles Plugin
  * Plugin URI:        https://github.com/patou/orgues-nouvelles-plugin/
  * Description:       Plugin pour ajouter des fonctionnalités au site orgues nouvelles.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Patrice de Saint Steban
  * Author URI:        https://patou.dev
  * License:           Apache-2.0
