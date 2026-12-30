@@ -1,13 +1,13 @@
-# Copyright (C) 2026 Patrice de Saint Steban
-# This file is distributed under the Apache-2.0.
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Orgues-Nouvelles Plugin 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orgues-nouvelles-plugin\n"
-"POT-Creation-Date: 2026-08-28T10:00:00+00:00\n"
+"POT-Creation-Date: 2025-09-11T21:30:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -39,6 +39,62 @@ msgstr ""
 msgid "https://patou.dev"
 msgstr ""
 
+#: includes/orders/check-abonnement-france.php:22
+msgid ""
+"Vous devez selectionner la livraison Monde pour une livraison en dehors de "
+"la France lors de votre abonnement à Orgues-Nouvelles"
+msgstr ""
+"You must select World delivery for a delivery outside France when "
+"subscribing to Orgues-Nouvelles"
+
+#: includes/orders/justificatif-etudiant.php:11
+msgid "Demande de justificatif étudiants"
+msgstr ""
+
+#: includes/orders/justificatif-etudiant.php:13
+msgid ""
+"Cet email est envoyé lorsqu'un abonné choisit le tarif étudiant pour lui "
+"demander d'envoyer un justificatif."
+msgstr ""
+"This email is sent when a subscriber chooses the student rate to ask them to"
+" send proof."
+
+#: includes/orders/justificatif-etudiant.php:79
+msgid "[{site_title}]: Demande de justificatif pour votre commande"
+msgstr ""
+
+#: includes/orders/justificatif-etudiant.php:90
+msgid "Demande de justificatif pour votre Abonnement"
+msgstr ""
+
+#: includes/orders/justificatif-etudiant.php:110
+msgid "Contenu de l'email"
+msgstr ""
+
+#: includes/orders/justificatif-etudiant.php:113
+msgid ""
+"Texte de l'email envoyé aux clients lorsqu'ils choisissent le tarif étudiant"
+" pour leur demander un justificatif."
+msgstr ""
+"Text of the email sent to customers when they choose the student rate to "
+"request proof."
+
+#: includes/orders/justificatif-etudiant.php:124
+msgid ""
+"Nous vous demandons de bien vouloir nous fournir un justificatif de votre "
+"statut étudiant pour valider votre abonnement."
+msgstr ""
+"We kindly ask you to provide proof of your student status to validate your "
+"subscription."
+
+#: includes/orders/justificatif-etudiant.php:247
+msgid "Demande de justificatif"
+msgstr ""
+
+#: includes/orders/justificatif-etudiant.php:248
+msgid "Cochez cette case pour demander un justificatif pour cette variation."
+msgstr ""
+
 #: includes/content/last-post-menu-item.php:4
 msgid "Last post"
 msgstr ""
@@ -47,28 +103,129 @@ msgstr ""
 msgid "Last"
 msgstr ""
 
-#: includes/core/subscription-formule-choices.php:19
-msgid "ON"
+#: includes/frontend/mon-compte.php:32
+msgid "Mes magazines"
 msgstr ""
 
-#: includes/core/subscription-formule-choices.php:20
-msgid "ONED"
+#: includes/frontend/mon-compte.php:76
+msgid "Magazine ajouté avec succès !"
 msgstr ""
 
-#: includes/core/subscription-formule-choices.php:21
-msgid "ONEDA"
+#: includes/frontend/mon-compte.php:78
+msgid "Ce magazine est déjà dans votre liste."
 msgstr ""
 
-#: includes/core/subscription-formule-choices.php:36
-msgid "Magazine papier"
+#: includes/frontend/mon-compte.php:84
+msgid "Code invalide."
 msgstr ""
 
-#: includes/core/subscription-formule-choices.php:37
-msgid "Magazine numérique"
+#: includes/products/restrict-magazines.php:11
+msgid "Abonnés Magazines"
 msgstr ""
 
-#: includes/core/subscription-formule-choices.php:38
-msgid "English Digital magazine"
+#: includes/products/restrict-magazines.php:20
+msgid "Visibilité aux magazines"
+msgstr ""
+
+#: includes/products/restrict-magazines.php:24
+msgid "Visible pour tous"
+msgstr ""
+
+#: includes/products/restrict-magazines.php:25
+msgid "Seulement les abonnés"
+msgstr ""
+
+#: includes/products/restrict-magazines.php:26
+msgid "Seulement les non abonnés"
+msgstr ""
+
+#: includes/products/restrict-magazines.php:31
+msgid ""
+"Choisissez qui peut voir ce contenu pour les abonnés comprenant le numéro en"
+" cours"
+msgstr ""
+"Choose who can see this content for subscribers including the current issue"
+
+#: includes/products/restrict-magazines.php:37
+msgid "Actif pour les abonnés aux plans:"
+msgstr ""
+
+#: includes/products/restrict-magazines.php:42
+msgid ""
+"Choisissez quels plans d'adhésion sont requis pour accéder à ce contenu."
+msgstr ""
+
+#: includes/products/restrict-magazines.php:47
+msgid "Affiche le message de restriction"
+msgstr ""
+
+#: includes/products/restrict-magazines.php:183
+msgid "Vous n'avez pas accès à ce contenu"
+msgstr ""
+
+#: includes/products/restrict-magazines.php:187
+msgid "Vous devez être connecté pour accéder à ce contenu."
+msgstr ""
+
+#: includes/products/restrict-magazines.php:188
+msgid "Se connecter"
+msgstr ""
+
+#: includes/products/restrict-magazines.php:192
+msgid "Vous n'êtes pas abonné à ce magazine."
+msgstr ""
+
+#: includes/products/restrict-magazines.php:193
+msgid "Abonnez-vous"
+msgstr ""
+
+#: includes/products/restrict-magazines.php:194
+msgid "ou saisissez"
+msgstr ""
+
+#: includes/products/restrict-magazines.php:195
+msgid "le code de l'espace privé"
+msgstr ""
+
+#: templates/mon-compte-mes-magazines.php:13
+msgid "Vos magazines abonnés :"
+msgstr ""
+
+#: templates/mon-compte-mes-magazines.php:59
+#, php-format
+msgid "Orgues nouvelles n°%s"
+msgstr ""
+
+#: templates/mon-compte-mes-magazines.php:68
+msgid "Aucun magazine publié."
+msgstr ""
+
+#: templates/mon-compte-mes-magazines.php:73
+#, php-format
+msgid ""
+"Vous n'êtes abonné à aucun magazine pour le moment. %1$sAbonnez-vous à "
+"Orgues-nouvelles%2$s ou ajoutez le code de l'espace client dans le "
+"formulaire ci-dessous"
+msgstr ""
+"You are not subscribed to any magazine at the moment. %1$sSubscribe to "
+"Orgues-nouvelles%2$s or add the client area code in the form below"
+
+#: templates/mon-compte-mes-magazines.php:81
+msgid "Ajouter un magazine avec un code :"
+msgstr ""
+
+#: templates/mon-compte-mes-magazines.php:82
+msgid ""
+"Retrouvez le code à saisir dans votre magazine pour accéder à l'espace "
+"privé."
+msgstr ""
+
+#: templates/mon-compte-mes-magazines.php:84
+msgid "Code du magazine"
+msgstr ""
+
+#: templates/mon-compte-mes-magazines.php:85
+msgid "Ajouter"
 msgstr ""
 
 #: includes/elementor/widgets/search-result-content.php:17
@@ -88,6 +245,8 @@ msgid ""
 "Laissez vide pour le post actuel (dans une boucle de recherche). Entrez un "
 "ID de post spécifique."
 msgstr ""
+"Leave empty for the current post (in a search loop). Enter a specific post "
+"ID."
 
 #: includes/elementor/widgets/search-result-content.php:50
 msgid "Mots avant/après le terme de recherche"
@@ -98,6 +257,8 @@ msgid ""
 "Nombre de mots à afficher avant et après chaque occurrence du terme de "
 "recherche."
 msgstr ""
+"Number of words to display before and after each occurrence of the search "
+"term."
 
 #: includes/elementor/widgets/search-result-content.php:72
 msgid "Balise de mise en évidence"
@@ -136,6 +297,171 @@ msgstr ""
 msgid "Aucun ID de post spécifié ou post actuel introuvable."
 msgstr ""
 
+#: includes/subscriptions/issue-count-hooks.php:29
+msgid "Nombre de numéros par abonnement"
+msgstr ""
+
+#: includes/subscriptions/issue-count-hooks.php:30
+msgid "Définissez combien de numéros sont inclus avant le prochain paiement."
+msgstr ""
+
+#: includes/products/product-free-for-plans.php:87
+msgid "Inclus"
+msgstr ""
+
+#: includes/subscriptions/admin-metabox.php:73
+msgid "Numéros de Orgues-Nouvelles"
+msgstr ""
+
+#: includes/subscriptions/admin-metabox.php:77
+msgid "Numéro de début:"
+msgstr ""
+
+#: includes/subscriptions/admin-metabox.php:81
+msgid "Numéro de fin:"
+msgstr ""
+
+#: includes/subscriptions/admin-metabox.php:89
+msgid "Nombre de numéros:"
+msgstr ""
+
+#: includes/orders/subscription-link-button.php:45
+msgid "Voir l'abonnement"
+msgstr ""
+
+#: includes/orders/email-subscription-info.php:57
+msgid "Informations sur votre abonnement"
+msgstr ""
+
+#: includes/orders/email-subscription-info.php:60
+#, php-format
+msgid "Numéro de début : ON-%s (%s)"
+msgstr ""
+
+#: includes/orders/email-subscription-info.php:65
+#, php-format
+msgid "Numéro de fin : ON-%s (%s)"
+msgstr ""
+
+#: includes/orders/email-subscription-info.php:70
+#, php-format
+msgid "Nombre de numéros : %s"
+msgstr ""
+
+#: includes/products/direct-download-free.php:16
+msgid "Lien de téléchargement invalide ou expiré."
+msgstr ""
+
+#: includes/products/direct-download-free.php:16
+msgid "Erreur de sécurité"
+msgstr ""
+
+#: includes/products/direct-download-free.php:24
+msgid "Produit introuvable, non téléchargeable ou payant."
+msgstr ""
+
+#: includes/products/direct-download-free.php:25
+msgid "Téléchargement impossible"
+msgstr ""
+
+#: includes/products/direct-download-free.php:34
+msgid ""
+"Ce produit téléchargeable ne contient actuellement aucun fichier à "
+"télécharger."
+msgstr ""
+
+#: includes/products/direct-download-free.php:35
+msgid "Téléchargement indisponible"
+msgstr ""
+
+#: includes/products/direct-download-free.php:50
+msgid ""
+"Une erreur est survenue lors de la création de votre commande gratuite. "
+"Veuillez réessayer plus tard."
+msgstr ""
+"An error occurred whilst creating your free order. Please try again later."
+
+#: includes/products/direct-download-free.php:51
+#: includes/products/direct-download-free.php:63
+msgid "Erreur lors de la création de la commande"
+msgstr ""
+
+#: includes/products/direct-download-free.php:62
+msgid ""
+"Impossible d'ajouter le produit à la commande. Veuillez réessayer plus tard."
+msgstr ""
+
+#: includes/products/direct-download-free.php:102
+msgid "Impossible de récupérer la commande pour le téléchargement gratuit."
+msgstr ""
+
+#: includes/products/direct-download-free.php:103
+msgid "Erreur de commande"
+msgstr ""
+
+#: includes/products/direct-download-free.php:136
+msgid ""
+"Impossible de générer le lien de téléchargement pour ce produit gratuit. "
+"Votre commande a bien été enregistrée, mais aucun fichier n'a pu être "
+"trouvé. Veuillez réessayer ultérieurement ou contacter le support."
+msgstr ""
+"Unable to generate the download link for this free product. Your order has "
+"been registered, but no file could be found. Please try again later or "
+"contact support."
+
+#: includes/products/direct-download-free.php:158
+msgid "Télécharger"
+msgstr ""
+
+#: includes/subscriptions/subscription.php:77
+msgid "Voir l'adhésion"
+msgstr ""
+
+#: includes/subscriptions/gifting-recipient-help.php:17
+msgid ""
+"Indiquez ici l'adresse e-mail de la personne à qui vous offrez cet "
+"abonnement."
+msgstr ""
+"Enter the email address of the person to whom you are gifting this "
+"subscription."
+
+#: includes/subscriptions/subscription.php:99
+#: includes/subscriptions/admin-columns.php:20
+msgid "N° Début"
+msgstr ""
+
+#: includes/subscriptions/admin-columns.php:21
+msgid "N° Fin"
+msgstr ""
+
+#: templates/free-download-button.php:23
+msgid "Télécharger gratuitement"
+msgstr ""
+
+#: includes/core/subscription-formule-choices.php:19
+msgid "ON"
+msgstr ""
+
+#: includes/core/subscription-formule-choices.php:20
+msgid "ONED"
+msgstr ""
+
+#: includes/core/subscription-formule-choices.php:21
+msgid "ONEDA"
+msgstr ""
+
+#: includes/core/subscription-formule-choices.php:36
+msgid "Magazine papier"
+msgstr ""
+
+#: includes/core/subscription-formule-choices.php:37
+msgid "Magazine numérique"
+msgstr ""
+
+#: includes/core/subscription-formule-choices.php:38
+msgid "English Digital magazine"
+msgstr ""
+
 #: includes/frontend/form-login.php:23
 msgid "Mot de passe oublié ? Cliquez ici pour le réinitialiser"
 msgstr ""
@@ -151,22 +477,8 @@ msgid ""
 "Vous n'avez pas besoin de compte si vous ne vous abonnez pas et celui-ci "
 "sera créé automatiquement lors de votre %s."
 msgstr ""
-
-#: includes/frontend/mon-compte.php:32
-msgid "Mes magazines"
-msgstr ""
-
-#: includes/frontend/mon-compte.php:76
-msgid "Magazine ajouté avec succès !"
-msgstr ""
-
-#: includes/frontend/mon-compte.php:78
-msgid "Ce magazine est déjà dans votre liste."
-msgstr ""
-
-#: includes/frontend/mon-compte.php:84
-msgid "Code invalide."
-msgstr ""
+"You do not need an account if you are not subscribing, and it will be "
+"created automatically when you place your %s."
 
 #: includes/frontend/mon-compte.php:128
 #: includes/subscriptions/admin-metabox.php:111
@@ -207,6 +519,8 @@ msgid ""
 "Si vous cochez cette option, votre nouvelle adresse de livraison sera "
 "appliquée à tous vos abonnements papier actifs."
 msgstr ""
+"If you check this option, your new shipping address will be applied to all "
+"your active print subscriptions."
 
 #. translators: %s: customer username
 #: includes/frontend/subscription-address-sync.php:109
@@ -255,12 +569,6 @@ msgstr ""
 
 #: includes/frontend/subscription-shipping.php:182
 msgid "Adresse de livraison mise à jour avec succès."
-msgstr ""
-
-#: includes/orders/check-abonnement-france.php:22
-msgid ""
-"Vous devez selectionner la livraison Monde pour une livraison en dehors de "
-"la France lors de votre abonnement à Orgues-Nouvelles"
 msgstr ""
 
 #: includes/orders/custom-export-type-filter.php:23
@@ -313,6 +621,8 @@ msgid ""
 "Filtre les contrats où le numéro est compris entre number-start et number-"
 "end."
 msgstr ""
+"Filters contracts where the issue number is between number-start and number-"
+"end."
 
 #: includes/orders/custom-export-type-filter.php:436
 msgid "Subscription Plan"
@@ -330,228 +640,12 @@ msgstr ""
 msgid "Order Entity Type"
 msgstr ""
 
-#: includes/orders/email-subscription-info.php:57
-msgid "Informations sur votre abonnement"
-msgstr ""
-
-#: includes/orders/email-subscription-info.php:60
-#, php-format
-msgid "Numéro de début : ON-%s (%s)"
-msgstr ""
-
-#: includes/orders/email-subscription-info.php:65
-#, php-format
-msgid "Numéro de fin : ON-%s (%s)"
-msgstr ""
-
-#: includes/orders/email-subscription-info.php:70
-#, php-format
-msgid "Nombre de numéros : %s"
-msgstr ""
-
-#: includes/orders/justificatif-etudiant.php:11
-msgid "Demande de justificatif étudiants"
-msgstr ""
-
-#: includes/orders/justificatif-etudiant.php:13
-msgid ""
-"Cet email est envoyé lorsqu'un abonné choisit le tarif étudiant pour lui "
-"demander d'envoyer un justificatif."
-msgstr ""
-
-#: includes/orders/justificatif-etudiant.php:79
-msgid "[{site_title}]: Demande de justificatif pour votre commande"
-msgstr ""
-
-#: includes/orders/justificatif-etudiant.php:90
-msgid "Demande de justificatif pour votre Abonnement"
-msgstr ""
-
-#: includes/orders/justificatif-etudiant.php:110
-msgid "Contenu de l'email"
-msgstr ""
-
-#: includes/orders/justificatif-etudiant.php:113
-msgid ""
-"Texte de l'email envoyé aux clients lorsqu'ils choisissent le tarif étudiant"
-" pour leur demander un justificatif."
-msgstr ""
-
-#: includes/orders/justificatif-etudiant.php:124
-msgid ""
-"Nous vous demandons de bien vouloir nous fournir un justificatif de votre "
-"statut étudiant pour valider votre abonnement."
-msgstr ""
-
-#: includes/orders/justificatif-etudiant.php:247
-msgid "Demande de justificatif"
-msgstr ""
-
-#: includes/orders/justificatif-etudiant.php:248
-msgid "Cochez cette case pour demander un justificatif pour cette variation."
-msgstr ""
-
-#: includes/orders/subscription-link-button.php:45
-msgid "Voir l'abonnement"
-msgstr ""
-
-#: includes/products/direct-download-free.php:16
-msgid "Lien de téléchargement invalide ou expiré."
-msgstr ""
-
-#: includes/products/direct-download-free.php:16
-msgid "Erreur de sécurité"
-msgstr ""
-
-#: includes/products/direct-download-free.php:24
-msgid "Produit introuvable, non téléchargeable ou payant."
-msgstr ""
-
-#: includes/products/direct-download-free.php:25
-msgid "Téléchargement impossible"
-msgstr ""
-
-#: includes/products/direct-download-free.php:34
-msgid ""
-"Ce produit téléchargeable ne contient actuellement aucun fichier à "
-"télécharger."
-msgstr ""
-
-#: includes/products/direct-download-free.php:35
-msgid "Téléchargement indisponible"
-msgstr ""
-
-#: includes/products/direct-download-free.php:50
-msgid ""
-"Une erreur est survenue lors de la création de votre commande gratuite. "
-"Veuillez réessayer plus tard."
-msgstr ""
-
-#: includes/products/direct-download-free.php:51
-#: includes/products/direct-download-free.php:63
-msgid "Erreur lors de la création de la commande"
-msgstr ""
-
-#: includes/products/direct-download-free.php:62
-msgid ""
-"Impossible d'ajouter le produit à la commande. Veuillez réessayer plus tard."
-msgstr ""
-
-#: includes/products/direct-download-free.php:102
-msgid "Impossible de récupérer la commande pour le téléchargement gratuit."
-msgstr ""
-
-#: includes/products/direct-download-free.php:103
-msgid "Erreur de commande"
-msgstr ""
-
-#: includes/products/direct-download-free.php:136
-msgid ""
-"Impossible de générer le lien de téléchargement pour ce produit gratuit. "
-"Votre commande a bien été enregistrée, mais aucun fichier n'a pu être "
-"trouvé. Veuillez réessayer ultérieurement ou contacter le support."
-msgstr ""
-
-#: includes/products/direct-download-free.php:158
-msgid "Télécharger"
-msgstr ""
-
-#: includes/products/product-free-for-plans.php:87
-msgid "Inclus"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:11
-msgid "Abonnés Magazines"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:20
-msgid "Visibilité aux magazines"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:24
-msgid "Visible pour tous"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:25
-msgid "Seulement les abonnés"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:26
-msgid "Seulement les non abonnés"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:31
-msgid ""
-"Choisissez qui peut voir ce contenu pour les abonnés comprenant le numéro en"
-" cours"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:37
-msgid "Actif pour les abonnés aux plans:"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:42
-msgid ""
-"Choisissez quels plans d'adhésion sont requis pour accéder à ce contenu."
-msgstr ""
-
-#: includes/products/restrict-magazines.php:47
-msgid "Affiche le message de restriction"
-msgstr ""
-
 #: includes/products/restrict-magazines.php:49
 msgid "Yes"
 msgstr ""
 
 #: includes/products/restrict-magazines.php:50
 msgid "No"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:183
-msgid "Vous n'avez pas accès à ce contenu"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:187
-msgid "Vous devez être connecté pour accéder à ce contenu."
-msgstr ""
-
-#: includes/products/restrict-magazines.php:188
-msgid "Se connecter"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:192
-msgid "Vous n'êtes pas abonné à ce magazine."
-msgstr ""
-
-#: includes/products/restrict-magazines.php:193
-msgid "Abonnez-vous"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:194
-msgid "ou saisissez"
-msgstr ""
-
-#: includes/products/restrict-magazines.php:195
-msgid "le code de l'espace privé"
-msgstr ""
-
-#: includes/subscriptions/subscription.php:77
-msgid "Voir l'adhésion"
-msgstr ""
-
-#: includes/subscriptions/gifting-recipient-help.php:17
-msgid ""
-"Indiquez ici l'adresse e-mail de la personne à qui vous offrez cet "
-"abonnement."
-msgstr ""
-
-#: includes/subscriptions/subscription.php:99
-#: includes/subscriptions/admin-columns.php:20
-msgid "N° Début"
-msgstr ""
-
-#: includes/subscriptions/admin-columns.php:21
-msgid "N° Fin"
 msgstr ""
 
 #: includes/subscriptions/admin-columns.php:22
@@ -570,24 +664,8 @@ msgstr ""
 msgid "Orgues-Nouvelles"
 msgstr ""
 
-#: includes/subscriptions/admin-metabox.php:73
-msgid "Numéros de Orgues-Nouvelles"
-msgstr ""
-
-#: includes/subscriptions/admin-metabox.php:77
-msgid "Numéro de début:"
-msgstr ""
-
-#: includes/subscriptions/admin-metabox.php:81
-msgid "Numéro de fin:"
-msgstr ""
-
 #: includes/subscriptions/admin-metabox.php:85
 msgid "Exemplaires à envoyer:"
-msgstr ""
-
-#: includes/subscriptions/admin-metabox.php:89
-msgid "Nombre de numéros:"
 msgstr ""
 
 #: includes/subscriptions/admin-metabox.php:93
@@ -619,6 +697,7 @@ msgid ""
 "Laissez vide pour utiliser le calcul automatique effectué à partir des dates"
 " d'abonnement."
 msgstr ""
+"Leave empty to use the automatic calculation based on subscription dates."
 
 #: includes/subscriptions/admin-metabox.php:128
 msgid "Numéro de fin personnalisé"
@@ -664,14 +743,6 @@ msgid_plural "%s numéros"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/subscriptions/issue-count-hooks.php:29
-msgid "Nombre de numéros par abonnement"
-msgstr ""
-
-#: includes/subscriptions/issue-count-hooks.php:30
-msgid "Définissez combien de numéros sont inclus avant le prochain paiement."
-msgstr ""
-
 #. translators: 1: previous end number, 2: new end number, 3: issue count
 #. added.
 #: includes/subscriptions/lifecycle.php:282
@@ -679,49 +750,8 @@ msgstr ""
 msgid ""
 "Numéro de fin d'abonnement étendu de ON-%1$d à ON-%2$d (+%3$d numéro(s))."
 msgstr ""
-
-#: templates/free-download-button.php:23
-msgid "Télécharger gratuitement"
-msgstr ""
-
-#: templates/mon-compte-mes-magazines.php:13
-msgid "Vos magazines abonnés :"
-msgstr ""
-
-#: templates/mon-compte-mes-magazines.php:59
-#, php-format
-msgid "Orgues nouvelles n°%s"
-msgstr ""
-
-#: templates/mon-compte-mes-magazines.php:68
-msgid "Aucun magazine publié."
-msgstr ""
-
-#: templates/mon-compte-mes-magazines.php:73
-#, php-format
-msgid ""
-"Vous n'êtes abonné à aucun magazine pour le moment. %1$sAbonnez-vous à "
-"Orgues-nouvelles%2$s ou ajoutez le code de l'espace client dans le "
-"formulaire ci-dessous"
-msgstr ""
-
-#: templates/mon-compte-mes-magazines.php:81
-msgid "Ajouter un magazine avec un code :"
-msgstr ""
-
-#: templates/mon-compte-mes-magazines.php:82
-msgid ""
-"Retrouvez le code à saisir dans votre magazine pour accéder à l'espace "
-"privé."
-msgstr ""
-
-#: templates/mon-compte-mes-magazines.php:84
-msgid "Code du magazine"
-msgstr ""
-
-#: templates/mon-compte-mes-magazines.php:85
-msgid "Ajouter"
-msgstr ""
+"Subscription end issue number extended from ON-%1$d to ON-%2$d (+%3$d "
+"issue(s))."
 
 #. Free student subscription (includes/gratuite)
 #: includes/gratuite/authorization.php:110
@@ -747,6 +777,10 @@ msgid ""
 "(acceptation obligatoire), langue (champ caché : fr ou en). Choisir "
 "uniquement cette action (et Redirection). Voir docs/gratuite.md."
 msgstr ""
+"Field IDs: prenom, nom, email, date_naissance, justificatif (file upload, 1 "
+"file), newsletter (optional), consentement (acceptance, required), langue "
+"(hidden field: fr or en). Choose only this action (and Redirect). See "
+"docs/gratuite.md."
 
 #: includes/gratuite/confirmation.php:58
 msgid "Merci, votre demande est confirmée"
@@ -773,6 +807,8 @@ msgid ""
 "Ce lien n'est plus valable. Merci de refaire votre demande depuis la page du"
 " formulaire."
 msgstr ""
+"This link is no longer valid. Please submit your request again from the form"
+" page."
 
 #: includes/gratuite/confirmation.php:64
 msgid "Lien non valable"
@@ -783,18 +819,23 @@ msgid ""
 "Ce lien n'est pas valable. Merci de refaire votre demande depuis la page du "
 "formulaire."
 msgstr ""
+"This link is not valid. Please submit your request again from the form page."
 
 #: includes/gratuite/confirmation.php:77
 msgid ""
 "Une demande d'abonnement numérique gratuit pour les jeunes jusqu'à 26 ans a "
 "été faite pour vous par un utilisateur de notre site."
 msgstr ""
+"A request for the free digital subscription for people aged 26 or under was "
+"made for you by a user of our website."
 
 #: includes/gratuite/confirmation.php:78
 msgid ""
 "Nous avons bien reçu votre demande d'abonnement numérique gratuit pour les "
 "jeunes jusqu'à 26 ans."
 msgstr ""
+"We received your request for the free digital subscription for people aged "
+"26 or under."
 
 #: includes/gratuite/confirmation.php:80
 msgid "Orgues Nouvelles : merci de confirmer votre demande"
@@ -809,12 +850,15 @@ msgid ""
 "Pour confirmer que cette adresse e-mail est bien la vôtre, cliquez sur le "
 "lien ci-dessous :"
 msgstr ""
+"To confirm that this e-mail address is yours, please click the link below:"
 
 #: includes/gratuite/confirmation.php:84
 msgid ""
 "Le lien est valable {days} jours. Sans confirmation, votre demande et le "
 "document envoyé sont supprimés."
 msgstr ""
+"The link is valid for {days} days. Without confirmation, your request and "
+"the document you sent are deleted."
 
 #: includes/gratuite/confirmation.php:85
 msgid ""
@@ -846,18 +890,24 @@ msgid ""
 "Bonne nouvelle : votre demande d'abonnement numérique gratuit pour les "
 "jeunes jusqu'à 26 ans est acceptée."
 msgstr ""
+"Good news: your request for the free digital subscription for people aged 26"
+" or under is accepted."
 
 #: includes/gratuite/decision-rules.php:28
 msgid ""
 "Votre abonnement est actif jusqu'au {end_date}. Vous pouvez lire les numéros"
 " en ligne depuis votre compte :"
 msgstr ""
+"Your subscription is active until {end_date}. You can read the issues online"
+" from your account:"
 
 #: includes/gratuite/decision-rules.php:30
 msgid ""
 "Pour conserver la gratuité l'année suivante, il suffira de refaire une "
 "demande avec un nouveau justificatif."
 msgstr ""
+"To keep it free the following year, simply send a new request with a new "
+"proof."
 
 #: includes/gratuite/decision-rules.php:31
 msgid "Le document que vous avez envoyé a été supprimé de notre site."
@@ -880,18 +930,23 @@ msgid ""
 "Nous n'avons pas pu accepter votre demande d'abonnement numérique gratuit "
 "pour les jeunes jusqu'à 26 ans."
 msgstr ""
+"We were unable to accept your request for the free digital subscription for "
+"people aged 26 or under."
 
 #: includes/gratuite/decision-rules.php:39
 msgid ""
 "Le document que vous avez envoyé a été supprimé de notre site. Vous pouvez "
 "déposer une nouvelle demande dès maintenant, avec un justificatif valide :"
 msgstr ""
+"The document you sent has been deleted from our site. You can send a new "
+"request right away, with a valid proof:"
 
 #: includes/gratuite/decision-rules.php:41
 msgid ""
 "Pour toute question, répondez simplement à ce message ou écrivez à "
 "{contact}."
 msgstr ""
+"If you have any question, just reply to this message or write to {contact}."
 
 #: includes/gratuite/decision-rules.php:50
 #: includes/gratuite/decision-rules.php:94
@@ -911,6 +966,8 @@ msgid ""
 "Pour information : la demande d'abonnement numérique gratuit que vous avez "
 "faite pour {name} ({email}) est acceptée."
 msgstr ""
+"For your information: the request for the free digital subscription that you"
+" made for {name} ({email}) is accepted."
 
 #: includes/gratuite/decision-rules.php:79
 msgid "L'abonnement est actif jusqu'au {end_date}."
@@ -929,6 +986,8 @@ msgid ""
 "Pour information : la demande d'abonnement numérique gratuit que vous avez "
 "faite pour {name} ({email}) n'a pas pu être acceptée."
 msgstr ""
+"For your information: the request for the free digital subscription that you"
+" made for {name} ({email}) could not be accepted."
 
 #: includes/gratuite/decision.php:40
 msgid "j F Y"
@@ -1001,6 +1060,7 @@ msgid ""
 "Cette offre est réservée aux jeunes jusqu'à %1$d ans (avant leur %2$de "
 "anniversaire)."
 msgstr ""
+"This offer is for people aged %1$d or under (before their %2$dth birthday)."
 
 #: includes/gratuite/request-rules.php:24
 #, php-format
@@ -1017,6 +1077,8 @@ msgid ""
 "Un compte existe déjà avec cette adresse. Connectez-vous d'abord à votre "
 "compte, puis refaites votre demande depuis cette page."
 msgstr ""
+"An account already exists with this address. Please log in to your account "
+"first, then submit your request again from this page."
 
 #: includes/gratuite/request-rules.php:32
 #, php-format
@@ -1024,6 +1086,8 @@ msgid ""
 "Vous êtes connecté(e) : la demande se fait avec l'adresse de votre compte "
 "(%s). Pour demander pour une autre personne, cochez la case prévue."
 msgstr ""
+"You are logged in: the request is made with the address of your account "
+"(%s). To apply for someone else, tick the box provided."
 
 #: includes/gratuite/request-rules.php:34
 msgid ""
@@ -1036,6 +1100,8 @@ msgid ""
 "Cette adresse est celle de votre compte. Décochez la case « pour une autre "
 "personne », ou indiquez l'adresse de la personne concernée."
 msgstr ""
+"This is the address of your account. Untick the \"for another person\" box, "
+"or enter the address of the person concerned."
 
 #: includes/gratuite/request-rules.php:38
 msgid "Une demande est déjà en cours d'examen pour cette adresse."
@@ -1049,6 +1115,10 @@ msgid ""
 "ouvert %1$d jours avant la date d'expiration de l'abonnement. Pour toute "
 "question sur un abonnement, écrivez-nous à %2$s."
 msgstr ""
+"A free subscription has already been obtained with this address under this "
+"offer. Online renewal is not available yet; it will open %1$d days before "
+"the subscription expires. If you have any question about a subscription, "
+"please write to us at %2$s."
 
 #: includes/gratuite/request-rules.php:43
 msgid "Veuillez joindre un justificatif."
@@ -1067,6 +1137,7 @@ msgid ""
 "Votre demande n'a pas pu être enregistrée. Réessayez plus tard ou écrivez-"
 "nous."
 msgstr ""
+"Your request could not be saved. Please try again later or write to us."
 
 #: includes/gratuite/request-rules.php:106
 msgid "d/m/Y"
@@ -1102,6 +1173,8 @@ msgid ""
 "Crée le compte si besoin, active l'abonnement pour un an, supprime le "
 "justificatif et prévient la personne."
 msgstr ""
+"Creates the account if needed, activates the subscription for one year, "
+"deletes the proof document and informs the person."
 
 #: includes/gratuite/subscription-admin.php:48
 msgid "Motif du refus (facultatif, transmis à la personne)"
@@ -1116,6 +1189,8 @@ msgid ""
 "Supprime le justificatif et prévient la personne, qui pourra redéposer une "
 "demande tout de suite."
 msgstr ""
+"Deletes the proof document and informs the person, who can send a new "
+"request right away."
 
 #: includes/gratuite/subscription-admin.php:56
 msgid "Demande acceptée"
@@ -1134,6 +1209,7 @@ msgid ""
 "Rien n'est créé tant que la demande n'est pas confirmée par e-mail et "
 "acceptée."
 msgstr ""
+"Nothing is created until the request is confirmed by e-mail and accepted."
 
 #: includes/gratuite/subscription-admin.php:70
 msgid "Action non autorisée."
@@ -1246,12 +1322,15 @@ msgstr ""
 msgid ""
 "Le motif des titres à écarter n'est pas une expression régulière valable."
 msgstr ""
+"The pattern for titles to leave out is not a valid regular expression."
 
 #: includes/vignettes/creation-en-masse.php:375
 msgid ""
 "La connexion avec le site a échoué. Relancez la simulation puis la création "
 ": ce qui est déjà créé ne sera pas refait."
 msgstr ""
+"The connection with the site failed. Run the simulation again, then the "
+"creation: what is already created will not be redone."
 
 #: includes/vignettes/creation-en-masse.php:377
 #, php-format
@@ -1284,6 +1363,7 @@ msgid ""
 "%d contenu(s) à traiter. Si cela vous convient, cliquez sur « Importer les "
 "vignettes »."
 msgstr ""
+"%d item(s) to process. If this suits you, click “Import the thumbnails”."
 
 #: includes/vignettes/creation-en-masse.php:385
 msgid "Les premiers contenus à traiter :"
@@ -1318,6 +1398,8 @@ msgid ""
 "Les vignettes en brouillon attendent une image : voir la pastille rouge dans"
 " le menu « Vignettes accueil »."
 msgstr ""
+"Thumbnails saved as drafts are waiting for an image: see the red badge in "
+"the “Home page thumbnails” menu."
 
 #: includes/vignettes/creation-en-masse.php:408
 msgid ""
@@ -1327,6 +1409,11 @@ msgid ""
 "change pas. Vous pouvez relancer sans risque : les vignettes modifiées à la "
 "main ou mises à la corbeille ne sont pas touchées."
 msgstr ""
+"The plugin creates a thumbnail when a content item is saved. This page "
+"creates the ones for items that are already published, with their English "
+"twin where there is one. The items are not saved again: their modification "
+"date does not change. You can run it again safely: thumbnails edited by hand"
+" or moved to the trash are left alone."
 
 #: includes/vignettes/creation-en-masse.php:412
 msgid "Types de contenu"
@@ -1356,6 +1443,10 @@ msgid ""
 "importance) : les contenus dont le titre correspond sont écartés. Elle "
 "marche mieux avec un seul type coché."
 msgstr ""
+"Optional. Empty: nothing is left out. Otherwise, a regular expression "
+"applied to the title of all ticked types (upper and lower case do not "
+"matter): content whose title matches is left out. It works best with a "
+"single type ticked."
 
 #: includes/vignettes/creation-en-masse.php:435
 msgid ""
@@ -1364,6 +1455,9 @@ msgid ""
 "Download|Booklet|in English » écarte les fichiers à télécharger et les "
 "versions anglaises en double."
 msgstr ""
+"Examples: “Calendrier|Calendar” leaves out titles containing either word; "
+"“^Test” leaves out titles starting with Test; “Download|Booklet|in English” "
+"leaves out downloadable files and duplicate English versions."
 
 #: includes/vignettes/creation-en-masse.php:439
 msgid "Contenus déjà dotés d'une vignette"
@@ -1421,6 +1515,9 @@ msgid ""
 " magazine ou un cahier de partitions, ou saisir l'adresse d'un PDF. Laisser "
 "vide : le PDF du produit « Téléchargement » de la page."
 msgstr ""
+"Choose the “Reading address” tag (dynamic tag icon) for a magazine or a "
+"score booklet, or enter the address of a PDF. Leave empty: the PDF of the "
+"product in the page's “Téléchargement” field."
 
 #: includes/elementor/widgets/online-reader.php:87
 msgid "Texte du bouton"
@@ -1439,6 +1536,7 @@ msgid ""
 "Laisser vide : « Cahier de partitions » ou « Magazine », dans la langue de "
 "la page."
 msgstr ""
+"Leave empty: “Score booklet” or “Magazine”, in the language of the page."
 
 #: includes/elementor/widgets/online-reader.php:103
 msgid "Bouton"
@@ -1469,6 +1567,8 @@ msgid ""
 "Touchez le titre pour aller à la page, ou le bouton pour écouter. Le son "
 "continue quand vous tournez les pages."
 msgstr ""
+"Tap a title to go to the page, or the button to listen. Sound keeps playing "
+"while you turn pages."
 
 #: includes/elementor/widgets/online-reader.php:141
 msgid "Fermer"
@@ -1534,6 +1634,7 @@ msgid ""
 "Cet enregistrement n'a pas pu être lu. Vérifiez la connexion, puis "
 "réessayez."
 msgstr ""
+"This recording could not be played. Check your connection and try again."
 
 #: includes/elementor/widgets/online-reader.php:159
 msgid "Ouvrir le lien"
@@ -1573,6 +1674,8 @@ msgid ""
 "Lecteur PDF en ligne : aucun PDF lisible pour cette page et ce compte (rien "
 "ne s'affiche aux visiteurs sans droit)."
 msgstr ""
+"Online PDF reader: no readable PDF for this page and this account (nothing "
+"is shown to visitors without access)."
 
 #. translators: %s: numéro du magazine ou du cahier
 #: includes/elementor/widgets/online-reader.php:202
@@ -1609,6 +1712,8 @@ msgid ""
 "Créer une copie de cette vignette (en brouillon), avec ses pistes, son image"
 " et ses étiquettes."
 msgstr ""
+"Create a copy of this vignette (as a draft), with its tracks, image and "
+"labels."
 
 #: includes/vignettes/duplication.php:129
 msgid "Dupliquer"
@@ -1658,31 +1763,16 @@ msgstr ""
 msgid "Impossible d'ajouter un article. Réessayez."
 msgstr ""
 
-msgid ""
-msgstr ""
-
 msgid "épuisé"
-msgstr ""
-
-msgid ""
 msgstr ""
 
 msgid "Papier épuisé"
 msgstr ""
 
-msgid ""
-msgstr ""
-
 msgid "Titre du numéro (avant le numéro)"
 msgstr ""
 
-msgid ""
-msgstr ""
-
 msgid "Titre"
-msgstr ""
-
-msgid ""
 msgstr ""
 
 msgid "Afficher le titre du numéro"
@@ -1782,6 +1872,7 @@ msgstr ""
 
 #: includes/elementor/widgets/revues-choix.php
 msgid "Couleur de la précision"
+msgstr ""
 #: includes/usage/situation.php:30
 msgid "Seulement si le visiteur n'est pas connecté"
 msgstr ""
@@ -1791,6 +1882,8 @@ msgid ""
 "Seulement si le visiteur ne peut pas lire ce numéro et que la version "
 "numérique est en vente"
 msgstr ""
+"Only if the visitor cannot read this issue and the digital version is on "
+"sale"
 
 #: includes/usage/situation.php:32
 msgid "Seulement si connecté, avec droit de lire ce numéro"
@@ -1813,6 +1906,7 @@ msgid ""
 "Seulement si le visiteur ne peut pas lire ce numéro et que la version papier"
 " est en vente"
 msgstr ""
+"Only if the visitor cannot read this issue and the print version is on sale"
 
 #: includes/usage/dynamic-tags.php
 msgid "Fiche de la version papier"
@@ -1823,6 +1917,8 @@ msgid ""
 "Seulement si le visiteur ne peut pas lire ce numéro (non connecté ou sans "
 "droit)"
 msgstr ""
+"Only if the visitor cannot read this issue (not logged in or without the "
+"right)"
 
 #: includes/usage/dynamic-tags.php
 msgid "Extrait PDF du numéro"
@@ -1852,9 +1948,56 @@ msgstr ""
 #: includes/usage/dynamic-tags.php
 msgid "Page du magazine du cahier de partitions"
 msgstr ""
+#: includes/products/restrict-magazines.php includes/elementor/conditions/cookie.php
+msgid "Orgues Nouvelles"
+msgstr ""
+
+#: includes/elementor/conditions/abonnes-magazine.php
+msgid "Abonnés Magazine"
+msgstr ""
+
+#: includes/elementor/conditions/abonnes-magazine.php
+msgid "Est"
+msgstr ""
+
+#: includes/elementor/conditions/abonnes-magazine.php
+msgid "N'est pas"
+msgstr ""
+
+#: includes/elementor/conditions/abonnes-magazine.php
+msgid "Formules"
+msgstr ""
+
+#: includes/elementor/conditions/cookie.php
+msgid "Contient"
+msgstr ""
+
+#: includes/elementor/conditions/cookie.php
+msgid "Ne contient pas"
+msgstr ""
+
+#: includes/elementor/conditions/cookie.php
+msgid "Existe"
+msgstr ""
+
+#: includes/elementor/conditions/cookie.php
+msgid "N'existe pas"
+msgstr ""
+
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Cookie"
+msgstr ""
+
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Nom du cookie"
+msgstr ""
+
+#: includes/elementor/conditions/cookie-condition.php
+msgid "Valeur"
+msgstr ""
 
 #: includes/gratuite/subscription-admin.php:46
-msgid "Acceptation interrompue : l'abonnement et la commande existent déjà. Cliquez sur « Accepter la demande » pour la terminer, rien ne sera créé en double."
+msgid "Acceptation interrompue : une partie du travail est déjà faite. Cliquez sur « Accepter la demande » pour la terminer : elle reprend là où elle s'est arrêtée, sans rien créer en double."
 msgstr ""
 
 #: includes/gratuite/requester-notice.php
@@ -1865,8 +2008,10 @@ msgstr ""
 msgid "Vous venez de déposer, depuis votre compte, une demande d'abonnement numérique gratuit à Orgues Nouvelles (offre pour les jeunes jusqu'à 26 ans) pour %s."
 msgstr ""
 
+#. translators: %s: address the confirmation link was sent to.
 #: includes/gratuite/requester-notice.php
-msgid "Un e-mail de confirmation vient d'être envoyé à l'adresse suivante :"
+#, php-format
+msgid "Un e-mail de confirmation vient d'être envoyé à l'adresse suivante : %s"
 msgstr ""
 
 #: includes/gratuite/requester-notice.php

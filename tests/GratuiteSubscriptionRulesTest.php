@@ -68,7 +68,7 @@ class GratuiteSubscriptionRulesTest extends TestCase {
         );
     }
 
-    public function test_new_customer_with_only_a_first_name_keeps_the_default_display_name() {
+    public function test_new_customer_without_any_name_keeps_the_default_display_name_and_a_first_name_alone_is_used() {
         $args = on_gratuite_new_customer_args( '', '' );
         $this->assertArrayNotHasKey( 'display_name', $args );
         $this->assertSame( 'Noa', on_gratuite_new_customer_args( 'Noa', '' )['display_name'] );

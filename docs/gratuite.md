@@ -73,17 +73,6 @@ Fichier : `includes/gratuite/private-proof-storage.php`.
 | `on_gratuite_proof_types` | pdf, jpg, jpeg, png |
 | `on_gratuite_proof_max_bytes` | 5 Mo |
 
-### Message de période sur la page du formulaire
-
-`includes/gratuite/period-notice.php`. Le raccourci **`[on_gratuite_periode]`**, à placer dans un widget
-« Shortcode » au-dessus du formulaire (sur la page française et sur la page anglaise), affiche un message quand
-l'offre n'est pas encore ouverte (« …ouvriront le 01/12/2026 ») ou est terminée (« …jusqu'au 31/03/2027 ») ;
-rien pendant la période. Les textes sont ceux que le formulaire donne déjà en cas de refus (anglais dans le
-fichier .po), les dates viennent de la page de réglages. Hors période, le widget formulaire qui porte la classe CSS
-**`on-gratuite-formulaire`** (Elementor, onglet Avancé > Classes CSS) est masqué ; sans cette classe, le formulaire
-reste visible (le refus côté serveur reste actif dans tous les cas). Aperçu pour les administrateurs :
-ajouter `?gratuite_apercu=avant`, `apres` ou `ouvert` à l'adresse de la page. Test : `tests/GratuitePeriodNoticeTest.php`.
-
 ### Données enregistrées sur la fiche (méta)
 
 `_on_gratuite_justificatif` (nom du fichier), `_on_gratuite_justificatif_nom`
@@ -170,88 +159,6 @@ Les autres valeurs (26 et 27 ans, 60 jours, 100 %, libellé des frais, délais) 
 (décision du 7 novembre : l'opération n'est pas destinée à être permanente). Après mise à jour du plugin,
 **réimporter le paquet Pods** `docs/pods/gratuite-26.json` pour faire apparaître les nouveaux champs.
 Test : `tests/GratuiteSettingsTest.php`.
-
-### Données enregistrées sur la fiche (méta)
-
-`_on_gratuite_justificatif` (nom du fichier), `_on_gratuite_justificatif_nom`
-(nom d'origine), `_on_gratuite_justificatif_mime`, `_on_gratuite_justificatif_date`
-(horodatage), `_on_gratuite_justificatif_supprime` (horodatage de suppression),
-`_on_gratuite_justificatif_acces` (une ligne par lecture : `horodatage|utilisateur`).
-
-## Étape 2 : formulaire Elementor et action « Gratuité -26 ans (autorisation) »
-
-Fichiers : `includes/gratuite/` : `settings.php`, `request-rules.php`, `authorization.php`,
-`form-action.php`, `class-form-action.php`.
-
-### Le formulaire (dans Elementor, sans code court)
-
-Widget « Formulaire » d'Elementor Pro, dans la page FR et dans la page EN. **Identifiants
-des champs** (onglet Avancé de chaque champ), à respecter exactement :
-
-| Identifiant | Type de champ | Remarque |
-| --- | --- | --- |
-| `prenom`, `nom` | Texte | Obligatoires |
-| `email` | E-mail | Obligatoire |
-| `date_naissance` | Date | Obligatoire ; format AAAA-MM-JJ (champ date natif) |
-| `justificatif` | Envoi de fichier | **1 fichier**, formats pdf, jpg, jpeg, png, 5 Mo ; obligatoire |
-| `newsletter` | Case à cocher | Facultatif ; seul l'indicateur est enregistré |
-| `pour_autre` | Acceptation | Facultatif : « Je fais cette demande pour une autre personne » (voir « Demande pour une autre personne ») |
-| `consentement` | Acceptation | Obligatoire (traitement des données, durée de conservation) |
-| `langue` | Champ caché | Valeur `fr` ou `en` (une valeur par page) |
-
-Dans « Actions après soumission », choisir **uniquement** « Gratuité -26 ans (autorisation) »
-(et « Redirection » si besoin). Les autres actions (E-mail, Collecter les envois, Webhook,
-etc.) sont **retirées automatiquement** : elles copieraient des données personnelles ou
-l'adresse du justificatif. Ajouter le champ anti-robot d'Elementor (piège invisible ou reCAPTCHA).
-Style : réglages globaux d'Elementor uniquement (règle 14).
-
-### Ce que fait l'action
-
-1. **Avant l'envoi du fichier** (validation) : contrôle de la date de naissance (voir règles),
-   présence et format du justificatif, adresse déjà connue, demande déjà en cours, limite
-   de 5 demandes par heure et par connexion (seul un hachage de l'adresse IP est gardé 1 h).
-   Les erreurs s'affichent sous le champ concerné, en français ou en anglais selon `langue`.
-   Si l'une échoue, **aucun fichier n'est enregistré**.
-2. **À l'envoi** : création de la fiche (statut « **à confirmer** »), déplacement du justificatif
-   dans le stockage privé chiffré, suppression du fichier de la partie publique
-   d'Elementor (y compris en cas d'erreur), puis **e-mail de confirmation à la personne**
-   (voir étape 2b). Une nouvelle demande de la même adresse remplace (efface) une demande
-   non confirmée précédente. L'équipe n'est prévenue qu'après la confirmation.
-
-### Demande pour une autre personne (décidé le 7 novembre, option B)
-
-Le site propose déjà d'offrir un abonnement (extension WooCommerce Subscriptions Gifting, destinataire
-`_recipient_user`). La gratuité suit la même logique :
-
-- **Pour soi-même** : la personne connectée est le bénéficiaire ; l'adresse de son compte est toujours
-  utilisée. Une adresse différente tapée dans le formulaire est **refusée** avec un message (jamais ignorée
-  sans le dire). Une personne non connectée dont l'adresse a déjà un compte doit d'abord se connecter.
-- **Pour une autre personne** (case `pour_autre`) : il faut être **connecté** ; l'adresse, la date de naissance,
-  le nom et le justificatif sont ceux du **bénéficiaire**. Son adresse doit différer de celle du compte
-  du demandeur. Le bénéficiaire peut déjà avoir un compte (comme pour un cadeau). L'e-mail de confirmation
-  part chez le bénéficiaire (« une demande a été faite pour vous par un utilisateur de notre site »).
-- La fiche garde le bénéficiaire (`client_id`, `email`) et le demandeur (`demandeur_id`) ; la notification à
-  l'équipe indique le demandeur. **Étape 3** : l'abonnement est un abonnement cadeau (acheteur = demandeur,
-  destinataire = bénéficiaire, compte créé s'il n'existe pas) ; les renouvellements suivent le bénéficiaire.
-- L'âge est contrôlé sur la date de naissance du bénéficiaire (décidé le 9 novembre : la première demande et chaque renouvellement sont possibles jusqu'au 27e anniversaire, réglages `age_first` et `age_renew` = 27).
-- Texte du formulaire : les champs prénom, nom, e-mail et date de naissance sont ceux de la personne concernée.
-
-### Règles appliquées
-
-- Première demande : moins de **26 ans** à la date de naissance exacte (le jour du 26e anniversaire est refusé).
-- Renouvellement (le client connecté a déjà une autorisation acceptée) : moins de **27 ans**.
-- Une adresse qui a déjà un compte : la personne doit d'abord se connecter (message), puis refaire sa demande.
-- Une demande **confirmée et en attente de décision** pour la même adresse empêche d'en déposer une autre (une demande seulement « à confirmer » est remplacée).
-- **Pas encore faits** : création du compte, de l'abonnement et de la commande (étape 3),
-  boutons Accepter / Refuser (étape 4), fenêtre des 60 jours avant la fin (étape 5).
-
-### Réglages : provisoirement en dur
-
-`includes/gratuite/settings.php` (fonction `on_gratuite_settings()`) : 26 ans, 27 ans,
-60 jours, variations 257 et 30365 (identifiants du site de test), 100 %, libellé des frais,
-adresse de notification etudiant@orgues-nouvelles.org, 5 demandes par heure. Décision du
-7 novembre : l'opération n'est pas destinée à être permanente, donc pas de page de réglages
-pour l'instant ; elle pourra remplacer cette fonction plus tard sans toucher au reste.
 
 ### Données enregistrées sur la fiche
 
@@ -370,7 +277,7 @@ supprime le justificatif ; fiche « refusée » ; e-mail de refus. Rien n'est cr
 `{account_url}`, `{form_url}`, `{contact}`, `{reason}`. Envoyés à la personne bénéficiaire (adresse de la demande).
 Dans une demande pour une autre personne, le **demandeur reçoit une copie** (décidé le 7 novembre), avec un **texte court et propre à la copie** (décidé le 9 novembre) : la décision, le nom et l'adresse de la personne, la date de fin de l'abonnement (acceptation) ou le motif (refus). Rien sur la lecture en ligne, « Mon compte » ou le renouvellement, puisque ce n'est pas son abonnement. Textes dans `on_gratuite_copy_texts()` (`decision-rules.php`), fixes (non modifiables dans WooCommerce).
 
-Réglage `form_page_id` (page du formulaire, citée dans l'e-mail de refus ; la traduction est trouvée par Polylang) : choisi sur la page de réglages. Si le champ est vide, la valeur par défaut du code (282958, la page de production) est gardée : le module continue donc de fonctionner avant que le champ soit rempli. Valeurs d'Orgues Nouvelles : 282958 en production (page anglaise 283108, liée par Polylang), 49840 sur le site de test (à choisir dans le champ).
+Réglage ajouté : `form_page_id`, page du formulaire citée dans l'e-mail de refus (traduction trouvée par Polylang). Valeur **282958** en production (page française « Gratuité moins de 26 ans » ; page anglaise 283108, liée par Polylang) ; 49840 sur le site de test. Les variations d'abonnement étudiant 257 (français) et 30365 (anglais) ont les mêmes numéros sur le site de test et en production (contrôlé le 22 novembre 2026).
 
 ## À vérifier sur le site de test
 
@@ -393,6 +300,23 @@ Les dates se changent dans l'administration, sans code : page de réglages Pods
 **« Gratuité -26 ans : réglages »** (voir ci-dessous). Fonctions : `on_gratuite_promo_state()` et
 `on_gratuite_promo_date_text()` (`request-rules.php`), lecture des dates dans `on_gratuite_settings()`
 (`settings.php`, clés `promo_start` et `promo_end`).
+
+## Période affichée sur la page du formulaire (avec les outils d'Elementor)
+
+`includes/gratuite/period-elementor.php` (code court, pas de raccourci ni de CSS). Deux outils Elementor, à mettre dans
+les pages du formulaire (français et anglais) :
+
+- **Condition d'affichage « Offre gratuité -26 ans »** (groupe « Orgues Nouvelles », Elementor Pro) : *est / n'est pas*
+  ouverte, pas encore ouverte, terminée (`includes/elementor/conditions/gratuite-periode.php`).
+- **Balise dynamique « Date de l'offre gratuité -26 ans »** (groupe Site) : début ou fin de l'offre, lus dans la page de
+  réglages, dans la langue de la page. Le texte avant et après la date se tape dans les champs « Avant » et « Après » de la
+  balise, séparément dans chaque page (rien à traduire dans le code) (`includes/elementor/dynamic-tags/gratuite-date.php`).
+
+Montage sur chaque page : le widget formulaire avec la condition « Offre est ouverte » ; un widget Texte « Cette offre est
+terminée : les demandes étaient ouvertes jusqu'au [balise Fin] » avec la condition « Offre est terminée » ; un autre
+« …ouvriront le [balise Début] » avec « pas encore ouverte ». Le refus côté serveur reste actif dans tous les cas.
+Test : `tests/GratuitePeriodElementorTest.php` (règle de la condition et date ; les classes Elementor ne sont pas testées
+sans Elementor Pro).
 
 ## Pods (hors code)
 
@@ -475,10 +399,13 @@ Pods les enregistre dans les options WordPress `on_gratuite_reglages_promo_debut
 Quand une personne connectée dépose une demande **pour quelqu'un d'autre** (case « pour une autre personne »), le
 demandeur est enregistré depuis le début dans le champ `demandeur_id`, mais on ne le voyait nulle part : si le
 bénéficiaire ne confirmait pas (courriel dans les indésirables, faute de frappe dans l'adresse), personne ne pouvait
-recontacter le demandeur. `includes/gratuite/requester-notice.php` ajoute deux choses, sans nouveau champ :
+recontacter le demandeur. `includes/gratuite/requester-notice.php` ajoute deux choses, sans nouveau champ. La recherche du
+demandeur (`on_gratuite_requester_of()`) et le nom « Prénom NOM » (`on_gratuite_person_name()`) sont **partagés** avec
+l'e-mail d'acceptation de `decision.php`, qui les utilisait déjà sous une forme copiée :
 
-- **A. La fiche** : bloc « Demande faite par un autre compte » (nom, adresse, lien vers le compte du demandeur), sans
-  effet pour les demandes faites par la personne elle-même. Les demandes déjà reçues avant ce changement n'ont pas
+- **A. La fiche** : un bloc « Demande faite par un autre compte » (nom, adresse, lien vers le compte du demandeur) dans
+  la boîte existante « Compte et abonnement » (pas de seconde boîte), absent pour les demandes faites par la personne
+  elle-même. La phrase « À recontacter… » n'apparaît que tant que la demande n'est pas confirmée. Les demandes déjà reçues avant ce changement n'ont pas
   d'autre information que le numéro de compte déjà stocké.
 - **B. Un courriel au demandeur dès le dépôt** (`on_gratuite_send_requester_notice()`, appelé après l'envoi du lien de
   confirmation) : il indique l'adresse où le lien est parti, le délai de confirmation, le conseil de regarder les
@@ -496,5 +423,12 @@ Tous les textes visibles du module (messages du formulaire, e-mails, dates) sont
 - Pour ajouter ou changer un texte : l'écrire en français dans `__()`, mettre à jour le `.pot` et le `.po` (`wp i18n make-pot . languages/orgues-nouvelles.pot`, puis compléter le `.po`), recompiler le `.mo` (`wp i18n make-mo languages`, ou `msgfmt`). Le test `tests/GratuiteTranslationsTest.php` échoue si un texte n'a pas de traduction anglaise dans le `.mo`.
 - Les textes des e-mails restent modifiables dans WooCommerce > Réglages > E-mails (une zone par langue) : leurs valeurs par défaut viennent de ces traductions.
 
-### Acceptation interrompue (20 décembre 2026)
-Une acceptation a été coupée par une erreur 500 au bout d'une vingtaine de secondes : le compte, la commande (terminée) et l'abonnement (actif) existaient, mais la fiche restait « en attente » et le justificatif n'était pas supprimé. Deux mesures : `on_gratuite_accept()` demande 120 secondes au serveur avant de commencer (`set_time_limit`) ; la fiche affiche « Acceptation interrompue… » quand l'abonnement existe mais que la demande attend encore (`on_gratuite_is_interrupted()`, test `tests/GratuiteDecisionRulesTest.php`). **Cliquer de nouveau sur « Accepter la demande » termine alors l'acceptation sans rien créer en double** : le code réutilise les numéros d'abonnement et de commande enregistrés sur la fiche, et retrouve le compte par son adresse e-mail. Ne pas changer le statut depuis la liste des demandes : ce changement n'exécute aucune étape (ni abonnement, ni suppression du justificatif, ni e-mail).
+### Acceptation interrompue : elle reprend là où elle s'est arrêtée (26 décembre 2026)
+Une acceptation a été coupée le 20 décembre 2026 par une erreur 500 au bout d'une vingtaine de secondes : le compte, la commande (terminée) et l'abonnement (actif) existaient, mais la fiche restait « en attente » et le justificatif n'était pas supprimé. Une demande peut s'arrêter à n'importe quel moment : l'acceptation est donc **idempotente** (le même clic, refait, finit le travail sans rien doubler).
+
+- **Création** (`on_gratuite_provision()`) : chaque étape est enregistrée sur la fiche dès qu'elle existe (`client_id`, `commande_id` dès la création de la commande, `_on_gratuite_abonnement_brouillon` dès la création de l'abonnement). Au nouveau clic, le compte, la commande et l'abonnement existants sont **réutilisés** ; leurs lignes (produit, ligne gratuite) sont **refaites depuis zéro** tant que l'étape n'est pas marquée terminée (`_on_gratuite_commande_prete`), donc jamais en double. Un abonnement créé mais non enregistré est retrouvé par sa commande parente. `abonnement_id` reste enregistré en dernier : il veut dire « création complète ».
+- **Activation** (`on_gratuite_accept_locked()`) : chaque étape vérifie déjà son état avant d'agir (commande déjà payée, abonnement déjà actif, ligne gratuite déjà retirée…).
+- La fiche affiche « Acceptation interrompue… » quand quelque chose existe déjà et que la demande attend encore (`on_gratuite_is_interrupted()`). Un refus annule aussi l'abonnement et la commande à moitié créés.
+- `on_gratuite_accept()` demande 120 secondes au serveur avant de commencer (`set_time_limit`).
+- Ne pas changer le statut depuis la liste des demandes : ce changement n'exécute aucune étape (ni abonnement, ni suppression du justificatif, ni e-mail).
+- Tests : `tests/GratuiteProvisionResumeTest.php` (WooCommerce remplacé par des faux en mémoire : coupure pendant la construction de la commande, juste après la commande, pendant la construction de l'abonnement, avant l'enregistrement final) et `tests/GratuiteDecisionRulesTest.php`. Non testé sur un vrai WooCommerce Subscriptions.

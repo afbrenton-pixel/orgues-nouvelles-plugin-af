@@ -1997,8 +1997,8 @@ msgid "Valeur"
 msgstr "Value"
 
 #: includes/gratuite/subscription-admin.php:46
-msgid "Acceptation interrompue : l'abonnement et la commande existent déjà. Cliquez sur « Accepter la demande » pour la terminer, rien ne sera créé en double."
-msgstr "Acceptance interrupted: the subscription and the order already exist. Click \"Accept the request\" to finish it, nothing will be created twice."
+msgid "Acceptation interrompue : une partie du travail est déjà faite. Cliquez sur « Accepter la demande » pour la terminer : elle reprend là où elle s'est arrêtée, sans rien créer en double."
+msgstr "Acceptance interrupted: part of the work is already done. Click \"Accept the request\" to finish it: it resumes where it stopped, without creating anything twice."
 
 #: includes/gratuite/requester-notice.php
 msgid "Orgues Nouvelles : demande d'abonnement gratuit déposée pour %s"
@@ -2008,9 +2008,11 @@ msgstr "Orgues Nouvelles: free subscription request filed for %s"
 msgid "Vous venez de déposer, depuis votre compte, une demande d'abonnement numérique gratuit à Orgues Nouvelles (offre pour les jeunes jusqu'à 26 ans) pour %s."
 msgstr "You have just submitted, from your account, a request for a free digital subscription to Orgues Nouvelles (offer for young people up to 26) for %s."
 
+#. translators: %s: address the confirmation link was sent to.
 #: includes/gratuite/requester-notice.php
-msgid "Un e-mail de confirmation vient d'être envoyé à l'adresse suivante :"
-msgstr "A confirmation e-mail has just been sent to the following address:"
+#, php-format
+msgid "Un e-mail de confirmation vient d'être envoyé à l'adresse suivante : %s"
+msgstr "A confirmation e-mail has just been sent to the following address: %s"
 
 #: includes/gratuite/requester-notice.php
 msgid "Cette personne doit cliquer sur le lien qu'il contient dans les %d jours, sans quoi la demande et le document envoyé seront supprimés. Pensez à lui dire de vérifier ses courriers indésirables (spam)."
