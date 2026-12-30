@@ -394,6 +394,25 @@ Pods les enregistre dans les options WordPress `on_gratuite_reglages_promo_debut
    (`wp_date()`), au même format « date seule » que les dates de naissance et de période. Avant, c'était le jour UTC :
    décalage d'une ou deux heures autour de minuit pour l'ouverture et la fin de période et le 27e anniversaire.
 
+## Demande faite depuis un autre compte (21 décembre 2026)
+
+Quand une personne connectée dépose une demande **pour quelqu'un d'autre** (case « pour une autre personne »), le
+demandeur est enregistré depuis le début dans le champ `demandeur_id`, mais on ne le voyait nulle part : si le
+bénéficiaire ne confirmait pas (courriel dans les indésirables, faute de frappe dans l'adresse), personne ne pouvait
+recontacter le demandeur. `includes/gratuite/requester-notice.php` ajoute deux choses, sans nouveau champ. La recherche du
+demandeur (`on_gratuite_requester_of()`) et le nom « Prénom NOM » (`on_gratuite_person_name()`) sont **partagés** avec
+l'e-mail d'acceptation de `decision.php`, qui les utilisait déjà sous une forme copiée :
+
+- **A. La fiche** : un bloc « Demande faite par un autre compte » (nom, adresse, lien vers le compte du demandeur) dans
+  la boîte existante « Compte et abonnement » (pas de seconde boîte), absent pour les demandes faites par la personne
+  elle-même. La phrase « À recontacter… » n'apparaît que tant que la demande n'est pas confirmée. Les demandes déjà reçues avant ce changement n'ont pas
+  d'autre information que le numéro de compte déjà stocké.
+- **B. Un courriel au demandeur dès le dépôt** (`on_gratuite_send_requester_notice()`, appelé après l'envoi du lien de
+  confirmation) : il indique l'adresse où le lien est parti, le délai de confirmation, le conseil de regarder les
+  indésirables et, si l'adresse est fausse, de refaire une demande. Courriel en texte simple, dans la langue de la demande.
+  Il n'est pas envoyé si le demandeur a saisi sa propre adresse, ni si son compte n'a plus d'adresse. Un échec d'envoi
+  ne bloque pas la demande.
+
 ## Traductions (système de WordPress)
 
 Tous les textes visibles du module (messages du formulaire, e-mails, dates) sont écrits **une seule fois, en français**, dans `__( 'Texte', 'orgues-nouvelles' )`. Le code ne contient aucune condition « si la langue est le français… ».

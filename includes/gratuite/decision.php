@@ -57,12 +57,12 @@ function on_gratuite_send_decision( $kind, $post_id, array $extra = array() ) {
     $sent = (bool) $email->trigger( $post_id, $d, $vars );
 
     // Request made for another person: the requester gets a copy.
-    $requester = ( ! empty( $d['pour_autre'] ) && ! empty( $d['demandeur_id'] ) ) ? get_userdata( (int) $d['demandeur_id'] ) : false;
-    if ( $requester && strtolower( $requester->user_email ) !== strtolower( $d['email'] ) ) {
+    $requester = on_gratuite_requester_of( $d );
+    if ( $requester ) {
         $email->trigger( $post_id, $d, $vars, array(
-            'to'         => $requester->user_email,
-            'first_name' => $requester->first_name ?: $requester->display_name,
-            'name'       => trim( $d['prenom'] . ' ' . mb_strtoupper( $d['nom'] ) ),
+            'to'         => $requester['email'],
+            'first_name' => $requester['first_name'],
+            'name'       => on_gratuite_person_name( $d ),
             'email'      => $d['email'],
         ) );
     }
