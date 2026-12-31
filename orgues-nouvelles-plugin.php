@@ -81,6 +81,9 @@ function on_load_plugin() {
         require_once(__DIR__ . '/includes/products/product-free-for-plans.php');
         require_once(__DIR__ . '/includes/products/restrict-magazines.php');
         require_once(__DIR__ . '/includes/products/read-online.php');
+        // Revues : recherche de la page d'un numéro et renvoi des pages produits (docs/revues-grille.md)
+        require_once(__DIR__ . '/includes/elementor/widgets/revues-grille.php');
+        require_once(__DIR__ . '/includes/products/revues-redirect.php');
     }
 
     // Charger les modules Pods transverses.

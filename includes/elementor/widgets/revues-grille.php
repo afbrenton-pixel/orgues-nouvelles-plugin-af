@@ -91,6 +91,51 @@ function on_revues_grille_numeros($lang = 'fr')
 
 
 /**
+ * Premier numéro dont la page remplace les pages produits. Les pages des numéros plus
+ * anciens n'ont pas encore les cases d'achat.
+ */
+function on_revues_grille_page_min()
+{
+    $min = 59;
+    return function_exists('apply_filters') ? (int) apply_filters('on_revues_page_numero_min', $min) : $min;
+}
+
+/**
+ * Adresse de la page d'un numéro (type « magazine »), cherchée par son champ `numero`.
+ *
+ * @return string Vide si le numéro est trop ancien ou n'a pas de page dans cette langue.
+ */
+function on_revues_grille_url_page($numero, $lang = 'fr')
+{
+    static $cache = array();
+    $numero = (int) $numero;
+    if ($numero < on_revues_grille_page_min()) {
+        return '';
+    }
+    $key = $lang . ':' . $numero;
+    if (!isset($cache[$key])) {
+        $ids = get_posts(array(
+            'post_type'      => 'magazine',
+            'post_status'    => 'publish',
+            'posts_per_page' => 1,
+            'fields'         => 'ids',
+            'lang'           => $lang,
+            'meta_key'       => 'numero',
+            'meta_value'     => (string) $numero,
+        ));
+        $cache[$key] = $ids ? (string) get_permalink($ids[0]) : '';
+    }
+    return $cache[$key];
+}
+
+/** Langue Polylang d'un contenu, « fr » par défaut. */
+function on_revues_grille_langue($post_id)
+{
+    return function_exists('pll_get_post_language') ? (pll_get_post_language($post_id) ?: 'fr') : 'fr';
+}
+
+
+/**
  * Produit « principal » d'un numéro : papier, sinon numérique, sinon cahier.
  */
 function on_revues_grille_principal($entry)

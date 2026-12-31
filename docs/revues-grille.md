@@ -25,6 +25,11 @@ Le champ `type_magazine` se crée dans Pods (pod « product »). Un produit sans
 ## Limites connues
 - Le prix affiché est le prix courant du produit (promotion comprise). Pour un compte qui a déjà les droits, le site rend ces produits gratuits : le prix affiché est alors 0 €.
 
+## Sans pages produits (à l'essai)
+- **Couverture de la grille** : lien de l'image = balise « Page du numéro » (vide avant le n°59 ou sans page : pas de lien).
+- **Page du numéro et page du cahier** : « Choix d'achat du numéro » (titre masqué), « Total du choix » et un bouton de classe `on-revues-add`, dans un conteneur affiché avec la condition « Abonnés Magazine » N'est pas.
+- **Redirections** (`includes/products/revues-redirect.php`) : page produit d'une revue vers la page du numéro ; catégorie « telechargements » vers « magazine ». Filtre `on_revues_page_numero_min`.
+
 ## Version anglaise
 Pas de papier en anglais : créer un second modèle de boucle (image + « Choix d'achat du numéro », « Papier épuisé » vide, libellés en anglais), une page liée en anglais avec l'ID de requête `revues_numeros_en`, et les textes du « Total du choix » et du bouton en anglais.
 
