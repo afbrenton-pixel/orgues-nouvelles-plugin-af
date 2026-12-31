@@ -2111,3 +2111,12 @@ msgstr ""
 
 msgid "Détails des pistes"
 msgstr "Track details"
+
+msgid "PDF à lire"
+msgstr "PDF to read"
+
+msgid "Celui de la page affichée"
+msgstr "The one of the displayed page"
+
+msgid "Le cahier de partitions du numéro (sur la page du numéro)"
+msgstr "The music booklet of the issue (on the issue page)"

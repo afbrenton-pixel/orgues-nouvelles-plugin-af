@@ -2103,3 +2103,12 @@ msgstr ""
 
 msgid "Détails des pistes"
 msgstr ""
+
+msgid "PDF à lire"
+msgstr ""
+
+msgid "Celui de la page affichée"
+msgstr ""
+
+msgid "Le cahier de partitions du numéro (sur la page du numéro)"
+msgstr ""
