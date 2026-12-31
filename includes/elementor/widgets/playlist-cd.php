@@ -43,8 +43,27 @@ class ON_Playlist_CD extends Widget_Base
         return array('cd', 'pistes', 'playlist', 'audio', 'lecteur', 'numéro');
     }
 
+    protected function register_controls()
+    {
+        $this->start_controls_section('on_playlist_cd', array('label' => __('Pistes du CD', 'orgues-nouvelles')));
+        $this->add_control('contenu', array(
+            'label'   => __('Contenu', 'orgues-nouvelles'),
+            'type'    => \Elementor\Controls_Manager::SELECT,
+            'default' => 'lecteur',
+            'options' => array(
+                'lecteur' => __('Lecteur', 'orgues-nouvelles'),
+                'details' => __('Verso de la jaquette et détails des pistes', 'orgues-nouvelles'),
+            ),
+        ));
+        $this->end_controls_section();
+    }
+
     protected function render()
     {
+        if ($this->get_settings_for_display('contenu') === 'details') {
+            echo on_playlist_cd_details_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- texte filtré par wp_kses_post().
+            return;
+        }
         $html = on_playlist_cd_html();
         if ($html === '' && \Elementor\Plugin::$instance->editor->is_edit_mode()) {
             $html = '<p class="on-playlist-cd-vide">' . esc_html__('Aucun lecteur à afficher : la page n\'a pas de CD relié (champ « page_cd »), ou la page du CD n\'est pas publiée, ou elle n\'a pas de playlist.', 'orgues-nouvelles') . '</p>';

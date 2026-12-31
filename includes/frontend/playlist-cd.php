@@ -35,6 +35,49 @@ function on_playlist_cd_value_to_id($value)
 }
 
 /**
+ * Page du CD publiée reliée à la page du numéro par le champ « page_cd », ou 0.
+ *
+ * @param int $page_id Page du numéro ; 0 : la page affichée.
+ * @return int
+ */
+function on_playlist_cd_id($page_id = 0)
+{
+    $page_id = $page_id ? (int) $page_id : (int) get_the_ID();
+    if (!$page_id || !function_exists('pods_field')) {
+        return 0;
+    }
+    $cd_id = on_playlist_cd_value_to_id(pods_field(get_post_type($page_id), $page_id, 'page_cd', true));
+    return ($cd_id && get_post_status($cd_id) === 'publish') ? $cd_id : 0;
+}
+
+/**
+ * Ce que montrait la page du CD en plus du lecteur : le verso de la jaquette (champ
+ * « image_sommaire », cliquable pour l'agrandir) et les « Détails des pistes » (texte de
+ * la page du CD, dans un bloc repliable).
+ *
+ * @param int $page_id Page du numéro ; 0 : la page affichée.
+ * @return string '' sans CD, ou sans image ni texte.
+ */
+function on_playlist_cd_details_html($page_id = 0)
+{
+    $cd_id = on_playlist_cd_id($page_id);
+    if (!$cd_id) {
+        return '';
+    }
+    $html = '';
+    $image = on_playlist_cd_value_to_id(pods_field(get_post_type($cd_id), $cd_id, 'image_sommaire', true));
+    if ($image && ($full = wp_get_attachment_url($image))) {
+        $html .= '<a class="on-playlist-cd-verso" href="' . esc_url($full) . '">' . wp_get_attachment_image($image, 'large') . '</a>';
+    }
+    $texte = trim((string) get_post_field('post_content', $cd_id));
+    if ($texte !== '') {
+        $html .= '<details class="on-playlist-details"><summary>' . esc_html__('Détails des pistes', 'orgues-nouvelles') . '</summary>'
+            . wpautop(wp_kses_post($texte)) . '</details>';
+    }
+    return $html;
+}
+
+/**
  * Lecteur de pistes du CD relié à la page du numéro, ou '' s'il n'y a rien à afficher
  * (pas de CD relié, CD non publié, pas de playlist, ou Cue absent).
  *
@@ -43,12 +86,8 @@ function on_playlist_cd_value_to_id($value)
  */
 function on_playlist_cd_html($page_id = 0)
 {
-    $page_id = $page_id ? (int) $page_id : (int) get_the_ID();
-    if (!$page_id || !function_exists('pods_field') || !shortcode_exists('cue')) {
-        return '';
-    }
-    $cd_id = on_playlist_cd_value_to_id(pods_field(get_post_type($page_id), $page_id, 'page_cd', true));
-    if (!$cd_id || get_post_status($cd_id) !== 'publish') {
+    $cd_id = on_playlist_cd_id($page_id);
+    if (!$cd_id || !shortcode_exists('cue')) {
         return '';
     }
     $playlist_id = on_playlist_cd_value_to_id(pods_field(get_post_type($cd_id), $cd_id, 'playlist', true));
