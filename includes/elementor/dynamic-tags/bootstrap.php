@@ -13,6 +13,7 @@
  *  - on-lien-ressources, on-magazine-title, on-url-ressources : balises dédiées aux trois fonctions
  *    utilisées par le site via Custom Callback
  *  - dynamic-tags-pods-relation-permalink : lien de l'élément lié par un champ Pods de relation
+ *  - on-revues-page-numero : page du numéro d'un produit revue (grille des revues)
  *
  * Si l'ancien plugin « Dynamic Tags » est encore actif, rien n'est enregistré
  * ici, pour ne pas déclarer deux fois la même balise. Voir docs/dynamic-tags.md.
@@ -78,6 +79,10 @@ function on_dynamic_tags_register($dynamic_tags)
     $dynamic_tags->register(new ON_Dynamic_Tag_Lien_Ressources());
     $dynamic_tags->register(new ON_Dynamic_Tag_Magazine_Title());
     $dynamic_tags->register(new ON_Dynamic_Tag_Url_Ressources());
+
+    require_once __DIR__ . '/../widgets/revues-grille.php';
+    require_once $dir . 'revues-page.php';
+    $dynamic_tags->register(new ON_Dynamic_Tag_Revues_Page());
 
     // Demande les balises Pods d'Elementor Pro (module Pods actif seulement avec Pods).
     if (function_exists('pods_api') && class_exists('\\ElementorPro\\Modules\\DynamicTags\\Pods\\Tags\\Pods_URL')) {

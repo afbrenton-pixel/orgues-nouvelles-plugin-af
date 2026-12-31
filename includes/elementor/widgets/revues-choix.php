@@ -138,21 +138,29 @@ class ON_Revues_Choix extends Widget_Base
         $entry = null;
 
         $current = get_the_ID();
-        $lang = function_exists('pll_get_post_language') ? (pll_get_post_language($current) ?: 'fr') : 'fr';
-        foreach (on_revues_grille_numeros($lang) as $n => $p) {
-            foreach ($p as $prod) {
-                if ($prod && (int) $prod->get_id() === (int) $current) {
-                    $numero = (int) $n;
-                    $entry = $p;
-                    break 2;
+        $lang = on_revues_grille_langue($current);
+        // Sur la page d'un numéro ou de son cahier : le numéro vient du champ de la page.
+        $page = in_array(get_post_type($current), array('magazine', 'partition'), true);
+        if ($page) {
+            $numeros = on_revues_grille_numeros($lang);
+            $n = (int) get_post_meta($current, 'numero', true);
+            if (isset($numeros[$n])) {
+                $numero = $n;
+                $entry = $numeros[$n];
+            }
+        } else {
+            foreach (on_revues_grille_numeros($lang) as $n => $p) {
+                foreach ($p as $prod) {
+                    if ($prod && (int) $prod->get_id() === (int) $current) {
+                        $numero = (int) $n;
+                        $entry = $p;
+                        break 2;
+                    }
                 }
             }
-        }
 
-        // Un seul bloc par numéro : celui de son produit principal (papier, sinon numérique, sinon cahier).
-        if ($entry) {
-            $principal = on_revues_grille_principal($entry);
-            if ((int) $principal->get_id() !== (int) $current) {
+            // Un seul bloc par numéro : celui de son produit principal (papier, sinon numérique, sinon cahier).
+            if ($entry && (int) on_revues_grille_principal($entry)->get_id() !== (int) $current) {
                 return;
             }
         }

@@ -62,4 +62,10 @@ class RevuesGrilleTest extends TestCase {
 		$n = array( 'papier' => null, 'numerique' => 'N', 'cahier' => 'C' );
 		$this->assertSame( 'N', on_revues_grille_principal( $n ) );
 	}
+
+	public function test_pas_de_page_pour_les_anciens_numeros() {
+		$this->assertSame( 59, on_revues_grille_page_min() );
+		$this->assertSame( '', on_revues_grille_url_page( 58 ) );
+		$this->assertSame( '', on_revues_grille_url_page( '' ) );
+	}
 }
