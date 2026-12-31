@@ -88,4 +88,13 @@ class GratuiteDecisionRulesTest extends TestCase {
         $this->assertTrue( on_gratuite_lock_is_stale( 1000, 1000 + 601 ) );
         $this->assertFalse( on_gratuite_lock_is_stale( 0, 99999 ), 'An unreadable lock is never taken over.' );
     }
+
+    public function test_an_acceptance_is_interrupted_when_something_was_created_but_the_request_still_waits() {
+        $this->assertTrue( on_gratuite_is_interrupted( 'en_attente', 374226, 0 ), 'Order only.' );
+        $this->assertTrue( on_gratuite_is_interrupted( 'en_attente', 0, 374227 ), 'Subscription only.' );
+        $this->assertTrue( on_gratuite_is_interrupted( 'en_attente', 374226, 374227 ) );
+        $this->assertFalse( on_gratuite_is_interrupted( 'en_attente', 0, 0 ), 'Nothing created yet.' );
+        $this->assertFalse( on_gratuite_is_interrupted( 'acceptee', 374226, 374227 ) );
+        $this->assertFalse( on_gratuite_is_interrupted( 'a_confirmer', 12, 13 ) );
+    }
 }

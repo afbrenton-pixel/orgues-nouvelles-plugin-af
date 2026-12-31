@@ -147,13 +147,18 @@ Le site propose déjà d'offrir un abonnement (extension WooCommerce Subscriptio
 - **Pas encore faits** : création du compte, de l'abonnement et de la commande (étape 3),
   boutons Accepter / Refuser (étape 4), fenêtre des 60 jours avant la fin (étape 5).
 
-### Réglages : provisoirement en dur
+### Réglages
 
-`includes/gratuite/settings.php` (fonction `on_gratuite_settings()`) : 26 ans, 27 ans,
-60 jours, variations 257 et 30365 (identifiants du site de test), 100 %, libellé des frais,
-adresse de notification etudiant@orgues-nouvelles.org, 5 demandes par heure. Décision du
-7 novembre : l'opération n'est pas destinée à être permanente, donc pas de page de réglages
-pour l'instant ; elle pourra remplacer cette fonction plus tard sans toucher au reste.
+`includes/gratuite/settings.php` (fonction `on_gratuite_settings()`). Les valeurs qui changent d'un
+site à l'autre se règlent dans l'administration, page **Réglages > Gratuité -26 ans** (page Pods
+`on_gratuite_reglages`) : période promotionnelle (dates), **page du formulaire**, **variations
+d'abonnement étudiant** (français et anglais), **adresse de l'équipe**, **limite de demandes par
+heure**. Un champ vide garde la valeur par défaut du code (variations 257 et 30365, etudiant@orgues-nouvelles.org,
+5 par heure ; page du formulaire non définie : le lien de l'e-mail de refus renvoie alors vers l'accueil).
+Les autres valeurs (26 et 27 ans, 60 jours, 100 %, libellé des frais, délais) restent dans le code
+(décision du 7 novembre : l'opération n'est pas destinée à être permanente). Après mise à jour du plugin,
+**réimporter le paquet Pods** `docs/pods/gratuite-26.json` pour faire apparaître les nouveaux champs.
+Test : `tests/GratuiteSettingsTest.php`.
 
 ### Données enregistrées sur la fiche
 
@@ -296,6 +301,23 @@ Les dates se changent dans l'administration, sans code : page de réglages Pods
 `on_gratuite_promo_date_text()` (`request-rules.php`), lecture des dates dans `on_gratuite_settings()`
 (`settings.php`, clés `promo_start` et `promo_end`).
 
+## Période affichée sur la page du formulaire (avec les outils d'Elementor)
+
+`includes/gratuite/period-elementor.php` (code court, pas de raccourci ni de CSS). Deux outils Elementor, à mettre dans
+les pages du formulaire (français et anglais) :
+
+- **Condition d'affichage « Offre gratuité -26 ans »** (groupe « Orgues Nouvelles », Elementor Pro) : *est / n'est pas*
+  ouverte, pas encore ouverte, terminée (`includes/elementor/conditions/gratuite-periode.php`).
+- **Balise dynamique « Date de l'offre gratuité -26 ans »** (groupe Site) : début ou fin de l'offre, lus dans la page de
+  réglages, dans la langue de la page. Le texte avant et après la date se tape dans les champs « Avant » et « Après » de la
+  balise, séparément dans chaque page (rien à traduire dans le code) (`includes/elementor/dynamic-tags/gratuite-date.php`).
+
+Montage sur chaque page : le widget formulaire avec la condition « Offre est ouverte » ; un widget Texte « Cette offre est
+terminée : les demandes étaient ouvertes jusqu'au [balise Fin] » avec la condition « Offre est terminée » ; un autre
+« …ouvriront le [balise Début] » avec « pas encore ouverte ». Le refus côté serveur reste actif dans tous les cas.
+Test : `tests/GratuitePeriodElementorTest.php` (règle de la condition et date ; les classes Elementor ne sont pas testées
+sans Elementor Pro).
+
 ## Pods (hors code)
 
 Le type de contenu et ses champs sont créés avec Pods : ils sont enregistrés dans la
@@ -372,6 +394,25 @@ Pods les enregistre dans les options WordPress `on_gratuite_reglages_promo_debut
    (`wp_date()`), au même format « date seule » que les dates de naissance et de période. Avant, c'était le jour UTC :
    décalage d'une ou deux heures autour de minuit pour l'ouverture et la fin de période et le 27e anniversaire.
 
+## Demande faite depuis un autre compte (21 décembre 2026)
+
+Quand une personne connectée dépose une demande **pour quelqu'un d'autre** (case « pour une autre personne »), le
+demandeur est enregistré depuis le début dans le champ `demandeur_id`, mais on ne le voyait nulle part : si le
+bénéficiaire ne confirmait pas (courriel dans les indésirables, faute de frappe dans l'adresse), personne ne pouvait
+recontacter le demandeur. `includes/gratuite/requester-notice.php` ajoute deux choses, sans nouveau champ. La recherche du
+demandeur (`on_gratuite_requester_of()`) et le nom « Prénom NOM » (`on_gratuite_person_name()`) sont **partagés** avec
+l'e-mail d'acceptation de `decision.php`, qui les utilisait déjà sous une forme copiée :
+
+- **A. La fiche** : un bloc « Demande faite par un autre compte » (nom, adresse, lien vers le compte du demandeur) dans
+  la boîte existante « Compte et abonnement » (pas de seconde boîte), absent pour les demandes faites par la personne
+  elle-même. La phrase « À recontacter… » n'apparaît que tant que la demande n'est pas confirmée. Les demandes déjà reçues avant ce changement n'ont pas
+  d'autre information que le numéro de compte déjà stocké.
+- **B. Un courriel au demandeur dès le dépôt** (`on_gratuite_send_requester_notice()`, appelé après l'envoi du lien de
+  confirmation) : il indique l'adresse où le lien est parti, le délai de confirmation, le conseil de regarder les
+  indésirables et, si l'adresse est fausse, de refaire une demande. Courriel en texte simple, dans la langue de la demande.
+  Il n'est pas envoyé si le demandeur a saisi sa propre adresse, ni si son compte n'a plus d'adresse. Un échec d'envoi
+  ne bloque pas la demande.
+
 ## Traductions (système de WordPress)
 
 Tous les textes visibles du module (messages du formulaire, e-mails, dates) sont écrits **une seule fois, en français**, dans `__( 'Texte', 'orgues-nouvelles' )`. Le code ne contient aucune condition « si la langue est le français… ».
@@ -381,3 +422,13 @@ Tous les textes visibles du module (messages du formulaire, e-mails, dates) sont
 - Les dates se traduisent par leur format (`__( 'j F Y' )`, `__( 'd/m/Y' )`).
 - Pour ajouter ou changer un texte : l'écrire en français dans `__()`, mettre à jour le `.pot` et le `.po` (`wp i18n make-pot . languages/orgues-nouvelles.pot`, puis compléter le `.po`), recompiler le `.mo` (`wp i18n make-mo languages`, ou `msgfmt`). Le test `tests/GratuiteTranslationsTest.php` échoue si un texte n'a pas de traduction anglaise dans le `.mo`.
 - Les textes des e-mails restent modifiables dans WooCommerce > Réglages > E-mails (une zone par langue) : leurs valeurs par défaut viennent de ces traductions.
+
+### Acceptation interrompue : elle reprend là où elle s'est arrêtée (26 décembre 2026)
+Une acceptation a été coupée le 20 décembre 2026 par une erreur 500 au bout d'une vingtaine de secondes : le compte, la commande (terminée) et l'abonnement (actif) existaient, mais la fiche restait « en attente » et le justificatif n'était pas supprimé. Une demande peut s'arrêter à n'importe quel moment : l'acceptation est donc **idempotente** (le même clic, refait, finit le travail sans rien doubler).
+
+- **Création** (`on_gratuite_provision()`) : chaque étape est enregistrée sur la fiche dès qu'elle existe (`client_id`, `commande_id` dès la création de la commande, `_on_gratuite_abonnement_brouillon` dès la création de l'abonnement). Au nouveau clic, le compte, la commande et l'abonnement existants sont **réutilisés** ; leurs lignes (produit, ligne gratuite) sont **refaites depuis zéro** tant que l'étape n'est pas marquée terminée (`_on_gratuite_commande_prete`), donc jamais en double. Un abonnement créé mais non enregistré est retrouvé par sa commande parente. `abonnement_id` reste enregistré en dernier : il veut dire « création complète ».
+- **Activation** (`on_gratuite_accept_locked()`) : chaque étape vérifie déjà son état avant d'agir (commande déjà payée, abonnement déjà actif, ligne gratuite déjà retirée…).
+- La fiche affiche « Acceptation interrompue… » quand quelque chose existe déjà et que la demande attend encore (`on_gratuite_is_interrupted()`). Un refus annule aussi l'abonnement et la commande à moitié créés.
+- `on_gratuite_accept()` demande 120 secondes au serveur avant de commencer (`set_time_limit`).
+- Ne pas changer le statut depuis la liste des demandes : ce changement n'exécute aucune étape (ni abonnement, ni suppression du justificatif, ni e-mail).
+- Tests : `tests/GratuiteProvisionResumeTest.php` (WooCommerce remplacé par des faux en mémoire : coupure pendant la construction de la commande, juste après la commande, pendant la construction de l'abonnement, avant l'enregistrement final) et `tests/GratuiteDecisionRulesTest.php`. Non testé sur un vrai WooCommerce Subscriptions.

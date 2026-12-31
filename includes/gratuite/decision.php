@@ -57,12 +57,12 @@ function on_gratuite_send_decision( $kind, $post_id, array $extra = array() ) {
     $sent = (bool) $email->trigger( $post_id, $d, $vars );
 
     // Request made for another person: the requester gets a copy.
-    $requester = ( ! empty( $d['pour_autre'] ) && ! empty( $d['demandeur_id'] ) ) ? get_userdata( (int) $d['demandeur_id'] ) : false;
-    if ( $requester && strtolower( $requester->user_email ) !== strtolower( $d['email'] ) ) {
+    $requester = on_gratuite_requester_of( $d );
+    if ( $requester ) {
         $email->trigger( $post_id, $d, $vars, array(
-            'to'         => $requester->user_email,
-            'first_name' => $requester->first_name ?: $requester->display_name,
-            'name'       => trim( $d['prenom'] . ' ' . mb_strtoupper( $d['nom'] ) ),
+            'to'         => $requester['email'],
+            'first_name' => $requester['first_name'],
+            'name'       => on_gratuite_person_name( $d ),
             'email'      => $d['email'],
         ) );
     }
@@ -136,6 +136,11 @@ function on_gratuite_accept( $post_id, $user_id ) {
     }
     if ( ! on_gratuite_lock_acquire( $post_id ) ) {
         return on_gratuite_busy_error();
+    }
+    // Creating the account, the subscription and the order, then activating them, can take about twenty seconds:
+    // more time than the default limit of some servers (an acceptance died half-way on 20 December 2026).
+    if ( function_exists( 'set_time_limit' ) ) {
+        @set_time_limit( 120 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
     }
     try {
         wp_cache_delete( $post_id, 'post_meta' ); // State read after the lock, never from a stale cache.
@@ -248,7 +253,7 @@ function on_gratuite_refuse_locked( $post_id, $user_id, $reason = '' ) {
     $reason = trim( wp_strip_all_tags( (string) $reason ) );
 
     // Objects prepared by the temporary step-3 button are cancelled (never deleted).
-    $sub_id   = (int) get_post_meta( $post_id, 'abonnement_id', true );
+    $sub_id   = (int) get_post_meta( $post_id, 'abonnement_id', true ) ?: (int) get_post_meta( $post_id, '_on_gratuite_abonnement_brouillon', true );
     $order_id = (int) get_post_meta( $post_id, 'commande_id', true );
     on_gratuite_mute_order_emails( true );
     try {

@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, sodium
+          coverage: none
+
+      - name: Vérifier la syntaxe PHP
+        run: find . -name '*.php' -not -path './vendor/*' -exec php -l {} \; | (! grep -v '^No syntax errors')
+
+      - name: Installer les dépendances
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      # Quelques fichiers de WordPress (API HTML) dont un test a besoin.
+      - name: Récupérer l'API HTML de WordPress
+        run: |
+          base=https://raw.githubusercontent.com/WordPress/WordPress/6.8-branch/wp-includes
+          mkdir -p "$RUNNER_TEMP/wp/wp-includes/html-api"
+          curl -sfL -o "$RUNNER_TEMP/wp/wp-includes/class-wp-token-map.php" "$base/class-wp-token-map.php"
+          for f in html5-named-character-references class-wp-html-span class-wp-html-attribute-token class-wp-html-decoder class-wp-html-tag-processor class-wp-html-text-replacement; do
+            curl -sfL -o "$RUNNER_TEMP/wp/wp-includes/html-api/$f.php" "$base/html-api/$f.php"
+          done
+
+      - name: Lancer les tests
+        env:
+          ON_WP_ROOT: ${{ runner.temp }}/wp
+        run: vendor/bin/phpunit

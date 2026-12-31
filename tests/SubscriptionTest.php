@@ -2,6 +2,23 @@
 
 use PHPUnit\Framework\TestCase;
 
+require_once __DIR__ . '/wp-stubs.php';
+require_once dirname( __DIR__ ) . '/includes/subscriptions/lifecycle.php';
+
+if ( ! function_exists( 'wcs_add_time' ) ) {
+	/** Simule WooCommerce Subscriptions : ajoute « interval » périodes à un horodatage. */
+	function wcs_add_time( $interval, $period, $from_timestamp, $timezone = 'gmt' ) {
+		return strtotime( '+' . (int) $interval . ' ' . $period, $from_timestamp );
+	}
+}
+
+/**
+ * Chaque test tourne dans son propre processus : add_filter() et apply_filters() simulés
+ * ici doivent vraiment appeler les filtres, ce que d'autres fichiers de test ne font pas.
+ *
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
+ */
 class SubscriptionTest extends TestCase {
 
     public static function setUpBeforeClass(): void {

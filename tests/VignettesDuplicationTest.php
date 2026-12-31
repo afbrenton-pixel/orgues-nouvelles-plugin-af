@@ -18,6 +18,13 @@ if ( ! function_exists( 'add_post_meta' ) ) {
 
 require_once dirname( __DIR__ ) . '/includes/vignettes/duplication.php';
 
+/**
+ * Chaque test tourne dans son propre processus : get_post_meta() est simulé ici autrement
+ * que dans les autres fichiers de test, et le premier fichier chargé gagnerait sinon.
+ *
+ * @runTestsInSeparateProcesses
+ * @preserveGlobalState disabled
+ */
 class VignettesDuplicationTest extends TestCase {
 	protected function setUp(): void {
 		$GLOBALS['on_test_meta']  = array();

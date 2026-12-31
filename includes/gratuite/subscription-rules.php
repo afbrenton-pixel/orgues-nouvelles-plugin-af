@@ -47,6 +47,23 @@ function on_gratuite_username_from_email( $email, callable $exists ) {
     return $name;
 }
 
+/**
+ * Identity data given to WooCommerce when the account is created, so that the plugins that copy the new
+ * account at that very moment (AcyMailing creates its subscriber from the display name) receive
+ * "First Last" and not the login taken from the e-mail address.
+ */
+function on_gratuite_new_customer_args( $first, $last ) {
+    $first = trim( (string) $first );
+    $last  = trim( (string) $last );
+    $full  = trim( $first . ' ' . $last );
+    $args  = array( 'first_name' => $first, 'last_name' => $last );
+    if ( '' !== $full ) {
+        $args['display_name'] = $full;
+        $args['nickname']     = $full;
+    }
+    return $args;
+}
+
 /** Same person if first name and last name are equal, ignoring case, accents and spaces. */
 function on_gratuite_same_name( $first_a, $last_a, $first_b, $last_b ) {
     $norm = static function ( $s ) {

@@ -105,3 +105,11 @@ function on_gratuite_fill_copy_text( $text, array $vars, $lang = 'fr' ) {
 function on_gratuite_lock_is_stale( $started, $now, $ttl = 600 ) {
     return (int) $started > 0 && ( (int) $now - (int) $started ) > (int) $ttl;
 }
+
+/**
+ * An acceptance that died half-way: something was already created (the order and/or the subscription, recorded on the
+ * fiche) but the request is still waiting. Clicking "Accept" again resumes it where it stopped, without duplicates.
+ */
+function on_gratuite_is_interrupted( $status, $order_id, $subscription_id ) {
+    return on_gratuite_can_decide( $status ) && ( (int) $order_id > 0 || (int) $subscription_id > 0 );
+}
