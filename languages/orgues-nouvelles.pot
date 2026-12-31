@@ -1653,19 +1653,7 @@ msgid "Couleur de la case cochée"
 msgstr ""
 
 #: includes/elementor/widgets/revues-choix.php
-msgid "Début du nom : cahier de partitions"
-msgstr ""
-
-#: includes/elementor/widgets/revues-choix.php
 msgid "Message : erreur d'ajout"
-msgstr ""
-
-#: includes/elementor/widgets/revues-choix.php
-msgid "Début du nom : numérique"
-msgstr ""
-
-#: includes/elementor/widgets/revues-choix.php
-msgid "Début du nom : papier"
 msgstr ""
 
 #: includes/elementor/widgets/revues-choix.php
@@ -1690,12 +1678,6 @@ msgstr ""
 
 #: includes/elementor/widgets/revues-choix.php
 msgid "Libellés"
-msgstr ""
-
-#: includes/elementor/widgets/revues-choix.php
-msgid ""
-"Un numéro est reconnu par le début du nom de ses produits, suivi du numéro "
-"(ex. « ONED74 »)."
 msgstr ""
 
 #: includes/elementor/widgets/revues-choix.php

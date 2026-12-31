@@ -16,14 +16,11 @@
  * (jamais écrits à la main) et l'ajout au panier. Tout ce qui se voit (libellés,
  * couleurs, polices, tailles, bouton, barre collante) se règle dans Elementor.
  *
- * Un numéro est reconnu par le NOM de ses produits : début du nom (réglable,
- * onglet « Produits ») suivi du numéro. Par défaut :
- *   - papier    : « Orgues Nouvelles n°74 »
- *   - numérique : « ONED74 »  (un produit « … (en téléchargement) » compte aussi)
- *   - cahier    : « CahPart74 »
- * Pour la version anglaise, on règle ces trois débuts de nom dans l'élément
- * de la page anglaise (ex. « Orgues-Nouvelles », « Orgues Nouvelles Music
- * Booklet »). Le filtre `on_revues_grille_numeros` permet d'ajuster la liste.
+ * Un produit est rattaché à un numéro par ses champs Pods, jamais par son nom :
+ *   - `numero`        : le numéro de la revue ;
+ *   - `type_magazine` : papier, numerique ou cahier.
+ * La langue (Polylang) sépare les éditions française et anglaise. Le filtre
+ * `on_revues_grille_numeros` permet d'ajuster la liste.
  */
 
 if (!defined('ABSPATH')) {
@@ -32,99 +29,64 @@ if (!defined('ABSPATH')) {
 
 
 /**
- * Numéro trouvé dans un nom de produit, ou 0.
+ * Range des produits par numéro et par type. Le premier produit rencontré garde la place.
  *
- * @param string $name   Nom du produit.
- * @param string $prefix Début du nom attendu (insensible à la casse).
- * @return int
+ * @param array $produits Objets produit (get_meta, is_purchasable).
+ * @return array<int,array{papier:?object,numerique:?object,cahier:?object}> du plus récent au plus ancien
  */
-function on_revues_grille_numero_du_nom($name, $prefix)
+function on_revues_grille_grouper($produits)
 {
-    $prefix = trim((string) $prefix);
-    if ($prefix === '') {
-        return 0;
-    }
-    $re = '/^\s*' . preg_quote($prefix, '/') . '\s*0*(\d+)(?!\d)/iu';
-    return preg_match($re, (string) $name, $m) ? (int) $m[1] : 0;
-}
-
-/**
- * Le produit est-il une version numérique ? Oui s'il est téléchargeable ou virtuel
- * (le papier est un produit physique) : aucun mot du nom n'est lu.
- *
- * @param WC_Product $p Produit.
- * @return bool
- */
-function on_revues_grille_est_numerique($p)
-{
-    return (bool) ($p->is_downloadable() || $p->is_virtual());
-}
-
-/**
- * Regroupe les produits publiés par numéro.
- *
- * @param array $prefixes Clés : papier, numerique, cahier (débuts de nom).
- * @return array<int,array{papier:?WC_Product,numerique:?WC_Product,cahier:?WC_Product}> triés du plus récent au plus ancien
- */
-function on_revues_grille_numeros($prefixes)
-{
-    static $cache = array();
-    if (!function_exists('wc_get_products')) {
-        return array();
-    }
-    $key = md5(wp_json_encode($prefixes));
-    if (isset($cache[$key])) {
-        return $cache[$key];
-    }
-    // Noms lus directement en base : on ne charge en objets WooCommerce que les produits retenus.
-    $lignes = on_revues_grille_titres();
-    $produits = array();
-    foreach ((array) $lignes as $l) {
-        $retenu = false;
-        foreach (array('cahier', 'numerique', 'papier') as $k) {
-            if (on_revues_grille_numero_du_nom($l->post_title, $prefixes[$k])) {
-                $retenu = true;
-                break;
-            }
-        }
-        if ($retenu && ($p = wc_get_product((int) $l->ID))) {
-            $produits[] = $p;
-        }
-    }
-
     $numeros = array();
-    foreach ($produits as $p) {
-        $nom = $p->get_name();
-        $slot = '';
-        $n = on_revues_grille_numero_du_nom($nom, $prefixes['cahier']);
-        if ($n) {
-            $slot = 'cahier';
-        } else {
-            $n = on_revues_grille_numero_du_nom($nom, $prefixes['numerique']);
-            if ($n) {
-                $slot = 'numerique';
-            } else {
-                $n = on_revues_grille_numero_du_nom($nom, $prefixes['papier']);
-                if ($n) {
-                    // Un produit au nom du papier mais téléchargeable (ex. « n°69 (en téléchargement) ») est le numérique.
-                    $slot = on_revues_grille_est_numerique($p) ? 'numerique' : 'papier';
-                }
-            }
-        }
-        if (!$n || $slot === '' || !$p->is_purchasable()) {
+    foreach ((array) $produits as $p) {
+        $n = (int) $p->get_meta('numero');
+        $type = (string) $p->get_meta('type_magazine');
+        if ($n <= 0 || !in_array($type, array('papier', 'numerique', 'cahier'), true) || !$p->is_purchasable()) {
             continue;
         }
         if (!isset($numeros[$n])) {
             $numeros[$n] = array('papier' => null, 'numerique' => null, 'cahier' => null);
         }
-        if ($numeros[$n][$slot] === null) {
-            $numeros[$n][$slot] = $p;
+        if ($numeros[$n][$type] === null) {
+            $numeros[$n][$type] = $p;
         }
     }
     krsort($numeros);
+    return $numeros;
+}
 
-    $cache[$key] = apply_filters('on_revues_grille_numeros', $numeros, $prefixes);
-    return $cache[$key];
+/**
+ * Produits publiés d'une langue, regroupés par numéro.
+ *
+ * @param string $lang fr ou en.
+ * @return array<int,array{papier:?WC_Product,numerique:?WC_Product,cahier:?WC_Product}>
+ */
+function on_revues_grille_numeros($lang = 'fr')
+{
+    static $cache = array();
+    if (!function_exists('wc_get_product')) {
+        return array();
+    }
+    if (isset($cache[$lang])) {
+        return $cache[$lang];
+    }
+    $ids = get_posts(array(
+        'post_type'      => 'product',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'fields'         => 'ids',
+        'orderby'        => 'ID',
+        'order'          => 'DESC',
+        'lang'           => $lang,
+        'meta_query'     => array(array(
+            'key'     => 'type_magazine',
+            'value'   => array('papier', 'numerique', 'cahier'),
+            'compare' => 'IN',
+        )),
+    ));
+    $produits = array_filter(array_map('wc_get_product', $ids));
+
+    $cache[$lang] = apply_filters('on_revues_grille_numeros', on_revues_grille_grouper($produits), $lang);
+    return $cache[$lang];
 }
 
 
@@ -134,18 +96,6 @@ function on_revues_grille_numeros($prefixes)
 function on_revues_grille_principal($entry)
 {
     return $entry['papier'] ?: ($entry['numerique'] ?: $entry['cahier']);
-}
-
-/**
- * Début de nom par défaut des produits, par langue du site.
- */
-function on_revues_grille_prefixes_par_defaut($lang = 'fr')
-{
-    if ($lang === 'en') {
-        // Pas de version papier en anglais : un début de nom vide l'ignore.
-        return array('papier' => '', 'numerique' => 'Orgues-Nouvelles', 'cahier' => 'Orgues Nouvelles Music Booklet');
-    }
-    return array('papier' => 'Orgues Nouvelles n°', 'numerique' => 'ONED', 'cahier' => 'CahPart');
 }
 
 /**
@@ -163,7 +113,7 @@ function on_revues_grille_requete($lang)
         }
         $en_cours = true;
         $ids = array();
-        foreach (on_revues_grille_numeros(on_revues_grille_prefixes_par_defaut($lang)) as $entry) {
+        foreach (on_revues_grille_numeros($lang) as $entry) {
             $ids[] = (int) on_revues_grille_principal($entry)->get_id();
         }
         $en_cours = false;
@@ -177,31 +127,4 @@ function on_revues_grille_requete($lang)
 if (function_exists('add_action')) {
     add_action('elementor/query/revues_numeros', on_revues_grille_requete('fr'));
     add_action('elementor/query/revues_numeros_en', on_revues_grille_requete('en'));
-}
-
-
-/**
- * Identifiants et noms des produits publiés, gardés en mémoire (transient) pour ne pas
- * parcourir la table des produits à chaque affichage ; vidés dès qu'un produit change.
- */
-function on_revues_grille_titres()
-{
-    $lignes = get_transient('on_revues_grille_titres');
-    if (!is_array($lignes)) {
-        global $wpdb;
-        $lignes = (array) $wpdb->get_results("SELECT ID, post_title FROM {$wpdb->posts} WHERE post_type = 'product' AND post_status = 'publish' ORDER BY ID DESC");
-        set_transient('on_revues_grille_titres', $lignes, DAY_IN_SECONDS);
-    }
-    return $lignes;
-}
-
-function on_revues_grille_vider_titres()
-{
-    delete_transient('on_revues_grille_titres');
-}
-if (function_exists('add_action')) {
-    add_action('save_post_product', 'on_revues_grille_vider_titres');
-    add_action('trashed_post', 'on_revues_grille_vider_titres');
-    add_action('deleted_post', 'on_revues_grille_vider_titres');
-    add_action('untrashed_post', 'on_revues_grille_vider_titres');
 }

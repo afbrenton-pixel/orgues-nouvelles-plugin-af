@@ -76,17 +76,6 @@ class ON_Revues_Choix extends Widget_Base
         $this->add_control('show_title', array('label' => __('Afficher le titre du numéro', 'orgues-nouvelles'), 'type' => Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => 'yes'));
         $this->end_controls_section();
 
-        $this->start_controls_section('section_products', array('label' => __('Produits', 'orgues-nouvelles')));
-        $this->add_control('products_note', array(
-            'type' => Controls_Manager::RAW_HTML,
-            'raw'  => __('Un numéro est reconnu par le début du nom de ses produits, suivi du numéro (ex. « ONED74 »).', 'orgues-nouvelles'),
-            'content_classes' => 'elementor-descriptor',
-        ));
-        $this->add_control('prefix_papier', array('label' => __('Début du nom : papier', 'orgues-nouvelles'), 'type' => Controls_Manager::TEXT, 'default' => 'Orgues Nouvelles n°', 'label_block' => true));
-        $this->add_control('prefix_numerique', array('label' => __('Début du nom : numérique', 'orgues-nouvelles'), 'type' => Controls_Manager::TEXT, 'default' => 'ONED', 'label_block' => true));
-        $this->add_control('prefix_cahier', array('label' => __('Début du nom : cahier de partitions', 'orgues-nouvelles'), 'type' => Controls_Manager::TEXT, 'default' => 'CahPart', 'label_block' => true));
-        $this->end_controls_section();
-
         $this->start_controls_section('style_title', array('label' => __('Titre', 'orgues-nouvelles'), 'tab' => Controls_Manager::TAB_STYLE));
         $this->add_group_control(Group_Control_Typography::get_type(), array(
             'name' => 'title_typo',
@@ -149,7 +138,8 @@ class ON_Revues_Choix extends Widget_Base
         $entry = null;
 
         $current = get_the_ID();
-        foreach (on_revues_grille_numeros(array('papier' => $s['prefix_papier'], 'numerique' => $s['prefix_numerique'], 'cahier' => $s['prefix_cahier'])) as $n => $p) {
+        $lang = function_exists('pll_get_post_language') ? (pll_get_post_language($current) ?: 'fr') : 'fr';
+        foreach (on_revues_grille_numeros($lang) as $n => $p) {
             foreach ($p as $prod) {
                 if ($prod && (int) $prod->get_id() === (int) $current) {
                     $numero = (int) $n;

@@ -13,27 +13,26 @@ La page se compose **dans Elementor** avec des éléments ordinaires et deux él
 La barre du bas collante est un conteneur Elementor (Avancé > Effets de mouvement > Sticky > Bas) qui contient le total et le bouton.
 
 ## Comment un numéro est reconnu
-Par le **début du nom** des produits, suivi du numéro. Réglable dans l'onglet « Produits » de l'élément « Choix d'achat du numéro » (une page française et une page anglaise ont chacune leur modèle) :
+Par deux champs Pods du produit, jamais par son nom :
 
-| Produit | Début du nom par défaut | Exemple |
-|---|---|---|
-| Papier | `Orgues Nouvelles n°` | Orgues Nouvelles n°74 |
-| Numérique | `ONED` | ONED74 |
-| Cahier de partitions | `CahPart` | CahPart74 |
+| Champ | Contenu |
+|---|---|
+| `numero` | le numéro de la revue (ex. 74) |
+| `type_magazine` | liste « Simple » : `papier` (Papier), `numerique` (Numérique), `cahier` (Cahier de partitions) |
 
-Un produit au nom du papier mais téléchargeable ou virtuel (ex. « Orgues Nouvelles n°69 (en téléchargement) ») compte comme numérique : le type se lit sur le produit (téléchargeable / virtuel), pas dans son nom. Le filtre `on_revues_grille_numeros` permet d'ajuster la liste. Un numéro n'est affiché qu'une fois : par son produit papier, sinon son numérique, sinon son cahier.
+Le champ `type_magazine` se crée dans Pods (pod « product »). Un produit sans l'un des deux champs n'apparaît pas. La langue Polylang du produit sépare la grille française de la grille anglaise. Un numéro n'est affiché qu'une fois : par son produit papier, sinon son numérique, sinon son cahier. Ne pas remplir `plans` sur un produit papier : la règle de gratuité changerait son prix.
 
 ## Limites connues
-- La reconnaissance par le nom suppose que les produits gardent leurs noms (`ONED…`, `CahPart…`). Si le webmaster préfère une liaison par champ (Pods), seule la fonction `on_revues_grille_numeros()` est à changer.
 - Le prix affiché est le prix courant du produit (promotion comprise). Pour un compte qui a déjà les droits, le site rend ces produits gratuits : le prix affiché est alors 0 €.
 
 ## Version anglaise
-Pas de papier en anglais : créer un second modèle de boucle (image + « Choix d'achat du numéro » avec début de nom papier **vide**, numérique `Orgues-Nouvelles`, cahier `Orgues Nouvelles Music Booklet`, « Papier épuisé » vide, libellés en anglais), une page liée en anglais avec l'ID de requête `revues_numeros_en`, et les textes du « Total du choix » et du bouton en anglais.
+Pas de papier en anglais : créer un second modèle de boucle (image + « Choix d'achat du numéro », « Papier épuisé » vide, libellés en anglais), une page liée en anglais avec l'ID de requête `revues_numeros_en`, et les textes du « Total du choix » et du bouton en anglais.
 
 ## À recréer sur le site en ligne (rien de tout cela n'est dans le code)
 1. Le modèle de boucle (français, et anglais).
 2. La page : texte d'introduction, grille de boucle, conteneur flottant (position fixe, en bas à droite, ~30 % de large, pleine largeur sur téléphone) avec « Total du choix » et un bouton Elementor de classe CSS `on-revues-add`.
 3. Remplacer ou rediriger la page de catégorie `/product-category/magazine/`.
+4. Créer le champ `type_magazine` et le remplir, compléter `numero`.
 
 ## Remarque technique
 La requête de la grille charge des produits WooCommerce, ce qui lance d'autres requêtes WordPress : le filtre de requête a une garde contre la rappel infini (sans elle, la page ne s'affiche plus).
