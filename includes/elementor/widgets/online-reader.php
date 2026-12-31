@@ -198,10 +198,7 @@ class ON_Online_Reader extends Widget_Base
             // Cahier lu depuis la page du numéro : le produit est celui de la page du cahier reliée.
             $source = 0;
             if (($s['source'] ?? '') === 'cahier') {
-                $source = function_exists('pods_field') && function_exists('on_playlist_cd_value_to_id')
-                    ? on_playlist_cd_value_to_id(pods_field(get_post_type(), get_the_ID(), 'page_partitions', true))
-                    : 0;
-                $source = $source ?: -1;
+                $source = (function_exists('on_playlist_cd_cahier_id') ? on_playlist_cd_cahier_id() : 0) ?: -1;
             }
             $product = ($source >= 0 && function_exists('on_usage_page_product')) ? on_usage_page_product('', true, $source) : null;
             if ($product) {

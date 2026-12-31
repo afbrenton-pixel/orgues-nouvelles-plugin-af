@@ -2126,3 +2126,6 @@ msgstr "Booklet contents"
 
 msgid "Sommaire du cahier de partitions"
 msgstr "Music booklet contents"
+
+msgid "PDF à télécharger"
+msgstr "PDF to download"

@@ -120,10 +120,14 @@ function on_usage_read_url()
     ), home_url('/'));
 }
 
-/** Adresse de téléchargement du produit, ou ''. */
-function on_usage_download_url()
+/**
+ * Adresse de téléchargement du produit, ou ''.
+ *
+ * @param int $post_id Page dont on prend le produit ; 0 : la page affichée, -1 : aucune.
+ */
+function on_usage_download_url($post_id = 0)
 {
-    $product = on_usage_page_product();
+    $product = $post_id < 0 ? null : on_usage_page_product('', false, $post_id);
     if (!$product) {
         return '';
     }
@@ -190,9 +194,26 @@ add_action(
                     return __('Adresse de téléchargement', 'orgues-nouvelles');
                 }
 
+                protected function register_controls()
+                {
+                    $this->add_control('source', array(
+                        'label'   => __('PDF à télécharger', 'orgues-nouvelles'),
+                        'type'    => \Elementor\Controls_Manager::SELECT,
+                        'default' => 'page',
+                        'options' => array(
+                            'page'   => __('Celui de la page affichée', 'orgues-nouvelles'),
+                            'cahier' => __('Le cahier de partitions du numéro (sur la page du numéro)', 'orgues-nouvelles'),
+                        ),
+                    ));
+                }
+
                 public function get_value(array $options = array())
                 {
-                    return esc_url_raw(on_usage_download_url());
+                    $post_id = 0;
+                    if ($this->get_settings('source') === 'cahier') {
+                        $post_id = (function_exists('on_playlist_cd_cahier_id') ? on_playlist_cd_cahier_id() : 0) ?: -1;
+                    }
+                    return esc_url_raw(on_usage_download_url($post_id));
                 }
             }
         }

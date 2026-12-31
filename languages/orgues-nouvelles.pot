@@ -2118,3 +2118,6 @@ msgstr ""
 
 msgid "Sommaire du cahier de partitions"
 msgstr ""
+
+msgid "PDF à télécharger"
+msgstr ""

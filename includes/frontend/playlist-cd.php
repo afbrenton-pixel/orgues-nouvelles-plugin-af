@@ -86,6 +86,21 @@ function on_playlist_cd_details_html($page_id = 0)
 }
 
 /**
+ * Page du cahier de partitions reliée à la page d'un numéro (champ « page_partitions »).
+ *
+ * @param int $page_id Page du numéro ; 0 : la page affichée.
+ * @return int 0 sans cahier relié.
+ */
+function on_playlist_cd_cahier_id($page_id = 0)
+{
+    $page_id = $page_id ? (int) $page_id : (int) get_the_ID();
+    if (!$page_id || !function_exists('pods_field')) {
+        return 0;
+    }
+    return on_playlist_cd_value_to_id(pods_field(get_post_type($page_id), $page_id, 'page_partitions', true));
+}
+
+/**
  * Sommaire du cahier de partitions sur la page du numéro : le texte de la page du cahier
  * (champ « page_partitions »), replié par défaut.
  *
@@ -98,7 +113,7 @@ function on_playlist_cd_cahier_sommaire_html($page_id = 0)
     if (!$page_id || !function_exists('pods_field')) {
         return '';
     }
-    $cahier = on_playlist_cd_value_to_id(pods_field(get_post_type($page_id), $page_id, 'page_partitions', true));
+    $cahier = on_playlist_cd_cahier_id($page_id);
     $texte = $cahier ? trim((string) get_post_field('post_content', $cahier)) : '';
     if ($texte === '') {
         return '';
