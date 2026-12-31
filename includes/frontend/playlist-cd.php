@@ -69,7 +69,7 @@ function on_playlist_cd_verso_html($page_id = 0)
 }
 
 /**
- * « Détails des pistes » : le texte de la page du CD, dans un cadre qu'on fait défiler.
+ * « Détails des pistes » : le texte de la page du CD, replié par défaut.
  *
  * @param int $page_id Page du numéro ; 0 : la page affichée.
  * @return string '' sans CD ou sans texte.
@@ -81,8 +81,8 @@ function on_playlist_cd_details_html($page_id = 0)
     if ($texte === '') {
         return '';
     }
-    return '<div class="on-playlist-details"><p><strong>' . esc_html__('Détails des pistes', 'orgues-nouvelles') . '</strong></p>'
-        . '<div style="max-height:420px;overflow-y:auto">' . wpautop(wp_kses_post($texte)) . '</div></div>';
+    return '<details class="on-playlist-details"><summary><strong>' . esc_html__('Détails des pistes', 'orgues-nouvelles') . '</strong></summary>'
+        . wpautop(wp_kses_post($texte)) . '</details>';
 }
 
 /**
