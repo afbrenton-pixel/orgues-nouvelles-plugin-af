@@ -2112,3 +2112,9 @@ msgstr ""
 
 msgid "Le cahier de partitions du numéro (sur la page du numéro)"
 msgstr ""
+
+msgid "Sommaire du cahier"
+msgstr ""
+
+msgid "Sommaire du cahier de partitions"
+msgstr ""

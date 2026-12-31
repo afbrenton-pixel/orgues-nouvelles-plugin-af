@@ -54,6 +54,7 @@ class ON_Playlist_CD extends Widget_Base
                 'lecteur' => __('Lecteur', 'orgues-nouvelles'),
                 'verso'   => __('Verso de la jaquette', 'orgues-nouvelles'),
                 'details' => __('Détails des pistes', 'orgues-nouvelles'),
+                'cahier'  => __('Sommaire du cahier de partitions', 'orgues-nouvelles'),
             ),
         ));
         $this->end_controls_section();
@@ -63,6 +64,10 @@ class ON_Playlist_CD extends Widget_Base
     {
         if ($this->get_settings_for_display('contenu') === 'verso') {
             echo on_playlist_cd_verso_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- adresses échappées, image produite par WordPress.
+            return;
+        }
+        if ($this->get_settings_for_display('contenu') === 'cahier') {
+            echo on_playlist_cd_cahier_sommaire_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- texte filtré par wp_kses_post.
             return;
         }
         if ($this->get_settings_for_display('contenu') === 'details') {

@@ -2120,3 +2120,9 @@ msgstr "The one of the displayed page"
 
 msgid "Le cahier de partitions du numéro (sur la page du numéro)"
 msgstr "The music booklet of the issue (on the issue page)"
+
+msgid "Sommaire du cahier"
+msgstr "Booklet contents"
+
+msgid "Sommaire du cahier de partitions"
+msgstr "Music booklet contents"

@@ -86,6 +86,28 @@ function on_playlist_cd_details_html($page_id = 0)
 }
 
 /**
+ * Sommaire du cahier de partitions sur la page du numéro : le texte de la page du cahier
+ * (champ « page_partitions »), replié par défaut.
+ *
+ * @param int $page_id Page du numéro ; 0 : la page affichée.
+ * @return string '' sans cahier relié ou sans texte.
+ */
+function on_playlist_cd_cahier_sommaire_html($page_id = 0)
+{
+    $page_id = $page_id ? (int) $page_id : (int) get_the_ID();
+    if (!$page_id || !function_exists('pods_field')) {
+        return '';
+    }
+    $cahier = on_playlist_cd_value_to_id(pods_field(get_post_type($page_id), $page_id, 'page_partitions', true));
+    $texte = $cahier ? trim((string) get_post_field('post_content', $cahier)) : '';
+    if ($texte === '') {
+        return '';
+    }
+    return '<details class="on-playlist-details"><summary><strong>' . esc_html__('Sommaire du cahier', 'orgues-nouvelles') . '</strong></summary>'
+        . wpautop(wp_kses_post($texte)) . '</details>';
+}
+
+/**
  * Lecteur de pistes du CD relié à la page du numéro, ou '' s'il n'y a rien à afficher
  * (pas de CD relié, CD non publié, pas de playlist, ou Cue absent).
  *
