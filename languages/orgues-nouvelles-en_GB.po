@@ -2096,3 +2096,15 @@ msgid ""
 msgstr ""
 "One item could not be added. The items already added are in your basket: "
 "please check it before continuing."
+
+#: includes/elementor/widgets/playlist-cd.php:29
+msgid "Pistes du CD"
+msgstr "Tracks of the CD"
+
+#: includes/elementor/widgets/playlist-cd.php:51
+msgid ""
+"Aucun lecteur à afficher : la page n'a pas de CD relié (champ « page_cd »), "
+"ou la page du CD n'est pas publiée, ou elle n'a pas de playlist."
+msgstr ""
+"No player to display: the page has no linked CD (field “page_cd”), or the CD"
+" page is not published, or it has no playlist."
