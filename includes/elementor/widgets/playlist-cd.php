@@ -52,7 +52,8 @@ class ON_Playlist_CD extends Widget_Base
             'default' => 'lecteur',
             'options' => array(
                 'lecteur' => __('Lecteur', 'orgues-nouvelles'),
-                'details' => __('Verso de la jaquette et détails des pistes', 'orgues-nouvelles'),
+                'verso'   => __('Verso de la jaquette', 'orgues-nouvelles'),
+                'details' => __('Détails des pistes', 'orgues-nouvelles'),
             ),
         ));
         $this->end_controls_section();
@@ -60,6 +61,10 @@ class ON_Playlist_CD extends Widget_Base
 
     protected function render()
     {
+        if ($this->get_settings_for_display('contenu') === 'verso') {
+            echo on_playlist_cd_verso_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- adresses échappées, image produite par WordPress.
+            return;
+        }
         if ($this->get_settings_for_display('contenu') === 'details') {
             echo on_playlist_cd_details_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- texte filtré par wp_kses_post().
             return;

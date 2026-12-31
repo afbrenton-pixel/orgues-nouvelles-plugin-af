@@ -51,30 +51,38 @@ function on_playlist_cd_id($page_id = 0)
 }
 
 /**
- * Ce que montrait la page du CD en plus du lecteur : le verso de la jaquette (champ
- * « image_sommaire », cliquable pour l'agrandir) et les « Détails des pistes » (texte de
- * la page du CD, dans un bloc repliable).
+ * Verso de la jaquette du CD (champ « image_sommaire » de la page du CD), cliquable pour
+ * l'agrandir.
  *
  * @param int $page_id Page du numéro ; 0 : la page affichée.
- * @return string '' sans CD, ou sans image ni texte.
+ * @return string '' sans CD ou sans image.
  */
-function on_playlist_cd_details_html($page_id = 0)
+function on_playlist_cd_verso_html($page_id = 0)
 {
     $cd_id = on_playlist_cd_id($page_id);
     if (!$cd_id) {
         return '';
     }
-    $html = '';
     $image = on_playlist_cd_value_to_id(pods_field(get_post_type($cd_id), $cd_id, 'image_sommaire', true));
-    if ($image && ($full = wp_get_attachment_url($image))) {
-        $html .= '<a class="on-playlist-cd-verso" href="' . esc_url($full) . '">' . wp_get_attachment_image($image, 'large') . '</a>';
+    $full = $image ? wp_get_attachment_url($image) : '';
+    return $full ? '<a class="on-playlist-cd-verso" href="' . esc_url($full) . '">' . wp_get_attachment_image($image, 'large') . '</a>' : '';
+}
+
+/**
+ * « Détails des pistes » : le texte de la page du CD, dans un cadre qu'on fait défiler.
+ *
+ * @param int $page_id Page du numéro ; 0 : la page affichée.
+ * @return string '' sans CD ou sans texte.
+ */
+function on_playlist_cd_details_html($page_id = 0)
+{
+    $cd_id = on_playlist_cd_id($page_id);
+    $texte = $cd_id ? trim((string) get_post_field('post_content', $cd_id)) : '';
+    if ($texte === '') {
+        return '';
     }
-    $texte = trim((string) get_post_field('post_content', $cd_id));
-    if ($texte !== '') {
-        $html .= '<details class="on-playlist-details"><summary>' . esc_html__('Détails des pistes', 'orgues-nouvelles') . '</summary>'
-            . wpautop(wp_kses_post($texte)) . '</details>';
-    }
-    return $html;
+    return '<div class="on-playlist-details"><p><strong>' . esc_html__('Détails des pistes', 'orgues-nouvelles') . '</strong></p>'
+        . '<div style="max-height:420px;overflow-y:auto">' . wpautop(wp_kses_post($texte)) . '</div></div>';
 }
 
 /**

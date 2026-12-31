@@ -81,13 +81,13 @@ function on_usage_page_product_id($post_id)
  *                            (lecture en ligne ; pas pour le téléchargement gratuit, qui refuse un produit payant).
  * @return WC_Product|null
  */
-function on_usage_page_product($unused = '', $allow_owned = false)
+function on_usage_page_product($unused = '', $allow_owned = false, $post_id = 0)
 {
     if (!is_user_logged_in() || !function_exists('wc_get_product')) {
         return null;
     }
 
-    $post_id = get_the_ID();
+    $post_id = $post_id ? (int) $post_id : get_the_ID();
     if (!$post_id) {
         return null;
     }

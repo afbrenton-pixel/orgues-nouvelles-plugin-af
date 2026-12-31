@@ -29,6 +29,7 @@ Le champ `type_magazine` se crée dans Pods (pod « product »). Un produit sans
 - **Couverture de la grille** : lien de l'image = balise « Page du numéro » (vide avant le n°59 ou sans page : pas de lien).
 - **Page du numéro et page du cahier** : « Choix d'achat du numéro » (titre masqué), « Total du choix » et un bouton de classe `on-revues-add`, le choix complet avec la condition « Abonnés Magazine » N'est pas, et en français un second choix réglé sur « Papier seulement » avec la condition Est (un abonné peut recommander un numéro papier).
 - **CD** : la page du numéro porte deux éléments « Pistes du CD » : le lecteur (condition « Abonnés Magazine » : droits sur le numéro) et le verso de la jaquette avec les détails des pistes (visibles par tous). La page du CD renvoie vers la page du numéro.
+- **Cahier** : sur la page du numéro, élément « Lecteur en ligne » réglé sur « Le cahier de partitions du numéro » (mêmes droits que sur la page du cahier).
 - **Redirections** (`includes/products/revues-redirect.php`) : page produit d'une revue vers la page du numéro ; catégorie « telechargements » vers « magazine ». Filtre `on_revues_page_numero_min`.
 
 ## Version anglaise

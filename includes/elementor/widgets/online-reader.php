@@ -69,6 +69,15 @@ class ON_Online_Reader extends Widget_Base
     {
         $this->start_controls_section('on_reader_content', array('label' => __('Lecteur', 'orgues-nouvelles')));
 
+        $this->add_control('source', array(
+            'label'   => __('PDF à lire', 'orgues-nouvelles'),
+            'type'    => \Elementor\Controls_Manager::SELECT,
+            'default' => 'page',
+            'options' => array(
+                'page'   => __('Celui de la page affichée', 'orgues-nouvelles'),
+                'cahier' => __('Le cahier de partitions du numéro (sur la page du numéro)', 'orgues-nouvelles'),
+            ),
+        ));
         $this->add_control('pdf_url', array(
             'label'       => __('Adresse du PDF', 'orgues-nouvelles'),
             'type'        => Controls_Manager::URL,
@@ -186,7 +195,15 @@ class ON_Online_Reader extends Widget_Base
         // Champ vide ET pas de balise : on reprend le produit de la page. Avec une balise qui
         // ne rend rien (pas de droit), on n'affiche rien.
         if ($url === '' && empty($dyn['pdf_url'])) {
-            $product = function_exists('on_usage_page_product') ? on_usage_page_product('', true) : null;
+            // Cahier lu depuis la page du numéro : le produit est celui de la page du cahier reliée.
+            $source = 0;
+            if (($s['source'] ?? '') === 'cahier') {
+                $source = function_exists('pods_field') && function_exists('on_playlist_cd_value_to_id')
+                    ? on_playlist_cd_value_to_id(pods_field(get_post_type(), get_the_ID(), 'page_partitions', true))
+                    : 0;
+                $source = $source ?: -1;
+            }
+            $product = ($source >= 0 && function_exists('on_usage_page_product')) ? on_usage_page_product('', true, $source) : null;
             if ($product) {
                 $url = add_query_arg(array(
                     'on_action'  => 'read_pdf',
