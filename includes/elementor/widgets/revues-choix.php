@@ -74,6 +74,7 @@ class ON_Revues_Choix extends Widget_Base
 
         $this->start_controls_section('section_title', array('label' => __('Titre', 'orgues-nouvelles')));
         $this->add_control('show_title', array('label' => __('Afficher le titre du numéro', 'orgues-nouvelles'), 'type' => Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => 'yes'));
+        $this->add_control('papier_seul', array('label' => __('Papier seulement (lecteur qui a déjà le numéro)', 'orgues-nouvelles'), 'type' => Controls_Manager::SWITCHER, 'return_value' => 'yes', 'default' => ''));
         $this->end_controls_section();
 
         $this->start_controls_section('style_title', array('label' => __('Titre', 'orgues-nouvelles'), 'tab' => Controls_Manager::TAB_STYLE));
@@ -132,6 +133,11 @@ class ON_Revues_Choix extends Widget_Base
             'numerique' => array('n', $s['label_numerique'], ''),
             'cahier'    => array('c', $s['label_cahier'], ''),
         );
+
+        // Pour un lecteur qui a déjà le numéro : seule la version papier reste à acheter.
+        if (isset($s['papier_seul']) && $s['papier_seul'] === 'yes') {
+            $options = array('papier' => $options['papier']);
+        }
 
         $edit = \Elementor\Plugin::$instance->editor->is_edit_mode();
         $numero = 0;
