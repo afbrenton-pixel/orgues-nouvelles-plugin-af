@@ -2108,3 +2108,6 @@ msgid ""
 msgstr ""
 "No player to display: the page has no linked CD (field “page_cd”), or the CD"
 " page is not published, or it has no playlist."
+
+msgid "Détails des pistes"
+msgstr "Track details"
