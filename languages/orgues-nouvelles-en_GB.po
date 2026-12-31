@@ -414,14 +414,14 @@ msgid "Mot de passe oublié ? Cliquez ici pour le réinitialiser"
 msgstr "Forgot your password? Click here to reset it"
 
 #: includes/frontend/form-login.php:95
-msgid "commande d'abonnement"
-msgstr "subscription order"
+msgid "abonnement"
+msgstr "subscription"
 
 #. translators: %s: link to subscription category.
 #: includes/frontend/form-login.php:103
 #, php-format
-msgid "Vous n'avez pas besoin de compte si vous ne vous abonnez pas et celui-ci sera créé automatiquement lors de votre %s."
-msgstr "You do not need an account if you are not subscribing, and it will be created automatically when you place your %s."
+msgid "Pas encore de compte ? Il sera créé automatiquement lors de votre première commande : %s ou achat à l'unité."
+msgstr "No account yet? It will be created automatically with your first order: %s or single purchase."
 
 #: includes/frontend/mon-compte.php:128
 #: includes/subscriptions/admin-metabox.php:111
@@ -1564,3 +1564,9 @@ msgstr "Account no. %d"
 #: includes/gratuite/requester-notice.php
 msgid "À recontacter si la personne ne confirme pas sa demande."
 msgstr "To contact again if the person does not confirm their request."
+
+#. translators: %s: list of issue numbers.
+#: templates/mon-compte-mes-magazines.php
+#, php-format
+msgid "Vos numéros abonnés : %s"
+msgstr "Your subscribed issues: %s"

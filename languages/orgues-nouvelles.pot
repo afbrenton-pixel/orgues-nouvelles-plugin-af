@@ -136,13 +136,13 @@ msgid "Mot de passe oublié ? Cliquez ici pour le réinitialiser"
 msgstr ""
 
 #: includes/frontend/form-login.php:95
-msgid "commande d'abonnement"
+msgid "abonnement"
 msgstr ""
 
 #. translators: %s: link to subscription category.
 #: includes/frontend/form-login.php:103
 #, php-format
-msgid "Vous n'avez pas besoin de compte si vous ne vous abonnez pas et celui-ci sera créé automatiquement lors de votre %s."
+msgid "Pas encore de compte ? Il sera créé automatiquement lors de votre première commande : %s ou achat à l'unité."
 msgstr ""
 
 #: includes/frontend/mon-compte.php:32
@@ -1523,4 +1523,10 @@ msgstr ""
 
 #: includes/gratuite/requester-notice.php
 msgid "À recontacter si la personne ne confirme pas sa demande."
+msgstr ""
+
+#. translators: %s: list of issue numbers.
+#: templates/mon-compte-mes-magazines.php
+#, php-format
+msgid "Vos numéros abonnés : %s"
 msgstr ""

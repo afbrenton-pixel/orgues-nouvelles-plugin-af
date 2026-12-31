@@ -86,13 +86,13 @@ add_action( 'wp_enqueue_scripts', 'on_login_form_inline_css' );
 
 /**
  * Affiche un message d'information sous le bouton Se connecter :
- * pour créer un compte, il faut s'abonner sur le site.
+ * le compte est créé automatiquement à la première commande.
  */
 function on_login_form_subscribe_info() {
 	$subscription_order_link = sprintf(
 		'<a href="%s">%s</a>',
 		esc_url( home_url( '/product-category/abonnement/' ) ),
-		esc_html__( 'commande d\'abonnement', 'orgues-nouvelles' )
+		esc_html__( 'abonnement', 'orgues-nouvelles' )
 	);
 
 	printf(
@@ -100,7 +100,7 @@ function on_login_form_subscribe_info() {
 		wp_kses_post(
 			sprintf(
 				/* translators: %s: link to subscription category. */
-				__( 'Vous n\'avez pas besoin de compte si vous ne vous abonnez pas et celui-ci sera créé automatiquement lors de votre %s.', 'orgues-nouvelles' ),
+				__( 'Pas encore de compte ? Il sera créé automatiquement lors de votre première commande : %s ou achat à l\'unité.', 'orgues-nouvelles' ),
 				$subscription_order_link
 			)
 		)

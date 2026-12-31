@@ -13,7 +13,8 @@ $current_lang = function_exists('pll_current_language') ? pll_current_language()
 echo '<h2>' . esc_html__('Vos magazines abonnés :', 'orgues-nouvelles') . '</h2>';
 
 if (!empty($numeros)) {
-    echo '<p>Vos numéros abonnés : ' . on_format_numeros_with_ranges($numeros) . '</p>';
+    /* translators: %s: list of issue numbers. */
+    echo '<p>' . sprintf(esc_html__('Vos numéros abonnés : %s', 'orgues-nouvelles'), esc_html(on_format_numeros_with_ranges($numeros))) . '</p>';
 
     echo '<ul class="magazines-grid">';
     // Préparer les arguments pour WP_Query
