@@ -1819,19 +1819,7 @@ msgid "Couleur de la case cochée"
 msgstr ""
 
 #: includes/elementor/widgets/revues-choix.php
-msgid "Début du nom : cahier de partitions"
-msgstr ""
-
-#: includes/elementor/widgets/revues-choix.php
 msgid "Message : erreur d'ajout"
-msgstr ""
-
-#: includes/elementor/widgets/revues-choix.php
-msgid "Début du nom : numérique"
-msgstr ""
-
-#: includes/elementor/widgets/revues-choix.php
-msgid "Début du nom : papier"
 msgstr ""
 
 #: includes/elementor/widgets/revues-choix.php
@@ -1856,10 +1844,6 @@ msgstr ""
 
 #: includes/elementor/widgets/revues-choix.php
 msgid "Libellés"
-msgstr ""
-
-#: includes/elementor/widgets/revues-choix.php
-msgid "Un numéro est reconnu par le début du nom de ses produits, suivi du numéro (ex. « ONED74 »)."
 msgstr ""
 
 #: includes/elementor/widgets/revues-choix.php
@@ -2046,4 +2030,63 @@ msgstr ""
 #: templates/mon-compte-mes-magazines.php
 #, php-format
 msgid "Vos numéros abonnés : %s"
+msgstr ""
+
+msgid ""
+msgstr ""
+"Project-Id-Version: Orgues-Nouvelles Plugin 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orgues-nouvelles-plugin\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-28T10:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: orgues-nouvelles\n"
+
+#: includes/frontend/form-login.php:95
+msgid "commande d'abonnement"
+msgstr ""
+
+#. translators: %s: link to subscription category.
+#: includes/frontend/form-login.php:103
+#, php-format
+msgid ""
+"Vous n'avez pas besoin de compte si vous ne vous abonnez pas et celui-ci "
+"sera créé automatiquement lors de votre %s."
+msgstr ""
+
+msgid ""
+msgstr ""
+"Project-Id-Version: Orgues-Nouvelles Plugin 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/orgues-nouvelles-plugin\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-28T10:00:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: orgues-nouvelles\n"
+
+msgid ""
+msgstr ""
+
+msgid ""
+msgstr ""
+
+msgid ""
+msgstr ""
+
+#: includes/elementor/widgets/revues-total.php
+msgid "Message : ajout partiel"
+msgstr ""
+
+#: includes/elementor/widgets/revues-total.php
+msgid ""
+"Un article n'a pas pu être ajouté. Les articles déjà ajoutés sont dans votre"
+" panier : vérifiez-le avant de continuer."
 msgstr ""

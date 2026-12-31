@@ -60,6 +60,7 @@ class ON_Revues_Total extends Widget_Base
             'text_many'   => array(__('« articles » (pluriel)', 'orgues-nouvelles'), __('articles', 'orgues-nouvelles')),
             'text_choose' => array(__('Message : rien de choisi', 'orgues-nouvelles'), __('Choisissez au moins un article.', 'orgues-nouvelles')),
             'text_error'  => array(__('Message : erreur d\'ajout', 'orgues-nouvelles'), __('Impossible d\'ajouter un article. Réessayez.', 'orgues-nouvelles')),
+            'text_partial' => array(__('Message : ajout partiel', 'orgues-nouvelles'), __('Un article n\'a pas pu être ajouté. Les articles déjà ajoutés sont dans votre panier : vérifiez-le avant de continuer.', 'orgues-nouvelles')),
         );
         foreach ($texts as $key => $def) {
             $this->add_control($key, array('label' => $def[0], 'type' => Controls_Manager::TEXT, 'default' => $def[1], 'label_block' => true));
@@ -95,7 +96,8 @@ class ON_Revues_Total extends Widget_Base
 
         echo '<div class="on-revues-total" data-ajax="' . esc_url($ajax) . '" data-cart="' . esc_url($cart) . '"'
             . ' data-empty="' . esc_attr($s['text_empty']) . '" data-one="' . esc_attr($s['text_one']) . '" data-many="' . esc_attr($s['text_many']) . '"'
-            . ' data-choose="' . esc_attr($s['text_choose']) . '" data-error="' . esc_attr($s['text_error']) . '"'
+            . ' data-choose="' . esc_attr($s['text_choose']) . '" data-error="' . esc_attr($s['text_error']) . '" data-partial="' . esc_attr($s['text_partial']) . '"'
+            . ' data-currency-code="' . esc_attr(function_exists('get_woocommerce_currency') ? get_woocommerce_currency() : 'EUR') . '"'
             . ' data-currency="' . esc_attr(function_exists('get_woocommerce_currency_symbol') ? html_entity_decode(get_woocommerce_currency_symbol()) : '€') . '">'
             . '<span class="on-revues-rec">' . esc_html($s['text_empty']) . '</span> <span class="on-revues-msg" role="status"></span></div>';
     }
